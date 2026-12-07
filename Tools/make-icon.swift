@@ -1,12 +1,16 @@
 // Renders the BakingChef app icon (1024×1024, no alpha).
 // Usage: swiftc Tools/make-icon.swift -o /tmp/make-icon && /tmp/make-icon <output.png>
+// With --logo: only the loaf on a transparent background (600×600, for the launch screen).
 import CoreGraphics
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-let size: CGFloat = 1024
-let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "AppIcon.png"
+let args = CommandLine.arguments.dropFirst()
+let logo = args.contains("--logo")
+let out = args.first { !$0.hasPrefix("--") } ?? (logo ? "LaunchLogo.png" : "AppIcon.png")
+/// Pixel size of the image. The drawing below always uses 1024×1024 icon coordinates.
+let size: CGFloat = logo ? 600 : 1024
 
 func rgb(_ hex: UInt32) -> CGColor {
     CGColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255,
@@ -22,17 +26,26 @@ let ink = rgb(0x5A3A28)
 
 let cs = CGColorSpace(name: CGColorSpace.sRGB)!
 let ctx = CGContext(data: nil, width: Int(size), height: Int(size), bitsPerComponent: 8, bytesPerRow: 0,
-                    space: cs, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+                    space: cs,
+                    bitmapInfo: (logo ? CGImageAlphaInfo.premultipliedLast : .noneSkipLast).rawValue)!
 // Use a top-left origin like SVG.
 ctx.translateBy(x: 0, y: size)
 ctx.scaleBy(x: 1, y: -1)
+if logo {
+    // Show the region 112…912 × 100…900 of the icon (the loaf with its decoration), centered.
+    ctx.translateBy(x: size / 2, y: size / 2)
+    ctx.scaleBy(x: size / 800, y: size / 800)
+    ctx.translateBy(x: -512, y: -500)
+}
 ctx.setLineCap(.round)
 ctx.setLineJoin(.round)
 
 // Background: soft radial vignette.
-let bg = CGGradient(colorsSpace: cs, colors: [cream, creamDark] as CFArray, locations: [0.55, 1])!
-ctx.drawRadialGradient(bg, startCenter: CGPoint(x: 512, y: 470), startRadius: 0,
-                       endCenter: CGPoint(x: 512, y: 512), endRadius: 760, options: [.drawsAfterEndLocation])
+if !logo {
+    let bg = CGGradient(colorsSpace: cs, colors: [cream, creamDark] as CFArray, locations: [0.55, 1])!
+    ctx.drawRadialGradient(bg, startCenter: CGPoint(x: 512, y: 470), startRadius: 0,
+                           endCenter: CGPoint(x: 512, y: 512), endRadius: 760, options: [.drawsAfterEndLocation])
+}
 
 // Decorative tapered swooshes above the loaf.
 func swoosh(from a: CGPoint, to b: CGPoint, control c: CGPoint, width: CGFloat) {

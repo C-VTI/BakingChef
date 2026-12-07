@@ -5,12 +5,26 @@ struct BakingChefApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @Environment(\.scenePhase) private var scenePhase
     @State private var model = AppModel.shared
+    @State private var showSplash = true
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(model)
-                .task { await model.requestNotificationPermission() }
+            ZStack {
+                RootView()
+                if showSplash {
+                    SplashView()
+                        .transition(.opacity)
+                        .zIndex(1)
+                }
+            }
+            .environment(model)
+            .task {
+                try? await Task.sleep(for: .seconds(1.6))
+                withAnimation(.easeInOut(duration: 0.4)) { showSplash = false }
+                try? await Task.sleep(for: .seconds(0.4))
+                // Ask only now, so the system dialog does not cover the start screen.
+                await model.requestNotificationPermission()
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.appBecameActive() }

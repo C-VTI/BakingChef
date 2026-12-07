@@ -15,6 +15,7 @@ Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple
 - **Zeit anpassen** mit dem iOS-Timer-Scrollrad: Restzeit direkt setzen oder Plan später/früher verschieben (auch: Tipp auf den Countdown)
 - **Live Activity**: Countdown auf dem Sperrbildschirm / in der Dynamic Island
 - **Apple Watch**: Countdown, Erledigt, +5 min, Pause. Benachrichtigungen kommen auf die Uhr, wenn das iPhone gesperrt ist
+- **Startbildschirm**: Brot und App-Name; das Brot „geht auf“ (pulsiert leicht, nicht bei „Bewegung reduzieren“)
 - **Sprachen**: Englisch (Standard) und Deutsch – App, Watch, Live Activity, Benachrichtigungen und Rezepte folgen der Gerätesprache (bzw. der App-Sprache unter *Einstellungen → BakingChef → Sprache*)
 
 ## Einrichten (gratis Apple-ID)
@@ -47,7 +48,12 @@ Das Icon (Brotlaib im Vintage-Stil) wird per Script gezeichnet und liegt als 102
 swiftc Tools/make-icon.swift -o /tmp/make-icon
 /tmp/make-icon BakingChef/Assets.xcassets/AppIcon.appiconset/AppIcon.png
 cp BakingChef/Assets.xcassets/AppIcon.appiconset/AppIcon.png BakingChefWatch/Assets.xcassets/AppIcon.appiconset/
+# Brot ohne Hintergrund für den Startbildschirm
+/tmp/make-icon --logo BakingChef/Assets.xcassets/LaunchLogo.imageset/LaunchLogo.png
 ```
+
+Startbildschirm: Der statische Teil (`UILaunchScreen` in `project.yml`: Farbe `LaunchBackground`, Bild `LaunchLogo`)
+wird nahtlos von `SplashView` mit der Animation fortgesetzt – Bild, Grösse und Position müssen übereinstimmen.
 
 ## Rezept-Format (JSON)
 
