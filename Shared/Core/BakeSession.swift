@@ -90,6 +90,10 @@ struct BakeSession: Codable, Hashable, Identifiable {
         return nextIndex.map { s.starts[$0] } ?? s.finish
     }
     var nextTitle: String { nextIndex.map { recipe.steps[$0].title } ?? String(localized: "Ready") }
+    /// "Step 2/5", or "In the oven" once all steps are checked off.
+    var progressText: String {
+        nextIndex.map { String(localized: "Step \($0 + 1)/\(steps.count)") } ?? String(localized: "In the oven")
+    }
     /// Expected work time of the next step (0 when in the oven).
     var nextWorkSeconds: TimeInterval {
         nextIndex.map { TimeInterval(recipe.steps[$0].workMinutes * 60) } ?? 0
@@ -165,8 +169,10 @@ struct BakeSession: Codable, Hashable, Identifiable {
 
     static let preWarning: TimeInterval = 5 * 60
 
+    private func notificationID(step i: Int, kind: String) -> String { "\(id.uuidString)-\(i)-\(kind)" }
+
     func notificationIDs(forStep i: Int) -> [String] {
-        ["reminder", "pre", "due"].map { "\(id.uuidString)-\(i)-\($0)" }
+        ["reminder", "pre", "due"].map { notificationID(step: i, kind: $0) }
     }
 
     /// All notifications that should be pending right now. Empty while paused.
@@ -177,7 +183,6 @@ struct BakeSession: Codable, Hashable, Identifiable {
     func notificationPlan(now: Date) -> [PlannedNotification] {
         guard !isPaused else { return [] }
         var out: [PlannedNotification] = []
-        let ids = { (i: Int, kind: String) in "\(id.uuidString)-\(i)-\(kind)" }
         let count = steps.count
         let (starts, finish) = schedule(at: now)
         let next = nextIndex
@@ -190,7 +195,7 @@ struct BakeSession: Codable, Hashable, Identifiable {
             if let r = step.reminder, r.minutesBefore > 0 {
                 let at = due.addingTimeInterval(-TimeInterval(r.minutesBefore * 60))
                 if at > now {
-                    out.append(.init(id: ids(i, "reminder"), date: at,
+                    out.append(.init(id: notificationID(step: i, kind: "reminder"), date: at,
                                      title: r.text,
                                      body: String(localized: "In approx. \(Format.duration(minutes: r.minutesBefore)): \(step.title)")))
                 }
@@ -198,7 +203,7 @@ struct BakeSession: Codable, Hashable, Identifiable {
             guard i == next else { continue }
             let pre = due.addingTimeInterval(-Self.preWarning)
             if pre > now {
-                out.append(.init(id: ids(i, "pre"), date: pre,
+                out.append(.init(id: notificationID(step: i, kind: "pre"), date: pre,
                                  title: String(localized: "In 5 min: \(step.title)"),
                                  body: String(localized: "At \(Format.time(due)) · \(position)")))
             }
@@ -206,7 +211,7 @@ struct BakeSession: Codable, Hashable, Identifiable {
                 let details = step.ingredients.isEmpty
                     ? (step.note ?? position)
                     : step.ingredientsText(multiplier: multiplier)
-                out.append(.init(id: ids(i, "due"), date: due,
+                out.append(.init(id: notificationID(step: i, kind: "due"), date: due,
                                  title: String(localized: "Now: \(step.title)"),
                                  body: details, stepIndex: i))
             }
@@ -215,12 +220,12 @@ struct BakeSession: Codable, Hashable, Identifiable {
         guard next == nil else { return out }
         let preFinish = finish.addingTimeInterval(-Self.preWarning)
         if preFinish > now {
-            out.append(.init(id: ids(count, "pre"), date: preFinish,
+            out.append(.init(id: notificationID(step: count, kind: "pre"), date: preFinish,
                              title: String(localized: "Ready in 5 min"),
                              body: String(localized: "\(recipe.name) – at \(Format.time(finish))")))
         }
         if finish > now {
-            out.append(.init(id: ids(count, "due"), date: finish,
+            out.append(.init(id: notificationID(step: count, kind: "due"), date: finish,
                              title: String(localized: "Ready! 🍞"),
                              body: String(localized: "\(recipe.name) is ready.")))
         }

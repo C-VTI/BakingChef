@@ -35,6 +35,11 @@ enum Format {
         return h > 0 ? String(format: "%d:%02d:%02d", h, m, s) : String(format: "%d:%02d", m, s)
     }
 
+    /// Countdown, overdue time with "+": "4:09" / "+0:31".
+    static func signedCountdown(_ seconds: TimeInterval) -> String {
+        (seconds < 0 ? "+" : "") + countdown(seconds)
+    }
+
     /// "+5 min" / "−5 min"
     static func signedMinutes(_ seconds: TimeInterval) -> String {
         "\(seconds < 0 ? "−" : "+")\(duration(seconds: seconds))"

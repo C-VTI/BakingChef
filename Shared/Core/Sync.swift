@@ -5,6 +5,8 @@ enum SyncKeys {
     static let session = "session"
     static let action = "action"
     static let sessionID = "sessionID"
+    /// Step index in the userInfo of a "step is due" notification.
+    static let step = "step"
     static let timestamp = "ts"
 }
 

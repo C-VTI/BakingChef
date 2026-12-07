@@ -20,6 +20,12 @@ struct RecipeDraft {
             self.step = step
             ingredients = step.ingredients.map(IngredientDraft.init)
         }
+
+        /// Every text of this step (empty ones included).
+        var texts: [LocalizedText] {
+            [step.titleText, step.noteText, step.reminder?.localizedText].compactMap { $0 }
+                + ingredients.flatMap { [$0.ingredient.nameText, $0.ingredient.unitText] }
+        }
     }
 
     struct IngredientDraft: Identifiable {
@@ -54,12 +60,7 @@ struct RecipeDraft {
 
     /// Every text of the recipe (for the translation status).
     var allTexts: [LocalizedText] {
-        var texts = [name] + [summary, portion?.nameText].compactMap { $0 }
-        for draft in steps {
-            texts.append(draft.step.titleText)
-            texts += [draft.step.noteText, draft.step.reminder?.localizedText].compactMap { $0 }
-            for item in draft.ingredients { texts += [item.ingredient.nameText, item.ingredient.unitText] }
-        }
+        let texts = [name, summary, portion?.nameText].compactMap { $0 } + steps.flatMap(\.texts)
         return texts.filter { !$0.isEmpty }
     }
 
@@ -423,17 +424,12 @@ private struct StepSummaryRow: View {
 
     /// Some text of this step is missing in the selected language.
     private var untranslated: Bool {
-        let s = step.step
-        let texts = [s.titleText, s.noteText, s.reminder?.localizedText].compactMap { $0 }
-            + step.ingredients.flatMap { [$0.ingredient.nameText, $0.ingredient.unitText] }
-        return texts.contains { !$0.isEmpty && !$0.isTranslated(to: language) }
+        step.texts.contains { !$0.isEmpty && !$0.isTranslated(to: language) }
     }
 
     private var details: String {
-        var parts: [String] = []
+        var parts = [step.step.timingText].compactMap { $0 }
         let s = step.step
-        if s.workMinutes > 0 { parts.append(String(localized: "approx. \(Format.duration(minutes: s.workMinutes))")) }
-        if s.waitMinutes > 0 { parts.append(String(localized: "then \(Format.duration(minutes: s.waitMinutes))")) }
         if !step.ingredients.isEmpty { parts.append(String(localized: "\(step.ingredients.count) ingredients")) }
         if s.reminder != nil { parts.append("🔔") }
         return parts.joined(separator: " · ")

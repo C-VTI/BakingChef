@@ -39,7 +39,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
             content.threadIdentifier = session.id.uuidString
             if let step = planned.stepIndex {
                 content.categoryIdentifier = Self.stepCategory
-                content.userInfo = [SyncKeys.sessionID: session.id.uuidString, "step": step]
+                content.userInfo = [SyncKeys.sessionID: session.id.uuidString, SyncKeys.step: step]
             }
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
             center.add(UNNotificationRequest(identifier: planned.id, content: content, trigger: trigger))
@@ -61,7 +61,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         guard response.actionIdentifier == Self.completeAction,
               let idString = info[SyncKeys.sessionID] as? String,
               let id = UUID(uuidString: idString),
-              let step = info["step"] as? Int else {
+              let step = info[SyncKeys.step] as? Int else {
             completionHandler()
             return
         }

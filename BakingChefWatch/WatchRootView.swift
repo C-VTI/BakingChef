@@ -67,14 +67,14 @@ private struct WatchSessionView: View {
                             .foregroundStyle(session.steps[i].isDone ? .green : .secondary)
                         VStack(alignment: .leading) {
                             Text(session.recipe.steps[i].title).font(.footnote)
-                            Text(Format.time(session.steps[i].completedAt ?? schedule.starts[i]))
+                            Text(Format.dayTime(session.steps[i].completedAt ?? schedule.starts[i]))
                                 .font(.caption2).foregroundStyle(.secondary)
                         }
                     }
                 }
                 HStack {
                     Image(systemName: "flag.checkered")
-                    Text("Ready approx. \(Format.time(schedule.finish))").font(.footnote)
+                    Text("Ready approx. \(Format.dayTime(schedule.finish))").font(.footnote)
                 }
             }
         }
@@ -82,8 +82,6 @@ private struct WatchSessionView: View {
     }
 
     private var status: String {
-        if session.isPaused { return String(localized: "Paused") }
-        if let i = session.nextIndex { return String(localized: "Step \(i + 1)/\(session.steps.count)") }
-        return String(localized: "In the oven")
+        session.isPaused ? String(localized: "Paused") : session.progressText
     }
 }

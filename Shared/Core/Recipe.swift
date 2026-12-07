@@ -199,6 +199,14 @@ struct RecipeStep: Codable, Hashable {
     func ingredientsText(multiplier m: Double) -> String {
         ingredients.map { $0.text(multiplier: m) }.joined(separator: ", ")
     }
+
+    /// "approx. 10 min · then 1 h 30 min"; nil when the step has neither work nor waiting time.
+    var timingText: String? {
+        var parts: [String] = []
+        if workMinutes > 0 { parts.append(String(localized: "approx. \(Format.duration(minutes: workMinutes))")) }
+        if waitMinutes > 0 { parts.append(String(localized: "then \(Format.duration(minutes: waitMinutes))")) }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
 }
 
 struct Recipe: Codable, Hashable, Identifiable {

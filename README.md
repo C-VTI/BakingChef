@@ -80,6 +80,7 @@ cp BakingChef/Assets.xcassets/AppIcon.appiconset/AppIcon.png BakingChefWatch/Ass
 |---|---|---|
 | `id` | nein | Eindeutige ID; gleiche ID ersetzt ein vorhandenes Rezept. Fehlt sie, wird sie aus dem Namen gebildet |
 | `name` | ja | Anzeigename |
+| `description` | nein | Kurzbeschreibung (erscheint oben in der Rezeptansicht) |
 | `steps[].title` | ja | Name des Schritts |
 | `steps[].wait` | nein | Wartezeit ab „Erledigt“ bis zum nächsten Schritt bzw. bis fertig (`"HH:MM"`). Ohne `wait` überall → Rezept ohne Zeitplan |
 | `steps[].work` | nein | Erwartete Bearbeitungsdauer des Schritts (`"HH:MM"`, Standard 0) – nur für die Prognose |
@@ -102,11 +103,11 @@ Eigene, importierte und bearbeitete Rezepte liegen in der App unter `Documents/R
 
 | Ordner | Inhalt |
 |---|---|
-| `Shared/Core` | Rezept-Modell, Zeitplan-Logik (`BakeSession`), Sync – plattformunabhängig |
+| `Shared/Core` | Plattformunabhängig: Rezept-Modell und JSON-Parsing (`Recipe`), mehrsprachige Texte (`LocalizedText`), Zeitplan und Benachrichtigungsplan (`BakeSession`), Formatierung (`Format`), iPhone ⇄ Watch (`Sync`) |
 | `Shared/UI` | Countdown-View (iPhone + Watch) |
 | `Shared/LiveActivity` | Daten der Live Activity |
 | `Shared/Resources` | `Localizable.xcstrings`: UI-Texte (Englisch als Quelle, deutsche Übersetzung) für alle Targets |
-| `BakingChef` | iPhone-App (Views, Benachrichtigungen, Live Activity, Watch-Sync) |
+| `BakingChef` | iPhone-App: Zustand (`AppModel`), Rezeptdateien (`RecipeStore`), Export (`RecipeFile`), Benachrichtigungen, Live Activity, Watch-Sync, `Views/` |
 | `BakingChefWidget` | Live Activity / Dynamic Island |
 | `BakingChefWatch` | Watch-App |
 | `Recipes` | Eingebaute Rezepte |

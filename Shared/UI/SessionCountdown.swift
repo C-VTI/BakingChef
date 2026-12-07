@@ -7,7 +7,7 @@ struct SessionCountdown: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             let remaining = session.remaining(at: context.date)
-            Text((remaining < 0 ? "+" : "") + Format.countdown(remaining))
+            Text(Format.signedCountdown(remaining))
                 .monospacedDigit()
                 .foregroundStyle(remaining < 0 && !session.isPaused ? Color.red : Color.primary)
                 .contentTransition(.numericText(countsDown: true))

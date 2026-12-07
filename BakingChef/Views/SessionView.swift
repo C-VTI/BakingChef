@@ -112,7 +112,7 @@ private struct StatusCard: View {
             .font(.title2.bold())
 
         HStack(alignment: .firstTextBaseline) {
-            Text((remaining < 0 ? "+" : "") + Format.countdown(remaining))
+            Text(Format.signedCountdown(remaining))
                 .font(.system(size: 56, weight: .semibold, design: .rounded))
                 .monospacedDigit()
                 .foregroundStyle(overdue ? .red : (isDue ? .orange : .primary))
@@ -219,8 +219,8 @@ private struct SessionStepRow: View {
                         .font(isNext ? .body.bold() : .body)
                         .strikethrough(state.isDone)
                         .foregroundStyle(state.isDone ? .secondary : .primary)
-                    if let detail = detail(step) {
-                        Text(detail).font(.caption).foregroundStyle(.secondary)
+                    if let timing = step.timingText {
+                        Text(timing).font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 Spacer()
@@ -238,13 +238,6 @@ private struct SessionStepRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-    }
-
-    private func detail(_ step: RecipeStep) -> String? {
-        var parts: [String] = []
-        if step.workMinutes > 0 { parts.append(String(localized: "approx. \(Format.duration(minutes: step.workMinutes))")) }
-        if step.waitMinutes > 0 { parts.append(String(localized: "then \(Format.duration(minutes: step.waitMinutes))")) }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }
 

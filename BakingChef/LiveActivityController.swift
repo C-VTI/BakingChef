@@ -4,16 +4,8 @@ import UIKit
 
 extension BakeActivityAttributes.ContentState {
     init(session: BakeSession, now: Date = .now) {
-        let detail: String
-        if session.isPaused {
-            detail = String(localized: "In the fridge")
-        } else if let i = session.nextIndex {
-            detail = String(localized: "Step \(i + 1)/\(session.steps.count)")
-        } else {
-            detail = String(localized: "In the oven")
-        }
         self.init(title: session.nextTitle,
-                  detail: detail,
+                  detail: session.isPaused ? String(localized: "In the fridge") : session.progressText,
                   dueAt: session.nextDue,
                   updatedAt: now,
                   pausedAt: session.pausedAt,
