@@ -111,4 +111,5 @@ Eigene, importierte und bearbeitete Rezepte liegen in der App unter `Documents/R
 | `BakingChefWidget` | Live Activity / Dynamic Island |
 | `BakingChefWatch` | Watch-App |
 | `Recipes` | Eingebaute Rezepte |
+| `Tests` | Unit-Tests für `Shared/Core` (Zeitplan, Rezept-Parsing, Sprachen, Formatierung) und die eingebauten Rezepte |
 | `Tools` | Hilfsscripts (App-Icon erzeugen) |

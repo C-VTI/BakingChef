@@ -1,0 +1,168 @@
+import Foundation
+import Testing
+
+/// Timetable rules of `BakeSession` (see its documentation).
+@Suite struct BakeSessionTests {
+    let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+
+    /// 3 steps: work 10 + wait 60, work 5 + wait 30 (with reminder 45 min before), work 0 + wait 20.
+    let recipe = Recipe(name: "Test", steps: [
+        RecipeStep(title: "Mix", workMinutes: 10, waitMinutes: 60),
+        RecipeStep(title: "Shape", workMinutes: 5, waitMinutes: 30,
+                   reminder: StepReminder(minutesBefore: 45, text: "Preheat")),
+        RecipeStep(title: "Bake", waitMinutes: 20),
+    ])
+
+    func min(_ m: Double) -> Date { t0.addingTimeInterval(m * 60) }
+
+    func session() -> BakeSession { BakeSession(recipe: recipe, start: t0) }
+
+    @Test func initialSchedule() {
+        let s = session()
+        let plan = s.schedule(at: t0)
+        #expect(plan.starts == [min(0), min(70), min(105)])
+        #expect(plan.finish == min(125))
+        #expect(s.originalFinishAt == min(125))
+        #expect(s.nextIndex == 0)
+        #expect(s.progressText.contains("1"))
+    }
+
+    @Test func waitingTimeStartsWithDone() {
+        var s = session()
+        s.apply(.complete(step: 0), at: min(5))
+        let plan = s.schedule(at: min(5))
+        #expect(plan.starts[1] == min(65))
+        #expect(plan.finish == min(120))
+        #expect(s.finishDeviation(at: min(5)) == -5 * 60)
+        #expect(s.remaining(at: min(5)) == 60 * 60)
+    }
+
+    @Test func forecastFollowsAnOverdueStep() {
+        let s = session()
+        // Step 1 takes longer than its 10 min work time: it cannot be done before "now".
+        let plan = s.schedule(at: min(20))
+        #expect(plan.starts[1] == min(80))
+        #expect(plan.finish == min(135))
+        // Overdue once the due time is further back than the expected work time (10 min).
+        #expect(!s.isOverdue(at: min(5)))
+        #expect(s.isOverdue(at: min(20)))
+    }
+
+    @Test func completingAStepChecksOffEarlierOnes() {
+        var s = session()
+        s.apply(.complete(step: 1), at: min(3))
+        #expect(s.steps[0].completedAt == min(3))
+        #expect(s.steps[1].completedAt == min(3))
+        #expect(s.nextIndex == 2)
+        #expect(s.doneCount == 2)
+    }
+
+    @Test func uncompletingReopensFollowingSteps() {
+        var s = session()
+        s.apply(.complete(step: 0), at: min(5))
+        s.apply(.shift(seconds: 600))            // extra time on step 2
+        s.apply(.complete(step: 2), at: min(80))
+        s.apply(.shift(seconds: 300))            // extra time on the finish
+        s.apply(.uncomplete(step: 1))
+        #expect(s.nextIndex == 1)
+        #expect(s.steps[0].isDone)
+        #expect(!s.steps[1].isDone && !s.steps[2].isDone)
+        #expect(s.steps[1].extraSeconds == 600, "the reopened step keeps its own extra time")
+        #expect(s.steps[2].extraSeconds == 0)
+        #expect(s.finishExtraSeconds == 0)
+    }
+
+    @Test func toggle() {
+        var s = session()
+        s.toggle(0, at: min(1))
+        #expect(s.steps[0].isDone)
+        s.toggle(0, at: min(2))
+        #expect(!s.steps[0].isDone)
+    }
+
+    @Test func pauseFreezesAndResumeShifts() {
+        var s = session()
+        s.apply(.complete(step: 0), at: min(0))       // step 2 due at 60
+        s.apply(.pause, at: min(10))
+        #expect(s.isPaused)
+        // Countdown frozen at the pause moment …
+        #expect(s.remaining(at: min(30)) == 50 * 60)
+        // … and the running pause already moves the forecast.
+        #expect(s.schedule(at: min(30)).starts[1] == min(80))
+
+        s.apply(.resume, at: min(40))
+        #expect(!s.isPaused)
+        #expect(s.steps[1].extraSeconds == 30 * 60)
+        #expect(s.schedule(at: min(40)).starts[1] == min(90))
+    }
+
+    @Test func completingWhilePausedResumesFirst() {
+        var s = session()
+        s.apply(.pause, at: min(0))
+        s.apply(.complete(step: 0), at: min(15))
+        #expect(!s.isPaused)
+        #expect(s.steps[0].extraSeconds == 15 * 60)
+    }
+
+    @Test func shiftAfterAllStepsMovesTheFinish() {
+        var s = session()
+        s.apply(.complete(step: 2), at: min(0))
+        #expect(s.allStepsDone)
+        s.apply(.shift(seconds: -300))
+        #expect(s.finishExtraSeconds == -300)
+        #expect(s.schedule(at: min(0)).finish == min(15))
+        #expect(!s.isFinished(at: min(14)))
+        #expect(s.isFinished(at: min(15)))
+    }
+
+    @Test func invalidStepIndexIsIgnored() {
+        var s = session()
+        s.apply(.complete(step: 9), at: min(1))
+        s.apply(.uncomplete(step: -1), at: min(1))
+        #expect(s.doneCount == 0)
+    }
+
+    @Test func codableRoundTrip() throws {
+        var s = session()
+        s.apply(.complete(step: 0), at: min(5))
+        s.apply(.pause, at: min(6))
+        let data = try JSONEncoder().encode(s)
+        #expect(try JSONDecoder().decode(BakeSession.self, from: data) == s)
+    }
+
+    // MARK: Notifications
+
+    @Test func notificationsForTheNextStep() {
+        var s = session()
+        s.apply(.complete(step: 0), at: min(0))     // step 2 due at 60, reminder at 15
+        let plan = s.notificationPlan(now: min(0))
+
+        let reminder = plan.first { $0.id.hasSuffix("-1-reminder") }
+        #expect(reminder?.date == min(15))
+        #expect(reminder?.title == "Preheat")
+
+        #expect(plan.first { $0.id.hasSuffix("-1-pre") }?.date == min(55))
+        let due = plan.first { $0.id.hasSuffix("-1-due") }
+        #expect(due?.date == min(60))
+        #expect(due?.stepIndex == 1)
+
+        // Later steps get no pre/due notifications (they depend on when step 2 is checked off).
+        #expect(!plan.contains { $0.id.hasSuffix("-2-pre") || $0.id.hasSuffix("-2-due") })
+        #expect(plan.allSatisfy { $0.date > min(0) })
+        #expect(Set(s.notificationIDs(forStep: 1)).isSuperset(of: plan.map(\.id)))
+    }
+
+    @Test func noNotificationsWhilePaused() {
+        var s = session()
+        s.apply(.pause, at: min(0))
+        #expect(s.notificationPlan(now: min(1)).isEmpty)
+    }
+
+    @Test func readyNotificationsWhenAllStepsDone() {
+        var s = session()
+        s.apply(.complete(step: 2), at: min(0))     // finish at 20
+        let plan = s.notificationPlan(now: min(0))
+        #expect(plan.map(\.date) == [min(15), min(20)])
+        #expect(plan.allSatisfy { $0.stepIndex == nil })
+    }
+}

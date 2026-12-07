@@ -9,14 +9,16 @@ Hinweise für KI-Agenten (Claude Code, Claude Agent in Xcode) in diesem Repo.
 ## Kurzüberblick
 
 - SwiftUI-App für iPhone (iOS 17+) und Apple Watch (watchOS 10+), plus Widget-Extension für Live Activity / Dynamic Island
-- Targets: `BakingChef` (iOS), `BakingChefWidget` (Extension), `BakingChefWatch` (watchOS)
+- Targets: `BakingChef` (iOS), `BakingChefWidget` (Extension), `BakingChefWatch` (watchOS), `BakingChefTests` (Unit-Tests)
 - Kein Server, keine Abhängigkeiten von Drittpaketen; Benachrichtigungen lokal
 
 ## Build
 
 - Das Xcode-Projekt wird mit **XcodeGen** aus `project.yml` erzeugt. Neue/umbenannte/gelöschte Dateien oder Target-Änderungen → `project.yml` anpassen bzw. `xcodegen generate` ausführen, nicht `project.pbxproj` von Hand editieren.
 - Bauen z. B.: `xcodebuild -project BakingChef.xcodeproj -scheme BakingChef -destination 'generic/platform=iOS Simulator' build`
-- Es gibt (noch) keine Test-Targets.
+- Tests (Swift Testing, Target `BakingChefTests` in `Tests/`, kompiliert `Shared/Core` direkt ohne App-Host):
+  `xcodebuild -project BakingChef.xcodeproj -scheme BakingChef -destination 'platform=iOS Simulator,name=iPhone 18 Pro' test`
+- Änderungen an `Shared/Core` mit Tests absichern; eingebaute Rezepte werden automatisch auf gültiges JSON und `en`/`de` geprüft.
 
 ## Konventionen
 

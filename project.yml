@@ -53,6 +53,9 @@ targets:
     dependencies:
       - target: BakingChefWidget
       - target: BakingChefWatch
+    scheme:
+      testTargets:
+        - BakingChefTests
 
   BakingChefWidget:
     type: app-extension
@@ -93,3 +96,16 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BASE_BUNDLE_ID).watchkitapp
+
+  # Unit tests for the platform independent logic (Shared/Core), compiled in directly – no host app.
+  BakingChefTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+      - Shared/Core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
