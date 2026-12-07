@@ -2,10 +2,11 @@
 
 Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple Watch.
 
-- **Rezepte** als JSON (eingebaut: *Sauerteig Brot*, *Anstellgut auffrischen* – jeweils Englisch + Deutsch), eigene per „Importieren“
+- **Rezepte** als JSON (eingebaut: *Sauerteig Brot*, *Pizzateig*, *Anstellgut auffrischen* – jeweils Englisch + Deutsch), eigene per „Importieren“
 - **Rezept-Editor** in der App: neues Rezept mit „+“, bestehendes über „Bearbeiten“ (Name, Beschreibung, Schritte sortieren/löschen, Dauer, Wartezeit, Zutaten, Erinnerung). Oben im Editor wählt man die Sprache (Englisch / Deutsch); Texte werden pro Sprache bearbeitet, fehlende Übersetzungen sind orange markiert (der graue Platzhalter zeigt den Text, den die App sonst anzeigt). Mengen, Zeiten und Reihenfolge gelten für alle Sprachen. Beim Sichern werden Texte, die in allen Sprachen gleich sind, zu einem einfachen String zusammengefasst. Ein bearbeitetes eingebautes Rezept lässt sich auf das Original zurücksetzen
 - **Export** als JSON-Datei (einzelnes Rezept in der Detailansicht, alle in der Rezeptliste) über das Teilen-Menü: „In Dateien sichern“, AirDrop, … – wieder importierbar
 - **Menge** mit Multiplikator (0.5er-Schritte)
+- **Teiglinge** (z. B. Pizza à 200 g): Bei Rezepten mit `portion` wählt man die Anzahl Stück statt des Multiplikators; alle Mengen skalieren mit. Zur Kontrolle wird das Teiggewicht (Zutaten in g/ml/kg/l, 1 ml = 1 g) und die daraus berechnete Stückzahl angezeigt. Im Editor unter „In Stücke aufteilen“
 - **Start jetzt** → Zeitplan wird vorwärts berechnet (Bearbeitungsdauer + Wartezeit pro Schritt)
 - **Wartezeit startet mit „Erledigt“**: der nächste Schritt ist fällig um „erledigt + Wartezeit“. Spätere Schritte und „Fertig ca.“ sind eine Prognose, die sich automatisch nachführt, wenn ein Schritt länger dauert
 - **Abhaken** eines Schritts hakt alle davor mit ab (Überspringen); Tippen auf einen erledigten Schritt springt dorthin zurück und öffnet ihn samt allen folgenden wieder
@@ -85,8 +86,9 @@ cp BakingChef/Assets.xcassets/AppIcon.appiconset/AppIcon.png BakingChefWatch/Ass
 | `steps[].ingredients` | nein | `name`, `amount`, optional `amountMax` (Bereich) und `unit` (Standard `g`) |
 | `steps[].note` | nein | Notiz (erscheint in der Benachrichtigung, wenn keine Zutaten) |
 | `steps[].reminder` | nein | Zusätzliche Erinnerung `before` (`"HH:MM"`) vor dem Schritt |
+| `portion` | nein | Aufteilen in Stücke: `weight` (g pro Stück), `name` (z. B. `{ "en": "Dough balls", "de": "Teiglinge" }`). Die Menge wird dann in Stück gewählt |
 
-**Mehrsprachig:** Jedes Textfeld (`name`, `description`, `title`, `note`, `reminder.text`, `ingredients[].name`, `unit`)
+**Mehrsprachig:** Jedes Textfeld (`name`, `description`, `title`, `note`, `reminder.text`, `ingredients[].name`, `unit`, `portion.name`)
 ist entweder ein einfacher String (gilt für alle Sprachen) oder ein Objekt mit Sprachcodes, z. B.
 `{ "en": "Mix ingredients", "de": "Zutaten mischen" }`. Angezeigt wird die Sprache der App, sonst Englisch,
 sonst die erste vorhandene. Beides lässt sich im selben Rezept mischen. Fehlt die `id`, wird sie aus dem

@@ -9,6 +9,11 @@ enum Format {
 
     static func multiplier(_ value: Double) -> String { "\(amount(value))×" }
 
+    /// 5.04 → "5.0" (always one decimal, for the calculated number of pieces)
+    static func pieces(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(1)))
+    }
+
     /// 240 → "4 h", 90 → "1 h 30 min", 20 → "20 min"
     static func duration(minutes: Int) -> String {
         let h = abs(minutes) / 60, m = abs(minutes) % 60

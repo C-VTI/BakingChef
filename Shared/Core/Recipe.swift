@@ -79,6 +79,49 @@ struct Ingredient: Codable, Hashable {
 
     /// "60 g Starter"
     func text(multiplier m: Double) -> String { "\(amountText(multiplier: m)) \(name)" }
+
+    /// Weight in grams (water etc. in ml counts 1 ml = 1 g); nil for units like "tbsp".
+    var grams: Double? {
+        let factor: Double
+        switch unitText.text(for: "en").trimmingCharacters(in: .whitespaces).lowercased() {
+        case "g", "gr", "ml": factor = 1
+        case "kg", "l": factor = 1000
+        default: return nil
+        }
+        return amount * factor
+    }
+}
+
+/// The dough is divided into pieces of a fixed weight, e.g. pizza dough balls of 200 g.
+struct RecipePortion: Codable, Hashable {
+    /// Weight of one piece in grams.
+    var weight: Double
+    var nameText: LocalizedText
+
+    var name: String { nameText.text }
+
+    init(weight: Double, name: LocalizedText) {
+        self.weight = weight
+        nameText = name
+    }
+
+    enum CodingKeys: String, CodingKey { case weight, name }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        weight = try c.decode(Double.self, forKey: .weight)
+        nameText = try c.decode(LocalizedText.self, forKey: .name)
+        guard weight > 0 else {
+            throw DecodingError.dataCorruptedError(
+                forKey: .weight, in: c, debugDescription: String(localized: "The weight per piece must be greater than 0"))
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(weight, forKey: .weight)
+        try c.encode(nameText, forKey: .name)
+    }
 }
 
 /// An extra notification some time before a step is due, e.g. "Preheat the oven".
@@ -163,18 +206,22 @@ struct Recipe: Codable, Hashable, Identifiable {
     var nameText: LocalizedText
     var summaryText: LocalizedText?
     var steps: [RecipeStep]
+    /// Optional: the dough is divided into pieces (the quantity is then chosen in pieces).
+    var portion: RecipePortion?
 
     var name: String { nameText.text }
     var summary: String? { summaryText?.text }
 
-    init(id: String? = nil, name: LocalizedText, summary: LocalizedText? = nil, steps: [RecipeStep]) {
+    init(id: String? = nil, name: LocalizedText, summary: LocalizedText? = nil, steps: [RecipeStep],
+         portion: RecipePortion? = nil) {
         self.id = id ?? Recipe.slug(name.text(for: "en"))
         nameText = name
         summaryText = summary
         self.steps = steps
+        self.portion = portion
     }
 
-    enum CodingKeys: String, CodingKey { case id, name, summary = "description", steps }
+    enum CodingKeys: String, CodingKey { case id, name, summary = "description", steps, portion }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -184,6 +231,7 @@ struct Recipe: Codable, Hashable, Identifiable {
         id = rawID.isEmpty ? Recipe.slug(nameText.text(for: "en")) : rawID
         summaryText = try c.decodeIfPresent(LocalizedText.self, forKey: .summary)
         steps = try c.decode([RecipeStep].self, forKey: .steps)
+        portion = try c.decodeIfPresent(RecipePortion.self, forKey: .portion)
         guard !steps.isEmpty else {
             let name = nameText.text
             throw DecodingError.dataCorruptedError(
@@ -198,6 +246,17 @@ struct Recipe: Codable, Hashable, Identifiable {
         try c.encode(nameText, forKey: .name)
         try c.encodeIfPresent(summaryText, forKey: .summary)
         try c.encode(steps, forKey: .steps)
+        try c.encodeIfPresent(portion, forKey: .portion)
+    }
+
+    /// Total weight of all ingredients with a weight unit (g, ml, kg, l) in grams, at quantity 1×.
+    var totalWeight: Double {
+        steps.flatMap(\.ingredients).compactMap(\.grams).reduce(0, +)
+    }
+
+    /// Number of pieces the recipe makes at quantity 1× (rounded, at least 1); nil without portion.
+    var basePieces: Int? {
+        portion.map { max(1, Int((totalWeight / $0.weight).rounded())) }
     }
 
     /// Expected total duration: work + waiting time of all steps.

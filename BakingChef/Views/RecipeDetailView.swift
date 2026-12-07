@@ -5,6 +5,8 @@ struct RecipeDetailView: View {
     @Environment(\.dismiss) private var dismiss
     private let initial: Recipe
     @State private var multiplier = 1.0
+    /// Chosen number of pieces for recipes with a portion (nil = as in the recipe).
+    @State private var pieces: Int?
     @State private var showEditor = false
 
     init(recipe: Recipe) { initial = recipe }
@@ -20,21 +22,11 @@ struct RecipeDetailView: View {
                     Section { Text(summary).font(.callout).foregroundStyle(.secondary) }
                 }
 
-                Section {
-                    Stepper(value: $multiplier, in: 0.5...5, step: 0.5) {
-                        HStack {
-                            Label("Quantity", systemImage: "scalemass")
-                            Spacer()
-                            Text(Format.multiplier(multiplier))
-                                .font(.title3.bold())
-                                .monospacedDigit()
-                        }
-                    }
-                }
+                quantitySection
 
                 Section(recipe.isScheduled ? "Schedule if started now" : "Ingredients") {
                     ForEach(Array(recipe.steps.enumerated()), id: \.offset) { i, step in
-                        RecipeStepRow(step: step, multiplier: multiplier,
+                        RecipeStepRow(step: step, multiplier: scale,
                                       time: recipe.isScheduled ? startTime(of: i, from: start) : nil)
                     }
                     if recipe.isScheduled {
@@ -69,7 +61,7 @@ struct RecipeDetailView: View {
         .safeAreaInset(edge: .bottom) {
             if recipe.isScheduled {
                 Button {
-                    model.start(recipe, multiplier: multiplier)
+                    model.start(recipe, multiplier: scale)
                 } label: {
                     Label("Start now", systemImage: "play.fill")
                         .font(.headline)
@@ -79,6 +71,44 @@ struct RecipeDetailView: View {
                 .controlSize(.large)
                 .padding()
                 .background(.bar)
+            }
+        }
+    }
+
+    /// Factor for all amounts: chosen pieces / pieces of the recipe, otherwise the multiplier.
+    private var scale: Double {
+        guard let base = recipe.basePieces else { return multiplier }
+        return Double(pieces ?? base) / Double(base)
+    }
+
+    @ViewBuilder private var quantitySection: some View {
+        if let portion = recipe.portion, let base = recipe.basePieces {
+            let count = Binding(get: { pieces ?? base }, set: { pieces = $0 })
+            let total = recipe.totalWeight * scale
+            Section {
+                Stepper(value: count, in: 1...99) {
+                    HStack {
+                        Label(portion.name, systemImage: "circle.grid.2x2")
+                        Spacer()
+                        Text(count.wrappedValue, format: .number)
+                            .font(.title3.bold())
+                            .monospacedDigit()
+                    }
+                }
+            } footer: {
+                Text("Dough total \(Format.amount(total.rounded())) g = \(Format.pieces(total / portion.weight)) × \(Format.amount(portion.weight)) g")
+            }
+        } else {
+            Section {
+                Stepper(value: $multiplier, in: 0.5...5, step: 0.5) {
+                    HStack {
+                        Label("Quantity", systemImage: "scalemass")
+                        Spacer()
+                        Text(Format.multiplier(multiplier))
+                            .font(.title3.bold())
+                            .monospacedDigit()
+                    }
+                }
             }
         }
     }

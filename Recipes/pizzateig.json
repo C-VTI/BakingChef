@@ -1,0 +1,119 @@
+{
+  "id": "pizzateig",
+  "name": {
+    "en": "Pizza dough",
+    "de": "Pizzateig"
+  },
+  "description": {
+    "en": "Cold fermentation for 12–48 h in the fridge. Choose the quantity as number of dough balls of 200 g.",
+    "de": "Kalte Gare 12–48 h im Kühlschrank. Menge als Anzahl Teiglinge à 200 g wählen."
+  },
+  "portion": {
+    "weight": 200,
+    "name": {
+      "en": "Dough balls",
+      "de": "Teiglinge"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "en": "Mix ingredients",
+        "de": "Zutaten mischen"
+      },
+      "ingredients": [
+        {
+          "name": {
+            "en": "Flour",
+            "de": "Mehl"
+          },
+          "amount": 540,
+          "unit": "g"
+        },
+        {
+          "name": "Semola",
+          "amount": 60,
+          "unit": "g"
+        },
+        {
+          "name": {
+            "en": "Water",
+            "de": "Wasser"
+          },
+          "amount": 390,
+          "unit": "ml"
+        },
+        {
+          "name": {
+            "en": "Salt",
+            "de": "Salz"
+          },
+          "amount": 14.4,
+          "unit": "g"
+        },
+        {
+          "name": {
+            "en": "Yeast",
+            "de": "Hefe"
+          },
+          "amount": 4.2,
+          "unit": "g"
+        }
+      ],
+      "work": "00:05"
+    },
+    {
+      "title": {
+        "en": "Knead 5 min on speed 1",
+        "de": "5 min kneten auf erster Stufe"
+      },
+      "note": {
+        "en": "Check off when the mixer is running.",
+        "de": "Abhaken, sobald die Maschine läuft."
+      },
+      "wait": "00:05"
+    },
+    {
+      "title": {
+        "en": "Knead 10 min on speed 2",
+        "de": "10 min kneten auf zweiter Stufe"
+      },
+      "note": {
+        "en": "Check off when switching to speed 2.",
+        "de": "Abhaken beim Umschalten auf Stufe 2."
+      },
+      "wait": "00:10"
+    },
+    {
+      "title": {
+        "en": "Put in the fridge",
+        "de": "Kalt stellen"
+      },
+      "work": "00:02",
+      "wait": "01:00"
+    },
+    {
+      "title": {
+        "en": "Stretch and fold",
+        "de": "Dehnen und falten"
+      },
+      "note": {
+        "en": "Then back into the fridge for 12–48 h. Move the plan with “Adjust time” if needed.",
+        "de": "Danach 12–48 h zurück in den Kühlschrank. Plan bei Bedarf mit „Zeit anpassen“ verschieben."
+      },
+      "work": "00:05",
+      "wait": "12:00"
+    },
+    {
+      "title": {
+        "en": "Shape dough balls",
+        "de": "Teiglinge formen"
+      },
+      "note": {
+        "en": "After 12–48 h in the fridge.",
+        "de": "Nach 12–48 h im Kühlschrank."
+      },
+      "work": "00:15"
+    }
+  ]
+}

@@ -54,8 +54,7 @@
             "en": "Water",
             "de": "Wasser"
           },
-          "amount": 400,
-          "amountMax": 450,
+          "amount": 350,
           "unit": "g"
         },
         {

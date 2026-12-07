@@ -9,6 +9,7 @@ struct RecipeDraft {
     var name: LocalizedText
     var summary: LocalizedText?
     var steps: [StepDraft]
+    var portion: RecipePortion?
 
     struct StepDraft: Identifiable {
         let id = UUID()
@@ -31,6 +32,7 @@ struct RecipeDraft {
         name = recipe.nameText
         summary = recipe.summaryText
         steps = recipe.steps.map(StepDraft.init)
+        portion = recipe.portion
     }
 
     /// A new recipe with one empty step.
@@ -39,6 +41,7 @@ struct RecipeDraft {
         name = LocalizedText([:])
         summary = nil
         steps = [StepDraft()]
+        portion = nil
     }
 
     var recipe: Recipe {
@@ -46,12 +49,12 @@ struct RecipeDraft {
             var step = draft.step
             step.ingredients = draft.ingredients.map(\.ingredient)
             return step
-        })
+        }, portion: portion)
     }
 
     /// Every text of the recipe (for the translation status).
     var allTexts: [LocalizedText] {
-        var texts = [name] + [summary].compactMap { $0 }
+        var texts = [name] + [summary, portion?.nameText].compactMap { $0 }
         for draft in steps {
             texts.append(draft.step.titleText)
             texts += [draft.step.noteText, draft.step.reminder?.localizedText].compactMap { $0 }
@@ -69,6 +72,7 @@ struct RecipeDraft {
         var recipe = self.recipe
         recipe.nameText = n(recipe.nameText)
         recipe.summaryText = n(recipe.summaryText)
+        if let portion = recipe.portion { recipe.portion?.nameText = n(portion.nameText) }
         for i in recipe.steps.indices {
             recipe.steps[i].titleText = n(recipe.steps[i].titleText)
             recipe.steps[i].noteText = n(recipe.steps[i].noteText)
@@ -94,6 +98,10 @@ struct RecipeDraft {
         }
         if steps.contains(where: { $0.ingredients.contains { $0.ingredient.nameText.isEmpty } }) {
             return "Every ingredient needs a name."
+        }
+        if let portion {
+            if portion.nameText.isEmpty { return "The pieces need a name." }
+            if portion.weight <= 0 { return "Enter the weight per piece." }
         }
         return nil
     }
@@ -209,6 +217,8 @@ struct RecipeEditorView: View {
 
                 stepsSection
 
+                portionSection
+
                 if let problem = draft.problem {
                     Section {
                         Label(problem, systemImage: "exclamationmark.triangle")
@@ -310,6 +320,50 @@ struct RecipeEditorView: View {
         } footer: {
             Text("Swipe left to delete a step.")
         }
+    }
+
+    private var portionSection: some View {
+        Section {
+            Toggle("Divide into pieces", isOn: portionEnabled)
+            if draft.portion != nil {
+                LocalizedTextField(label: "Name of the pieces", text: portionName)
+                LabeledContent("Weight per piece") {
+                    HStack(spacing: 6) {
+                        NumberField(placeholder: "Weight", value: portionWeight)
+                            .frame(maxWidth: 90)
+                            .textFieldStyle(.roundedBorder)
+                        Text(verbatim: "g")
+                    }
+                }
+                if let portion = draft.portion, portion.weight > 0 {
+                    let total = draft.recipe.totalWeight
+                    LabeledContent("Dough total") {
+                        Text("\(Format.amount(total.rounded())) g = \(Format.pieces(total / portion.weight)) pieces")
+                            .monospacedDigit()
+                    }
+                }
+            }
+        } footer: {
+            Text("The quantity is then chosen in pieces. Ingredients in g, ml, kg or l count towards the dough weight (1 ml = 1 g).")
+        }
+    }
+
+    private var portionEnabled: Binding<Bool> {
+        Binding(get: { draft.portion != nil },
+                set: {
+                    draft.portion = $0
+                        ? RecipePortion(weight: 200, name: LocalizedText(["en": "dough balls", "de": "Teiglinge"]))
+                        : nil
+                })
+    }
+
+    private var portionName: Binding<LocalizedText> {
+        Binding(get: { draft.portion?.nameText ?? LocalizedText([:]) },
+                set: { draft.portion?.nameText = $0 })
+    }
+
+    private var portionWeight: Binding<Double?> {
+        Binding(get: { draft.portion?.weight }, set: { draft.portion?.weight = $0 ?? 0 })
     }
 
     private func number(of step: RecipeDraft.StepDraft) -> Int {
