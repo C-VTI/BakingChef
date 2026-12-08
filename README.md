@@ -10,7 +10,7 @@ Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple
 - **Start jetzt** → Zeitplan wird vorwärts berechnet (Bearbeitungsdauer + Wartezeit pro Schritt)
 - **Wartezeit startet mit „Erledigt“**: der nächste Schritt ist fällig um „erledigt + Wartezeit“. Spätere Schritte und „Fertig ca.“ sind eine Prognose, die sich automatisch nachführt, wenn ein Schritt länger dauert
 - **Abhaken** eines Schritts hakt alle davor mit ab (Überspringen); Tippen auf einen erledigten Schritt springt dorthin zurück und öffnet ihn samt allen folgenden wieder
-- **Benachrichtigungen** (lokal, kein Server) für den nächsten Schritt: 5 min vorher, bei Fälligkeit (mit Knopf „Erledigt ✓“); „Fertig“, sobald alles abgehakt ist. Optional pro Schritt eine eigene Erinnerung (z. B. Ofen vorheizen) – gemäss Prognose, wird bei jeder Änderung neu geplant
+- **Benachrichtigungen** (lokal, kein Server) für den nächsten Schritt: 5 min vorher, bei Fälligkeit (mit Knopf „Erledigt ✓“); „Fertig“, sobald alles abgehakt ist. Optional pro Schritt eine eigene Erinnerung (z. B. Ofen vorheizen) – gemäss Prognose, wird bei jeder Änderung neu geplant. Die Erlaubnis wird erst beim ersten „Start jetzt“ abgefragt; ohne Erlaubnis funktioniert die App weiter, nur ohne Erinnerungen
 - **Pause** (Kühlschrank): Countdown friert ein, beim Fortsetzen verschiebt sich der nächste Schritt (und damit alle folgenden) um die Pausendauer
 - **Zeit anpassen** mit dem iOS-Timer-Scrollrad: Restzeit direkt setzen oder Plan später/früher verschieben (auch: Tipp auf den Countdown)
 - **Live Activity**: Countdown auf dem Sperrbildschirm / in der Dynamic Island

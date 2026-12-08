@@ -53,6 +53,7 @@
 		E8EA41A7CFADC64D91315082 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B3B9F1B190714F745408B7F0 /* Localizable.xcstrings */; };
 		EC2C2EE10A85398BB8A62F40 /* LocalizedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D1FA66BDA7CB69759ABBA90 /* LocalizedText.swift */; };
 		EE942D435EE7C39C8ECDEC52 /* PhoneConnectivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15A5247C8081638A0BAC153 /* PhoneConnectivity.swift */; };
+		F9DAB7E52CBA9898A9A46A85 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 96A2CBEC4432312F8EBC8632 /* PrivacyInfo.xcprivacy */; };
 		FF5B5E4EB7224C24F90BD1C5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9541FB6B022C6EC4C6C0F9A4 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -122,6 +123,7 @@
 		90CF2F46BCD98C1D14C85217 /* RecipeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListView.swift; sourceTree = "<group>"; };
 		95386AB814D0BFAA7389FCD9 /* RecipeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeTests.swift; sourceTree = "<group>"; };
 		9541FB6B022C6EC4C6C0F9A4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		96A2CBEC4432312F8EBC8632 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		97633D6FFA0F5B69427F8B63 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
 		A060F94E81406E46FA2C1A8F /* RecipeEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeEditorView.swift; sourceTree = "<group>"; };
 		A125D618CA899D0F503B31F9 /* BakingChefApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BakingChefApp.swift; sourceTree = "<group>"; };
@@ -182,6 +184,7 @@
 				CCAD7C86BAB21F510F26133B /* LiveActivityController.swift */,
 				32FAA17723C2DA76C5831F96 /* NotificationManager.swift */,
 				B15A5247C8081638A0BAC153 /* PhoneConnectivity.swift */,
+				96A2CBEC4432312F8EBC8632 /* PrivacyInfo.xcprivacy */,
 				E519A9A19EE2FB4C6DD01C10 /* RecipeFile.swift */,
 				1E59B6FC0A492F99361AB334 /* RecipeStore.swift */,
 				99E7AC05104D35C8E3417C2E /* Views */,
@@ -424,6 +427,7 @@
 			files = (
 				FF5B5E4EB7224C24F90BD1C5 /* Assets.xcassets in Resources */,
 				D18C86B7B546E584B9ACFA46 /* Localizable.xcstrings in Resources */,
+				F9DAB7E52CBA9898A9A46A85 /* PrivacyInfo.xcprivacy in Resources */,
 				05532A052AFFE545F8D64FBF /* Recipes in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

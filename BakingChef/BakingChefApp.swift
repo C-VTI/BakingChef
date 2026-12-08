@@ -21,9 +21,6 @@ struct BakingChefApp: App {
             .task {
                 try? await Task.sleep(for: .seconds(1.6))
                 withAnimation(.easeInOut(duration: 0.4)) { showSplash = false }
-                try? await Task.sleep(for: .seconds(0.4))
-                // Ask only now, so the system dialog does not cover the start screen.
-                await model.requestNotificationPermission()
             }
         }
         .onChange(of: scenePhase) { _, phase in

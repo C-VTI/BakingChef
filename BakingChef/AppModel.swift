@@ -98,6 +98,11 @@ final class AppModel {
 
     func start(_ recipe: Recipe, multiplier: Double) {
         setSession(BakeSession(recipe: recipe, multiplier: multiplier))
+        // Ask only when notifications are needed (App Review); without permission the app works as well.
+        Task {
+            await requestNotificationPermission()
+            NotificationManager.shared.reschedule(for: session)
+        }
     }
 
     func endSession() { setSession(nil) }
