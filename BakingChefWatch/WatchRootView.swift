@@ -19,6 +19,8 @@ struct WatchRootView: View {
 private struct WatchSessionView: View {
     @Environment(WatchModel.self) private var model
     let session: BakeSession
+    /// Countdown size that grows with the text size setting.
+    @ScaledMetric(relativeTo: .title) private var countdownSize: CGFloat = 34
 
     var body: some View {
         List {
@@ -30,7 +32,9 @@ private struct WatchSessionView: View {
                     Text(session.nextTitle)
                         .font(.headline)
                     SessionCountdown(session: session)
-                        .font(.system(size: 34, weight: .semibold, design: .rounded))
+                        .font(.system(size: countdownSize, weight: .semibold, design: .rounded))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                     if let next = session.nextIndex {
                         ForEach(session.recipe.steps[next].ingredients, id: \.self) { ingredient in
                             Text(ingredient.text(multiplier: session.multiplier))
@@ -65,15 +69,19 @@ private struct WatchSessionView: View {
                     HStack {
                         Image(systemName: session.steps[i].isDone ? "checkmark.circle.fill" : "circle")
                             .foregroundStyle(session.steps[i].isDone ? .green : .secondary)
+                            .accessibilityHidden(true)
                         VStack(alignment: .leading) {
                             Text(session.recipe.steps[i].title).font(.footnote)
                             Text(Format.dayTime(session.steps[i].completedAt ?? schedule.starts[i]))
                                 .font(.caption2).foregroundStyle(.secondary)
                         }
                     }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityValue(session.steps[i].isDone ? Text("Done") : Text(verbatim: ""))
                 }
                 HStack {
                     Image(systemName: "flag.checkered")
+                        .accessibilityHidden(true)
                     Text("Ready approx. \(Format.dayTime(schedule.finish))").font(.footnote)
                 }
             }

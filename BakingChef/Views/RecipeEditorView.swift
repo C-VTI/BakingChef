@@ -150,7 +150,7 @@ private struct LocalizedTextField: View {
                       axis: axis)
             if !translated && !text.isEmpty {
                 Image(systemName: "character.bubble")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color.warning)
                     .accessibilityLabel(Text("Not translated"))
             }
         }
@@ -223,7 +223,7 @@ struct RecipeEditorView: View {
                 if let problem = draft.problem {
                     Section {
                         Label(problem, systemImage: "exclamationmark.triangle")
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Color.warning)
                     }
                 }
 
@@ -282,7 +282,7 @@ struct RecipeEditorView: View {
             if missing > 0 {
                 Label("\(missing) texts not translated into \(languageName(language))",
                       systemImage: "character.bubble")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color.warning)
             }
             Text("Texts are edited per language. Amounts, times and the order of the steps apply to all languages.")
         }
@@ -416,7 +416,7 @@ private struct StepSummaryRow: View {
             if untranslated {
                 Spacer()
                 Image(systemName: "character.bubble")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color.warning)
                     .accessibilityLabel(Text("Not translated"))
             }
         }
@@ -564,12 +564,13 @@ private struct DurationRow: View {
     var body: some View {
         LabeledContent(title) {
             HStack(spacing: 0) {
+                // The title as label, so VoiceOver says "Work time, 1 h" instead of just "1 h".
                 Picker(selection: hours) {
                     ForEach(0..<48, id: \.self) { Text("\($0) h").tag($0) }
-                } label: { EmptyView() }
+                } label: { Text(title) }
                 Picker(selection: mins) {
                     ForEach(minuteOptions, id: \.self) { Text("\($0) min").tag($0) }
-                } label: { EmptyView() }
+                } label: { Text(title) }
             }
             .pickerStyle(.menu)
             .labelsHidden()

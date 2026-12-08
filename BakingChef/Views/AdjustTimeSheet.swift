@@ -32,43 +32,44 @@ struct AdjustTimeSheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 16) {
-                Picker("Mode", selection: $mode) {
-                    ForEach(Mode.allCases) { Text($0.title).tag($0) }
-                }
-                .pickerStyle(.segmented)
-
-                if mode == .shift {
-                    Picker("Direction", selection: $later) {
-                        Text("Later").tag(true)
-                        Text("Earlier").tag(false)
+            // Scrollable, so nothing is cut off with large text sizes.
+            ScrollView {
+                VStack(spacing: 16) {
+                    Picker("Mode", selection: $mode) {
+                        ForEach(Mode.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
-                }
 
-                CountdownWheel(duration: $duration)
-                    .frame(height: 180)
+                    if mode == .shift {
+                        Picker("Direction", selection: $later) {
+                            Text("Later").tag(true)
+                            Text("Earlier").tag(false)
+                        }
+                        .pickerStyle(.segmented)
+                    }
 
-                if mode == .shift {
-                    HStack {
-                        ForEach([5, 10, 15, 30], id: \.self) { minutes in
-                            Button("\(minutes) min") { duration = TimeInterval(minutes * 60) }
-                                .buttonStyle(.bordered)
+                    CountdownWheel(duration: $duration)
+                        .frame(height: 180)
+
+                    if mode == .shift {
+                        HStack {
+                            ForEach([5, 10, 15, 30], id: \.self) { minutes in
+                                Button("\(minutes) min") { duration = TimeInterval(minutes * 60) }
+                                    .buttonStyle(.bordered)
+                            }
                         }
                     }
-                }
 
-                VStack(spacing: 2) {
-                    Text("\(session.nextTitle): \(Format.dayTime(session.nextDue.addingTimeInterval(delta)))")
-                    Text("Ready approx. \(Format.dayTime(session.finish(at: .now).addingTimeInterval(delta)))")
+                    VStack(spacing: 2) {
+                        Text("\(session.nextTitle): \(Format.dayTime(session.nextDue.addingTimeInterval(delta)))")
+                        Text("Ready approx. \(Format.dayTime(session.finish(at: .now).addingTimeInterval(delta)))")
+                    }
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
                 }
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .monospacedDigit()
-
-                Spacer(minLength: 0)
+                .padding()
             }
-            .padding()
             .navigationTitle(mode == .remaining ? Text("Next step in") : Text("Shift plan"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

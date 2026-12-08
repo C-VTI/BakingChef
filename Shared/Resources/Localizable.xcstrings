@@ -381,6 +381,16 @@
         }
       }
     },
+    "Checks off this step and all steps before it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hakt diesen Schritt und alle davor ab."
+          }
+        }
+      }
+    },
     "Create recipes with “+” or import JSON files. Swipe to delete your own recipes or to reset edited built-in ones." : {
       "localizations" : {
         "de" : {
@@ -537,6 +547,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fällig um %@"
+          }
+        }
+      }
+    },
+    "Due for %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fällig seit %@"
           }
         }
       }
@@ -871,6 +891,16 @@
         }
       }
     },
+    "Next step in %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächster Schritt in %@"
+          }
+        }
+      }
+    },
     "Next step · %lld/%lld" : {
       "localizations" : {
         "de" : {
@@ -1097,6 +1127,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text der Erinnerung"
+          }
+        }
+      }
+    },
+    "Reopens this step and all steps after it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet diesen Schritt und alle folgenden wieder."
           }
         }
       }

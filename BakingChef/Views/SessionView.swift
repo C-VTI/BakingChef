@@ -57,6 +57,8 @@ private struct StatusCard: View {
     let now: Date
     let finish: Date
     @Binding var showAdjust: Bool
+    /// Countdown size that grows with the text size setting.
+    @ScaledMetric(relativeTo: .largeTitle) private var countdownSize: CGFloat = 56
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -93,7 +95,7 @@ private struct StatusCard: View {
             if session.isPaused {
                 Label("Paused for \(Format.countdown(now.timeIntervalSince(session.pausedAt!)))",
                       systemImage: "snowflake")
-                    .foregroundStyle(.blue)
+                    .foregroundStyle(Color.paused)
             } else if let next {
                 if isDue {
                     Text("Now · \(next + 1)/\(session.steps.count)")
@@ -113,15 +115,24 @@ private struct StatusCard: View {
 
         HStack(alignment: .firstTextBaseline) {
             Text(Format.signedCountdown(remaining))
-                .font(.system(size: 56, weight: .semibold, design: .rounded))
+                .font(.system(size: countdownSize, weight: .semibold, design: .rounded))
                 .monospacedDigit()
-                .foregroundStyle(overdue ? .red : (isDue ? .orange : .primary))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .foregroundStyle(overdue ? Color.overdue : (isDue ? Color.warning : Color.primary))
                 .contentTransition(.numericText(countsDown: true))
                 .onTapGesture { if !session.isPaused { showAdjust = true } }
+                // VoiceOver: read "Next step in 4 min" instead of "minus 4 colon 09"; tapping adjusts the time.
+                .accessibilityLabel(remaining < 0
+                                    ? Text("Due for \(Format.duration(seconds: remaining))")
+                                    : Text("Next step in \(Format.duration(seconds: remaining))"))
+                .accessibilityAddTraits(session.isPaused ? .updatesFrequently : [.isButton, .updatesFrequently])
+                .accessibilityHint(session.isPaused ? Text(verbatim: "") : Text("Adjust time"))
+                .accessibilityAction { if !session.isPaused { showAdjust = true } }
             Spacer()
         }
         if overdue {
-            Text("overdue – waiting time starts with “Done”").font(.caption).foregroundStyle(.red)
+            Text("overdue – waiting time starts with “Done”").font(.caption).foregroundStyle(Color.overdue)
         } else if isDue {
             Group {
                 if session.nextWorkSeconds > 0 {
@@ -130,7 +141,7 @@ private struct StatusCard: View {
                     Text("Do it now")
                 }
             }
-            .font(.caption).foregroundStyle(.orange)
+            .font(.caption).foregroundStyle(Color.warning)
         }
 
         VStack(alignment: .leading, spacing: 2) {
@@ -143,7 +154,7 @@ private struct StatusCard: View {
                 Text("Ready approx. \(Format.dayTime(finish, relativeTo: now))")
                 if abs(deviation) >= 60 {
                     Text("(\(Format.signedMinutes(deviation)))")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Color.warning)
                 }
             }
         }
@@ -213,7 +224,8 @@ private struct SessionStepRow: View {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 Image(systemName: state.isDone ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundStyle(state.isDone ? Color.green : (isNext ? Color.accentColor : Color.secondary))
+                    .foregroundStyle(state.isDone ? Color.done : (isNext ? Color.accentColor : Color.secondary))
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(step.title)
                         .font(isNext ? .body.bold() : .body)
@@ -227,9 +239,12 @@ private struct SessionStepRow: View {
                 VStack(alignment: .trailing, spacing: 2) {
                     if let done = state.completedAt {
                         Text(Format.time(done))
+                    } else if isNext {
+                        Text(Format.dayTime(start, relativeTo: now))
                     } else {
-                        // Only the next step has a fixed time, later ones are a forecast.
-                        Text((isNext ? "" : "~") + Format.dayTime(start, relativeTo: now))
+                        // Later steps are a forecast.
+                        Text(verbatim: "~" + Format.dayTime(start, relativeTo: now))
+                            .accessibilityLabel(Text("approx. \(Format.dayTime(start, relativeTo: now))"))
                     }
                 }
                 .monospacedDigit()
@@ -238,6 +253,11 @@ private struct SessionStepRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        // The check mark and the strikethrough are only visual: tell VoiceOver the state.
+        .accessibilityValue(state.isDone ? Text("Done") : Text(verbatim: ""))
+        .accessibilityHint(state.isDone
+                           ? Text("Reopens this step and all steps after it.")
+                           : Text("Checks off this step and all steps before it."))
     }
 }
 

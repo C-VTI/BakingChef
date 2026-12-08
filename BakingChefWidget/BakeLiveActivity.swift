@@ -42,6 +42,7 @@ struct BakeLiveActivity: Widget {
             } compactLeading: {
                 Image(systemName: context.state.pausedAt == nil ? "timer" : "snowflake")
                     .foregroundStyle(.orange)
+                    .accessibilityLabel(context.state.pausedAt == nil ? Text("Next step") : Text("Paused"))
             } compactTrailing: {
                 CountdownText(state: context.state, isStale: context.isStale)
                     .monospacedDigit()
@@ -50,6 +51,7 @@ struct BakeLiveActivity: Widget {
             } minimal: {
                 Image(systemName: context.state.pausedAt == nil ? "timer" : "snowflake")
                     .foregroundStyle(.orange)
+                    .accessibilityLabel(context.state.pausedAt == nil ? Text("Next step") : Text("Paused"))
             }
         }
     }
@@ -81,7 +83,9 @@ private struct LockScreenView: View {
                 }
                 Spacer()
                 CountdownText(state: state, isStale: isStale)
-                    .font(.system(size: 36, weight: .semibold, design: .rounded))
+                    .font(.system(.largeTitle, design: .rounded, weight: .semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
                     .monospacedDigit()
                     .multilineTextAlignment(.trailing)
                     .frame(maxWidth: 150, alignment: .trailing)
@@ -90,6 +94,7 @@ private struct LockScreenView: View {
             if state.pausedAt == nil {
                 HStack(spacing: 4) {
                     Image(systemName: "flag.checkered")
+                        .accessibilityHidden(true)
                     Text("Ready approx.")
                     Text(state.finishAt, style: .time)
                 }
@@ -111,6 +116,7 @@ private struct CountdownText: View {
         if state.pausedAt != nil {
             Image(systemName: "snowflake")
                 .foregroundStyle(.blue)
+                .accessibilityLabel(Text("Paused"))
         } else if isStale || state.dueAt <= state.updatedAt {
             // `.timer` counts up for dates in the past.
             (Text(verbatim: "+") + Text(state.dueAt, style: .timer))

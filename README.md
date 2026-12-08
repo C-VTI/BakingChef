@@ -16,6 +16,7 @@ Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple
 - **Live Activity**: Countdown auf dem Sperrbildschirm / in der Dynamic Island
 - **Apple Watch**: Countdown, Erledigt, +5 min, Pause. Benachrichtigungen kommen auf die Uhr, wenn das iPhone gesperrt ist
 - **Startbildschirm**: Brot und App-Name; das Brot „geht auf“ (pulsiert leicht, nicht bei „Bewegung reduzieren“)
+- **Barrierefreiheit**: VoiceOver liest Countdown, Schritt-Status und Bedienelemente verständlich vor; Countdowns wachsen mit der Textgrösse; Statusfarben (fällig, überfällig, Pause, erledigt) haben im hellen Modus genügend Kontrast (≥ 4.5:1)
 - **Sprachen**: Englisch (Standard) und Deutsch – App, Watch, Live Activity, Benachrichtigungen und Rezepte folgen der Gerätesprache (bzw. der App-Sprache unter *Einstellungen → BakingChef → Sprache*)
 
 ## Einrichten
