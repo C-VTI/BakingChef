@@ -48,6 +48,21 @@ brew install xcodegen   # einmalig
 xcodegen generate
 ```
 
+## Veröffentlichen (TestFlight / App Store)
+
+Voraussetzung: Apple Developer Program und die App in [App Store Connect](https://appstoreconnect.apple.com)
+angelegt (Texte und Angaben: `AppStore/metadata.md`, Support- und Datenschutz-URL: `docs/` via GitHub Pages).
+
+1. In `project.yml` die Build-Nummer `CURRENT_PROJECT_VERSION` erhöhen (bei **jedem** Upload), für eine neue
+   Version zusätzlich `MARKETING_VERSION` (z. B. `1.1`) → `xcodegen generate`.
+2. Xcode: Ziel **Any iOS Device (arm64)** → **Product → Archive** → im Organizer **Distribute App → App Store Connect**.
+   Watch-App und Live Activity sind im Archiv enthalten.
+3. In App Store Connect unter **TestFlight** selbst testen, dann die Version mit dem Build **zur Prüfung einreichen**
+   (Hinweise für App Review: `AppStore/metadata.md`).
+
+Bereits erfüllt: Privacy Manifest (`UserDefaults`, Grund `CA92.1`), `ITSAppUsesNonExemptEncryption = NO`,
+App-Icon ohne Transparenz, Benachrichtigungs-Erlaubnis erst bei Bedarf.
+
 ## App-Icon
 
 Das Icon (Brotlaib im Vintage-Stil) wird per Script gezeichnet und liegt als 1024×1024-PNG in
@@ -119,10 +134,10 @@ Eigene, importierte und bearbeitete Rezepte liegen in der App unter `Documents/R
 | Ordner | Inhalt |
 |---|---|
 | `Shared/Core` | Plattformunabhängig: Rezept-Modell und JSON-Parsing (`Recipe`), mehrsprachige Texte (`LocalizedText`), Zeitplan und Benachrichtigungsplan (`BakeSession`), Formatierung (`Format`), iPhone ⇄ Watch (`Sync`) |
-| `Shared/UI` | Countdown-View (iPhone + Watch) |
+| `Shared/UI` | Countdown-View der Watch (`SessionCountdown`) |
 | `Shared/LiveActivity` | Daten der Live Activity |
 | `Shared/Resources` | `Localizable.xcstrings`: UI-Texte (Englisch als Quelle, deutsche Übersetzung) für alle Targets |
-| `BakingChef` | iPhone-App: Zustand (`AppModel`), Rezeptdateien (`RecipeStore`), Export (`RecipeFile`), Benachrichtigungen, Live Activity, Watch-Sync, `Views/` |
+| `BakingChef` | iPhone-App: Zustand (`AppModel`), Rezeptdateien (`RecipeStore`), Export (`RecipeFile`), Benachrichtigungen, Live Activity, Watch-Sync, `Views/` (inkl. Statusfarben mit genügend Kontrast: `StatusColors`), Privacy Manifest (`PrivacyInfo.xcprivacy`) |
 | `BakingChefWidget` | Live Activity / Dynamic Island |
 | `BakingChefWatch` | Watch-App |
 | `Recipes` | Eingebaute Rezepte |

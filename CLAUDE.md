@@ -11,6 +11,7 @@ Hinweise für KI-Agenten (Claude Code, Claude Agent in Xcode) in diesem Repo.
 - SwiftUI-App für iPhone (iOS 17+) und Apple Watch (watchOS 10+), plus Widget-Extension für Live Activity / Dynamic Island
 - Targets: `BakingChef` (iOS), `BakingChefWidget` (Extension), `BakingChefWatch` (watchOS), `BakingChefTests` (Unit-Tests)
 - Kein Server, keine Abhängigkeiten von Drittpaketen; Benachrichtigungen lokal
+- Ziel: Veröffentlichung im App Store (Developer Program aktiv) – Ablauf siehe README „Veröffentlichen“
 
 ## Build
 
@@ -25,7 +26,9 @@ Hinweise für KI-Agenten (Claude Code, Claude Agent in Xcode) in diesem Repo.
 - Plattformunabhängige Logik (Modell, Zeitplan `BakeSession`, Sync) gehört nach `Shared/Core`, nicht in die App-Targets.
 - UI-Texte: Englisch als Quellstring im Code, deutsche Übersetzung in `Shared/Resources/Localizable.xcstrings` ergänzen. Neue Texte immer in beiden Sprachen.
 - Rezepttexte sind mehrsprachig (`LocalizedText`: String oder `{ "en": …, "de": … }`); eingebaute Rezepte in `Recipes/` immer mit `en` und `de`.
-- Bei neuen oder geänderten Features die Feature-Liste in der README.md nachführen.
+- Bei neuen oder geänderten Features die Feature-Liste in der README.md nachführen – und die Store-Beschreibung in `AppStore/metadata.md` (en + de, Längenlimits beachten).
+- Barrierefreiheit: Textstile statt fester Schriftgrössen (sonst `@ScaledMetric`); Bedienelemente ohne Text und reine Status-Symbole brauchen ein VoiceOver-Label bzw. `.accessibilityHidden(true)`. Im iPhone-UI für Status `Color.warning` / `.overdue` / `.paused` / `.done` (`StatusColors.swift`) statt `.orange` / `.red` / `.blue` / `.green` – die Systemfarben sind im hellen Modus zu kontrastarm.
+- Datenschutz: Die App erhebt keine Daten. Kommen Netzwerk, Drittcode oder weitere „Required Reason“-APIs (z. B. Dateidaten, Systemlaufzeit) dazu → `BakingChef/PrivacyInfo.xcprivacy`, `docs/privacy.md` und die Angaben in App Store Connect anpassen.
 
 ## Git
 
