@@ -128,3 +128,5 @@ Eigene, importierte und bearbeitete Rezepte liegen in der App unter `Documents/R
 | `Recipes` | Eingebaute Rezepte |
 | `Tests` | Unit-Tests für `Shared/Core` (Zeitplan, Rezept-Parsing, Sprachen, Formatierung) und die eingebauten Rezepte |
 | `Tools` | Hilfsscripts (App-Icon erzeugen) |
+| `AppStore` | Texte und Angaben für App Store Connect (Englisch/Deutsch), Hinweise für App Review |
+| `docs` | Support- und Datenschutz-Seite (GitHub Pages: https://c-vti.github.io/BakingChef/) |
