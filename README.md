@@ -18,19 +18,27 @@ Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple
 - **Startbildschirm**: Brot und App-Name; das Brot „geht auf“ (pulsiert leicht, nicht bei „Bewegung reduzieren“)
 - **Sprachen**: Englisch (Standard) und Deutsch – App, Watch, Live Activity, Benachrichtigungen und Rezepte folgen der Gerätesprache (bzw. der App-Sprache unter *Einstellungen → BakingChef → Sprache*)
 
-## Einrichten (gratis Apple-ID)
+## Einrichten
 
-1. Xcode öffnen → **Settings → Accounts** → Apple-ID hinzufügen (ergibt ein „Personal Team“).
+Funktioniert mit einer gratis Apple-ID („Personal Team“) oder mit dem Apple Developer Program (99 USD/Jahr).
+
+1. Xcode öffnen → **Settings → Apple Accounts** → Apple-ID hinzufügen. Es erscheinen die Teams dieser Apple-ID: gratis ein „Personal Team“, mit Developer Program das bezahlte Team.
 2. `BakingChef.xcodeproj` öffnen.
 3. In `project.yml` (danach `xcodegen generate`) oder im Projekt **BakingChef** → Tab *Build Settings* (Ebene Projekt, nicht Target):
    - `BASE_BUNDLE_ID` auf etwas Eindeutiges ändern, z. B. `ch.<deinname>.bakingchef`
-   - `DEVELOPMENT_TEAM` → die ID deines Personal Teams (eingetragen ist die des Repo-Besitzers; alternativ in jedem der 3 Targets unter *Signing & Capabilities* das Team wählen)
+   - `DEVELOPMENT_TEAM` → die ID deines Teams (Xcode → Settings → Apple Accounts bzw. developer.apple.com → *Membership details*). Eingetragen ist die des Repo-Besitzers; alternativ in den App-Targets (`BakingChef`, `BakingChefWidget`, `BakingChefWatch`) unter *Signing & Capabilities* das Team wählen
 4. iPhone per Kabel verbinden, auf dem iPhone **Einstellungen → Datenschutz & Sicherheit → Entwicklermodus** aktivieren.
 5. Schema **BakingChef** + dein iPhone wählen → ▶︎ Run.
 6. Beim ersten Start auf dem iPhone: **Einstellungen → Allgemein → VPN & Geräteverwaltung** → Entwickler-App vertrauen.
 7. Watch: Die Watch-App wird mit der iPhone-App installiert (ggf. in der Watch-App auf dem iPhone unter „Verfügbare Apps“ installieren). Alternativ Schema **BakingChefWatch** mit deiner Uhr als Ziel starten. Auf der Uhr ebenfalls den Entwicklermodus aktivieren.
 
-> ⚠️ Mit der **gratis** Apple-ID läuft die App nach **7 Tagen** ab → einfach erneut aus Xcode starten (Daten bleiben erhalten). Mit dem Developer Program (99 USD/Jahr) 1 Jahr + TestFlight.
+| | Gratis Apple-ID | Developer Program |
+|---|---|---|
+| App läuft ab nach | **7 Tagen** → erneut aus Xcode starten (Daten bleiben erhalten) | 1 Jahr |
+| TestFlight / App Store | – | ja |
+| iCloud, Push u. a. Capabilities | eingeschränkt | ja |
+
+> Nach dem Wechsel zum Developer Program die App einmal neu aus Xcode starten – erst dann gilt die neue Signatur (1 Jahr). Die Team-ID kann dabei gleich bleiben.
 
 Projektdatei neu erzeugen (nach Änderungen an `project.yml` oder neuen Dateien):
 

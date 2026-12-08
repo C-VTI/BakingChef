@@ -12,7 +12,7 @@ settings:
   base:
     # ⬇︎ Change once to something unique (e.g. ch.<deinname>.bakingchef) – all targets derive from it.
     BASE_BUNDLE_ID: ch.vti.bakingchef
-    # ⬇︎ Your "Personal Team" ID (Xcode → Settings → Accounts). Can also be picked in Xcode per target.
+    # ⬇︎ Your team ID (Personal Team or Developer Program; Xcode → Settings → Apple Accounts). Can also be picked in Xcode per target.
     DEVELOPMENT_TEAM: 8G6Z3V2YZ2
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
