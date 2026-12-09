@@ -59,15 +59,17 @@ final class LiveActivityController {
         // Once the step is due the widget is re-rendered as stale and counts the overdue time up.
         let content = ActivityContent(state: state,
                                       staleDate: session.isPaused ? nil : state.dueAt)
-        let running = activities.filter { $0.activityState == .active || $0.activityState == .stale }
-        if let current = running.first {
+        let current = activities.first { $0.activityState == .active || $0.activityState == .stale }
+        // Only one Live Activity: remove all others from the lock screen right away. This includes
+        // ones iOS has ended itself after 8 h – they stay visible for up to 4 more hours with an
+        // old step, above the new one started below.
+        for activity in activities where activity.id != current?.id {
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
+        if let current {
             await current.update(content)
-            // Only one Live Activity for all bakes.
-            for activity in activities where activity.id != current.id {
-                await activity.end(nil, dismissalPolicy: .immediate)
-            }
         } else if ActivityAuthorizationInfo().areActivitiesEnabled {
-            // iOS ends Live Activities after ~8 h; a new one is started the next time the app is opened.
+            // A new one after iOS ended the old one (8 h limit), started the next time the app is opened.
             _ = try? Activity.request(attributes: BakeActivityAttributes(), content: content, pushType: nil)
         }
     }
