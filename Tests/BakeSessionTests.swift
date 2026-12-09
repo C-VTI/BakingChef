@@ -46,6 +46,12 @@ import Testing
         // Overdue once the due time is further back than the expected work time (10 min).
         #expect(!s.isOverdue(at: min(5)))
         #expect(s.isOverdue(at: min(20)))
+        // Due as soon as its time has come (but not while paused).
+        #expect(!s.isDue(at: min(-1)))
+        #expect(s.isDue(at: min(5)))
+        var paused = s
+        paused.apply(.pause, at: min(5))
+        #expect(!paused.isDue(at: min(6)))
     }
 
     @Test func completingAStepChecksOffEarlierOnes() {

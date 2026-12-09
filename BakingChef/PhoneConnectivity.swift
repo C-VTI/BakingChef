@@ -21,7 +21,7 @@ final class PhoneConnectivity: NSObject, WCSessionDelegate {
 
     private func handle(_ message: [String: Any]) {
         guard let decoded = SyncCodec.decodeMessage(message) else { return }
-        Task { @MainActor in AppModel.shared.handleRemote(decoded.1, sessionID: decoded.0) }
+        Task { @MainActor in AppModel.shared.apply(decoded.1, to: decoded.0) }
     }
 
     // MARK: WCSessionDelegate

@@ -117,10 +117,10 @@ struct BakeSession: Codable, Hashable, Identifiable {
     func finish(at now: Date) -> Date { schedule(at: now).finish }
     /// Seconds until `nextDue`; negative = the step is due (time since).
     func remaining(at now: Date) -> TimeInterval { nextDue.timeIntervalSince(clock(now)) }
+    /// The next step is due (its time has come, not paused).
+    func isDue(at now: Date) -> Bool { !isPaused && nextIndex != nil && remaining(at: now) < 0 }
     /// The next step is due and takes longer than its expected work time.
-    func isOverdue(at now: Date) -> Bool {
-        !isPaused && nextIndex != nil && -remaining(at: now) > max(60, nextWorkSeconds)
-    }
+    func isOverdue(at now: Date) -> Bool { isDue(at: now) && -remaining(at: now) > max(60, nextWorkSeconds) }
     func isFinished(at now: Date) -> Bool { allStepsDone && !isPaused && now >= finish(at: now) }
     /// Deviation of the expected finish time from the original plan.
     func finishDeviation(at now: Date) -> TimeInterval { finish(at: now).timeIntervalSince(originalFinishAt) }

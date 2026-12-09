@@ -2,23 +2,21 @@
 
 Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple Watch.
 
-- **Rezepte** als JSON (eingebaut: *Sauerteig Brot*, *Pizzateig*, *Anstellgut auffrischen* – jeweils Englisch + Deutsch), eigene per „Importieren“
-- **Rezept-Editor** in der App: neues Rezept mit „+“, bestehendes über „Bearbeiten“ (Name, Beschreibung, Schritte sortieren/löschen, Dauer, Wartezeit, Zutaten, Erinnerung). Oben im Editor wählt man die Sprache (Englisch / Deutsch); Texte werden pro Sprache bearbeitet, fehlende Übersetzungen sind orange markiert (der graue Platzhalter zeigt den Text, den die App sonst anzeigt). Mengen, Zeiten und Reihenfolge gelten für alle Sprachen. Beim Sichern werden Texte, die in allen Sprachen gleich sind, zu einem einfachen String zusammengefasst. Ein bearbeitetes eingebautes Rezept lässt sich auf das Original zurücksetzen
-- **Export** als JSON-Datei (einzelnes Rezept in der Detailansicht, alle in der Rezeptliste) über das Teilen-Menü: „In Dateien sichern“, AirDrop, … – wieder importierbar
-- **Menge** mit Multiplikator (0.5er-Schritte)
-- **Teiglinge** (z. B. Pizza à 200 g): Bei Rezepten mit `portion` wählt man die Anzahl Stück statt des Multiplikators; alle Mengen skalieren mit. Zur Kontrolle wird das Teiggewicht (Zutaten in g/ml/kg/l, 1 ml = 1 g) und die daraus berechnete Stückzahl angezeigt. Im Editor unter „In Stücke aufteilen“
-- **Start jetzt** → Zeitplan wird vorwärts berechnet (Bearbeitungsdauer + Wartezeit pro Schritt)
-- **Mehrere Backvorgänge parallel** (z. B. Brot und Pizzateig): Die Startseite bleibt die Rezeptliste, darüber zeigt „Läuft“ alle laufenden Backvorgänge mit nächstem Schritt und Countdown (der fällige zuoberst); Antippen öffnet den Backvorgang. Dasselbe Rezept zweimal heisst „… (2)“ – oder man gibt eine **Bezeichnung** ein (z. B. „Dinkel“ / „Roggen“ → „Sauerteig Brot · Dinkel“): beim Start in der Rezeptansicht oder später in der Backansicht über ✏️ „Umbenennen“. Pause, Zeit anpassen und Beenden gelten pro Backvorgang
-- **Wartezeit startet mit „Erledigt“**: der nächste Schritt ist fällig um „erledigt + Wartezeit“. Spätere Schritte und „Fertig ca.“ sind eine Prognose, die sich automatisch nachführt, wenn ein Schritt länger dauert
-- **Abhaken** eines Schritts hakt alle davor mit ab (Überspringen); Tippen auf einen erledigten Schritt springt dorthin zurück und öffnet ihn samt allen folgenden wieder
-- **Benachrichtigungen** (lokal, kein Server) für den nächsten Schritt jedes Backvorgangs (Rezeptname als Untertitel): 5 min vorher, bei Fälligkeit (mit Knopf „Erledigt ✓“); „Fertig“, sobald alles abgehakt ist. Optional pro Schritt eine eigene Erinnerung (z. B. Ofen vorheizen) – gemäss Prognose, wird bei jeder Änderung neu geplant. Die Erlaubnis wird erst beim ersten „Start jetzt“ abgefragt; ohne Erlaubnis funktioniert die App weiter, nur ohne Erinnerungen
-- **Pause** (Kühlschrank): Countdown friert ein, beim Fortsetzen verschiebt sich der nächste Schritt (und damit alle folgenden) um die Pausendauer
-- **Zeit anpassen** mit dem iOS-Timer-Scrollrad: Restzeit direkt setzen oder Plan später/früher verschieben (auch: Tipp auf den Countdown)
-- **Live Activity**: Countdown auf dem Sperrbildschirm / in der Dynamic Island – eine für alle Backvorgänge; sie zeigt den, der als Nächstes fällig ist, und „+1 weitere“
+- **Rezepte** als JSON – eingebaut: *Sauerteig Brot*, *Pizzateig*, *Anstellgut auffrischen* (Englisch + Deutsch); eigene per „Importieren“ oder im Editor
+- **Rezept-Editor** („+“ bzw. „Bearbeiten“): Name, Beschreibung, Schritte, Zeiten, Zutaten, Erinnerungen. Texte pro Sprache, fehlende Übersetzungen orange markiert; eingebaute Rezepte lassen sich aufs Original zurücksetzen
+- **Export** als JSON-Datei über das Teilen-Menü (ein Rezept oder alle) – wieder importierbar
+- **Menge** mit Multiplikator (0.5er-Schritte) oder – bei Rezepten mit `portion` – als Anzahl **Teiglinge** (z. B. Pizza à 200 g), mit Teiggewicht zur Kontrolle
+- **Zeitplan**: „Start jetzt“ rechnet alle Schritte vorwärts. Die Wartezeit startet mit „Erledigt“; spätere Schritte und „Fertig ca.“ sind eine Prognose, die sich nachführt
+- **Abhaken** hakt alle Schritte davor mit ab; Tippen auf einen erledigten Schritt öffnet ihn und alle folgenden wieder
+- **Mehrere Backvorgänge parallel**: „Läuft“ über der Rezeptliste, der fällige zuoberst. Optionale Bezeichnung (z. B. „Dinkel“) beim Start oder per ✏️, sonst „… (2)“. Pause, Zeit anpassen, Beenden gelten pro Backvorgang
+- **Benachrichtigungen** (lokal): 5 min vorher und bei Fälligkeit (mit „Erledigt ✓“), „Fertig“, optional eine eigene Erinnerung pro Schritt (z. B. Ofen vorheizen). Die Erlaubnis wird erst beim ersten „Start jetzt“ abgefragt
+- **Pause** (Kühlschrank) friert den Countdown ein; beim Fortsetzen verschiebt sich der Plan um die Pausendauer
+- **Zeit anpassen** mit dem Timer-Rad: Restzeit setzen oder Plan verschieben (auch Tipp auf den Countdown)
+- **Live Activity** (Sperrbildschirm / Dynamic Island): eine für alle, zeigt den als Nächstes fälligen Backvorgang und „+1 weitere“
 - **Apple Watch**: Countdown, Erledigt, +5 min, Pause; bei mehreren Backvorgängen zuerst eine Liste. Benachrichtigungen kommen auf die Uhr, wenn das iPhone gesperrt ist
-- **Startbildschirm**: Brot und App-Name; das Brot „geht auf“ (pulsiert leicht, nicht bei „Bewegung reduzieren“)
-- **Barrierefreiheit**: VoiceOver liest Countdown, Schritt-Status und Bedienelemente verständlich vor; Countdowns wachsen mit der Textgrösse; Statusfarben (fällig, überfällig, Pause, erledigt) haben im hellen Modus genügend Kontrast (≥ 4.5:1)
-- **Sprachen**: Englisch (Standard) und Deutsch – App, Watch, Live Activity, Benachrichtigungen und Rezepte folgen der Gerätesprache (bzw. der App-Sprache unter *Einstellungen → BakingChef → Sprache*)
+- **Startbildschirm** mit „aufgehendem“ Brot (nicht bei „Bewegung reduzieren“)
+- **Barrierefreiheit**: VoiceOver-Labels, Countdowns wachsen mit der Textgrösse, Statusfarben mit Kontrast ≥ 4.5:1
+- **Sprachen**: Englisch (Standard) und Deutsch – folgt der Geräte- bzw. App-Sprache (*Einstellungen → BakingChef → Sprache*)
 
 ## Einrichten
 

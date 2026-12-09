@@ -104,9 +104,8 @@ private struct StatusCard: View {
     }
 
     @ViewBuilder private var runningContent: some View {
-        let remaining = session.remaining(at: now)
         let next = session.nextIndex
-        let isDue = remaining < 0 && !session.isPaused && next != nil
+        let isDue = session.isDue(at: now)
         let overdue = session.isOverdue(at: now)
         let deviation = session.finishDeviation(at: now)
 
@@ -133,18 +132,13 @@ private struct StatusCard: View {
             .font(.title2.bold())
 
         HStack(alignment: .firstTextBaseline) {
-            Text(Format.signedCountdown(remaining))
+            CountdownLabel(session: session, now: now)
                 .font(.system(size: countdownSize, weight: .semibold, design: .rounded))
-                .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
-                .foregroundStyle(overdue ? Color.overdue : (isDue ? Color.warning : Color.primary))
                 .contentTransition(.numericText(countsDown: true))
+                // Tapping (also with VoiceOver) adjusts the time.
                 .onTapGesture { if !session.isPaused { showAdjust = true } }
-                // VoiceOver: read "Next step in 4 min" instead of "minus 4 colon 09"; tapping adjusts the time.
-                .accessibilityLabel(remaining < 0
-                                    ? Text("Due for \(Format.duration(seconds: remaining))")
-                                    : Text("Next step in \(Format.duration(seconds: remaining))"))
                 .accessibilityAddTraits(session.isPaused ? .updatesFrequently : [.isButton, .updatesFrequently])
                 .accessibilityHint(session.isPaused ? Text(verbatim: "") : Text("Adjust time"))
                 .accessibilityAction { if !session.isPaused { showAdjust = true } }
@@ -238,6 +232,24 @@ private extension Label where Title == Text, Icon == Image {
             self.labelStyle(.titleOnly).lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+/// Countdown to the next step: "4:09", or "+0:31" in orange when due / red when overdue.
+/// VoiceOver reads "Next step in 4 min" / "Due for 1 min" instead of "plus 0 colon 31".
+struct CountdownLabel: View {
+    let session: BakeSession
+    let now: Date
+
+    var body: some View {
+        let remaining = session.remaining(at: now)
+        Text(Format.signedCountdown(remaining))
+            .monospacedDigit()
+            .foregroundStyle(session.isOverdue(at: now) ? Color.overdue
+                             : session.isDue(at: now) ? Color.warning : Color.primary)
+            .accessibilityLabel(remaining < 0
+                                ? Text("Due for \(Format.duration(seconds: remaining))")
+                                : Text("Next step in \(Format.duration(seconds: remaining))"))
     }
 }
 

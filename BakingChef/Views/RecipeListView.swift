@@ -124,9 +124,7 @@ private struct RunningRow: View {
     let now: Date
 
     var body: some View {
-        let remaining = session.remaining(at: now)
-        let isDue = remaining < 0 && !session.isPaused && session.nextIndex != nil
-        let overdue = session.isOverdue(at: now)
+        let isDue = session.isDue(at: now)
 
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
@@ -149,13 +147,8 @@ private struct RunningRow: View {
                     .foregroundStyle(Color.paused)
                     .accessibilityLabel(Text("Paused"))
             } else if !session.isFinished(at: now) {
-                Text(Format.signedCountdown(remaining))
+                CountdownLabel(session: session, now: now)
                     .font(.title3.weight(.semibold))
-                    .monospacedDigit()
-                    .foregroundStyle(overdue ? Color.overdue : (isDue ? Color.warning : Color.primary))
-                    .accessibilityLabel(remaining < 0
-                                        ? Text("Due for \(Format.duration(seconds: remaining))")
-                                        : Text("Next step in \(Format.duration(seconds: remaining))"))
             }
         }
         .accessibilityElement(children: .combine)

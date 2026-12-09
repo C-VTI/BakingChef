@@ -74,7 +74,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
             return
         }
         Task { @MainActor in
-            AppModel.shared.handleRemote(.complete(step: step), sessionID: id)
+            AppModel.shared.apply(.complete(step: step), to: id)
             // Keep the app alive until the lock screen shows the new countdown.
             await AppModel.shared.flushLiveActivity()
             completionHandler()

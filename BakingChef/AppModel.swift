@@ -110,7 +110,7 @@ final class AppModel {
     @discardableResult
     func start(_ recipe: Recipe, multiplier: Double, label: String? = nil) -> UUID {
         let session = BakeSession(recipe: recipe, multiplier: multiplier,
-                                  number: sessions.nextNumber(for: recipe), label: Self.cleaned(label))
+                                  number: sessions.nextNumber(for: recipe), label: label)
         setSessions(sessions + [session])
         // Ask only when notifications are needed (App Review); without permission the app works as well.
         Task {
@@ -124,14 +124,10 @@ final class AppModel {
 
     /// Sets the label of a running bake, e.g. "Spelt" (empty = no label).
     func rename(_ id: UUID, to label: String) {
-        mutate(id) { $0.label = Self.cleaned(label) }
+        mutate(id) { $0.label = label }
     }
 
-    private static func cleaned(_ label: String?) -> String? {
-        guard let label = label?.trimmingCharacters(in: .whitespacesAndNewlines), !label.isEmpty else { return nil }
-        return label
-    }
-
+    /// Also used for actions from the Watch or a notification; ignored if the bake has ended meanwhile.
     func apply(_ action: SessionAction, to id: UUID) {
         mutate(id) { $0.apply(action) }
     }
@@ -141,11 +137,6 @@ final class AppModel {
         var all = sessions
         change(&all[i])
         setSessions(all)
-    }
-
-    /// Action coming from the Watch or a notification; ignored if the bake has ended meanwhile.
-    func handleRemote(_ action: SessionAction, sessionID: UUID) {
-        apply(action, to: sessionID)
     }
 
     private func setSessions(_ newValue: [BakeSession]) {
