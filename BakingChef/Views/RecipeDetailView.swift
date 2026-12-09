@@ -8,6 +8,8 @@ struct RecipeDetailView: View {
     @State private var multiplier = 1.0
     /// Chosen number of pieces for recipes with a portion (nil = as in the recipe).
     @State private var pieces: Int?
+    /// Optional label for the bake, e.g. "Spelt".
+    @State private var label = ""
     @State private var showEditor = false
 
     init(recipe: Recipe) { initial = recipe }
@@ -24,6 +26,14 @@ struct RecipeDetailView: View {
                 }
 
                 quantitySection
+
+                if recipe.isScheduled {
+                    Section {
+                        TextField("Label (optional)", text: $label)
+                    } footer: {
+                        Text("e.g. “Spelt” or “Rye” – to tell several bakes of the same recipe apart.")
+                    }
+                }
 
                 Section(recipe.isScheduled ? "Schedule if started now" : "Ingredients") {
                     ForEach(Array(recipe.steps.enumerated()), id: \.offset) { i, step in
@@ -62,7 +72,7 @@ struct RecipeDetailView: View {
         .safeAreaInset(edge: .bottom) {
             if recipe.isScheduled {
                 Button {
-                    navigator.showSession(model.start(recipe, multiplier: scale))
+                    navigator.showSession(model.start(recipe, multiplier: scale, label: label))
                 } label: {
                     Label("Start now", systemImage: "play.fill")
                         .font(.headline)

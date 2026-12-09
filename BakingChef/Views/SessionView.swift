@@ -5,6 +5,8 @@ struct SessionView: View {
     let session: BakeSession
     @State private var showAdjust = false
     @State private var confirmEnd = false
+    @State private var showRename = false
+    @State private var newLabel = ""
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -37,6 +39,23 @@ struct SessionView: View {
         }
         .navigationTitle(session.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    newLabel = session.label ?? ""
+                    showRename = true
+                } label: {
+                    Label("Rename", systemImage: "pencil")
+                }
+            }
+        }
+        .alert("Rename bake", isPresented: $showRename) {
+            TextField("Label", text: $newLabel)
+            Button("Save") { model.rename(session.id, to: newLabel) }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("e.g. “Spelt” or “Rye” – to tell several bakes of the same recipe apart.")
+        }
         .confirmationDialog("End bake?", isPresented: $confirmEnd, titleVisibility: .visible) {
             Button("End", role: .destructive) { model.end(session.id) }
         } message: {
@@ -185,21 +204,40 @@ private struct StatusCard: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
             }
-            HStack {
-                Button {
-                    model.apply(.pause, to: session.id)
-                } label: {
-                    Label("Pause", systemImage: "snowflake").frame(maxWidth: .infinity)
-                }
-                Button {
-                    showAdjust = true
-                } label: {
-                    Label("Adjust time", systemImage: "clock.arrow.circlepath").frame(maxWidth: .infinity)
-                }
-            }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
+            HStack { pauseButton; adjustButton }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
         }
+    }
+}
+
+private extension StatusCard {
+    var pauseButton: some View {
+        Button {
+            model.apply(.pause, to: session.id)
+        } label: {
+            Label("Pause", systemImage: "snowflake").secondaryActionStyle()
+        }
+    }
+
+    var adjustButton: some View {
+        Button {
+            showAdjust = true
+        } label: {
+            Label("Adjust time", systemImage: "clock.arrow.circlepath").secondaryActionStyle()
+        }
+    }
+}
+
+private extension Label where Title == Text, Icon == Image {
+    /// Icon above the text: needs much less width than side by side, so "Adjust time"
+    /// is not cut off in half the width (shrinks slightly as a last resort).
+    func secondaryActionStyle() -> some View {
+        VStack(spacing: 4) {
+            self.labelStyle(.iconOnly).accessibilityHidden(true)   // VoiceOver reads the text once
+            self.labelStyle(.titleOnly).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 

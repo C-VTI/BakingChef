@@ -38,12 +38,15 @@ struct BakeSession: Codable, Hashable, Identifiable {
     var pausedAt: Date?
     /// Running number when the same recipe is baked more than once at the same time (nil = the first one).
     var number: Int?
+    /// Optional label to tell bakes apart, e.g. "Spelt" / "Rye" (empty = none).
+    var label: String?
 
-    init(recipe: Recipe, multiplier: Double = 1, start: Date = .now, number: Int? = nil) {
+    init(recipe: Recipe, multiplier: Double = 1, start: Date = .now, number: Int? = nil, label: String? = nil) {
         id = UUID()
         self.recipe = recipe
         self.multiplier = multiplier
         self.number = number
+        self.label = label
         startedAt = start
         steps = recipe.steps.map { _ in SessionStep() }
         originalFinishAt = start.addingTimeInterval(TimeInterval(recipe.totalMinutes * 60))
@@ -51,8 +54,14 @@ struct BakeSession: Codable, Hashable, Identifiable {
 
     // MARK: State
 
-    /// "Sourdough Bread", or "Sourdough Bread (2)" for a second bake of the same recipe.
-    var name: String { number.map { "\(recipe.name) (\($0))" } ?? recipe.name }
+    /// "Sourdough Bread · Spelt" with a label, otherwise "Sourdough Bread" or
+    /// "Sourdough Bread (2)" for a second bake of the same recipe.
+    var name: String {
+        if let label = label?.trimmingCharacters(in: .whitespacesAndNewlines), !label.isEmpty {
+            return "\(recipe.name) · \(label)"
+        }
+        return number.map { "\(recipe.name) (\($0))" } ?? recipe.name
+    }
 
     var isPaused: Bool { pausedAt != nil }
     var nextIndex: Int? { steps.firstIndex { !$0.isDone } }

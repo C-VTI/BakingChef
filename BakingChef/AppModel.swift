@@ -108,9 +108,9 @@ final class AppModel {
 
     /// Starts a new bake (other running bakes continue) and returns its ID.
     @discardableResult
-    func start(_ recipe: Recipe, multiplier: Double) -> UUID {
+    func start(_ recipe: Recipe, multiplier: Double, label: String? = nil) -> UUID {
         let session = BakeSession(recipe: recipe, multiplier: multiplier,
-                                  number: sessions.nextNumber(for: recipe))
+                                  number: sessions.nextNumber(for: recipe), label: Self.cleaned(label))
         setSessions(sessions + [session])
         // Ask only when notifications are needed (App Review); without permission the app works as well.
         Task {
@@ -121,6 +121,16 @@ final class AppModel {
     }
 
     func end(_ id: UUID) { setSessions(sessions.filter { $0.id != id }) }
+
+    /// Sets the label of a running bake, e.g. "Spelt" (empty = no label).
+    func rename(_ id: UUID, to label: String) {
+        mutate(id) { $0.label = Self.cleaned(label) }
+    }
+
+    private static func cleaned(_ label: String?) -> String? {
+        guard let label = label?.trimmingCharacters(in: .whitespacesAndNewlines), !label.isEmpty else { return nil }
+        return label
+    }
 
     func apply(_ action: SessionAction, to id: UUID) {
         mutate(id) { $0.apply(action) }

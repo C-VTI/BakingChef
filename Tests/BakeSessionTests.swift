@@ -197,6 +197,13 @@ import Testing
         #expect(running.nextNumber(for: recipe) == nil)
     }
 
+    @Test func labelTellsBakesApart() {
+        #expect(BakeSession(recipe: recipe, start: t0, label: "Spelt").name == "Test · Spelt")
+        // A label wins over the running number; an empty one is ignored.
+        #expect(BakeSession(recipe: recipe, start: t0, number: 2, label: "Rye").name == "Test · Rye")
+        #expect(BakeSession(recipe: recipe, start: t0, number: 2, label: "  ").name == "Test (2)")
+    }
+
     @Test func liveActivityShowsTheBakeDueFirst() {
         let early = BakeSession(recipe: recipe, start: min(10))
         let late = BakeSession(recipe: recipe, start: min(20))

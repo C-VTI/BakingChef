@@ -831,6 +831,26 @@
         }
       }
     },
+    "Label" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezeichnung"
+          }
+        }
+      }
+    },
+    "Label (optional)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezeichnung (optional)"
+          }
+        }
+      }
+    },
     "Language" : {
       "localizations" : {
         "de" : {
@@ -1147,6 +1167,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text der Erinnerung"
+          }
+        }
+      }
+    },
+    "Rename" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umbenennen"
+          }
+        }
+      }
+    },
+    "Rename bake" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backvorgang umbenennen"
           }
         }
       }
@@ -1527,6 +1567,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ca. %@"
+          }
+        }
+      }
+    },
+    "e.g. “Spelt” or “Rye” – to tell several bakes of the same recipe apart." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "z. B. „Dinkel“ oder „Roggen“ – um mehrere Backvorgänge desselben Rezepts zu unterscheiden."
           }
         }
       }
