@@ -35,10 +35,10 @@ struct SessionView: View {
                 }
             }
         }
-        .navigationTitle(session.recipe.name)
+        .navigationTitle(session.name)
         .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("End bake?", isPresented: $confirmEnd, titleVisibility: .visible) {
-            Button("End", role: .destructive) { model.endSession() }
+            Button("End", role: .destructive) { model.end(session.id) }
         } message: {
             Text("All reminders will be deleted.")
         }
@@ -75,7 +75,7 @@ private struct StatusCard: View {
         Text("Ready! 🍞").font(.largeTitle.bold())
         Text("Enjoy!").foregroundStyle(.secondary)
         Button {
-            model.endSession()
+            model.end(session.id)
         } label: {
             Label("Finish", systemImage: "checkmark")
                 .font(.headline).frame(maxWidth: .infinity)
@@ -169,7 +169,7 @@ private struct StatusCard: View {
 
         if session.isPaused {
             Button {
-                model.apply(.resume)
+                model.apply(.resume, to: session.id)
             } label: {
                 Label("Resume", systemImage: "play.fill").font(.headline).frame(maxWidth: .infinity)
             }
@@ -178,7 +178,7 @@ private struct StatusCard: View {
         } else {
             if let next {
                 Button {
-                    model.apply(.complete(step: next))
+                    model.apply(.complete(step: next), to: session.id)
                 } label: {
                     Label("Done", systemImage: "checkmark").font(.headline).frame(maxWidth: .infinity)
                 }
@@ -187,7 +187,7 @@ private struct StatusCard: View {
             }
             HStack {
                 Button {
-                    model.apply(.pause)
+                    model.apply(.pause, to: session.id)
                 } label: {
                     Label("Pause", systemImage: "snowflake").frame(maxWidth: .infinity)
                 }
@@ -219,7 +219,7 @@ private struct SessionStepRow: View {
         let isNext = index == session.nextIndex
 
         Button {
-            model.mutate { $0.toggle(index) }
+            model.mutate(session.id) { $0.toggle(index) }
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 Image(systemName: state.isDone ? "checkmark.circle.fill" : "circle")

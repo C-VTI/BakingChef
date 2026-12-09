@@ -36,17 +36,23 @@ struct BakeSession: Codable, Hashable, Identifiable {
     var originalFinishAt: Date
     var finishExtraSeconds: TimeInterval = 0
     var pausedAt: Date?
+    /// Running number when the same recipe is baked more than once at the same time (nil = the first one).
+    var number: Int?
 
-    init(recipe: Recipe, multiplier: Double = 1, start: Date = .now) {
+    init(recipe: Recipe, multiplier: Double = 1, start: Date = .now, number: Int? = nil) {
         id = UUID()
         self.recipe = recipe
         self.multiplier = multiplier
+        self.number = number
         startedAt = start
         steps = recipe.steps.map { _ in SessionStep() }
         originalFinishAt = start.addingTimeInterval(TimeInterval(recipe.totalMinutes * 60))
     }
 
     // MARK: State
+
+    /// "Sourdough Bread", or "Sourdough Bread (2)" for a second bake of the same recipe.
+    var name: String { number.map { "\(recipe.name) (\($0))" } ?? recipe.name }
 
     var isPaused: Bool { pausedAt != nil }
     var nextIndex: Int? { steps.firstIndex { !$0.isDone } }
@@ -162,6 +168,8 @@ struct BakeSession: Codable, Hashable, Identifiable {
         var id: String
         var date: Date
         var title: String
+        /// Name of the bake, so parallel bakes can be told apart (empty for "Ready" notifications).
+        var subtitle: String = ""
         var body: String
         /// Set for "step is due" notifications (they get a "Done" action).
         var stepIndex: Int?
@@ -196,7 +204,7 @@ struct BakeSession: Codable, Hashable, Identifiable {
                 let at = due.addingTimeInterval(-TimeInterval(r.minutesBefore * 60))
                 if at > now {
                     out.append(.init(id: notificationID(step: i, kind: "reminder"), date: at,
-                                     title: r.text,
+                                     title: r.text, subtitle: name,
                                      body: String(localized: "In approx. \(Format.duration(minutes: r.minutesBefore)): \(step.title)")))
                 }
             }
@@ -204,7 +212,7 @@ struct BakeSession: Codable, Hashable, Identifiable {
             let pre = due.addingTimeInterval(-Self.preWarning)
             if pre > now {
                 out.append(.init(id: notificationID(step: i, kind: "pre"), date: pre,
-                                 title: String(localized: "In 5 min: \(step.title)"),
+                                 title: String(localized: "In 5 min: \(step.title)"), subtitle: name,
                                  body: String(localized: "At \(Format.time(due)) · \(position)")))
             }
             if due > now {
@@ -212,7 +220,7 @@ struct BakeSession: Codable, Hashable, Identifiable {
                     ? (step.note ?? position)
                     : step.ingredientsText(multiplier: multiplier)
                 out.append(.init(id: notificationID(step: i, kind: "due"), date: due,
-                                 title: String(localized: "Now: \(step.title)"),
+                                 title: String(localized: "Now: \(step.title)"), subtitle: name,
                                  body: details, stepIndex: i))
             }
         }
@@ -222,13 +230,35 @@ struct BakeSession: Codable, Hashable, Identifiable {
         if preFinish > now {
             out.append(.init(id: notificationID(step: count, kind: "pre"), date: preFinish,
                              title: String(localized: "Ready in 5 min"),
-                             body: String(localized: "\(recipe.name) – at \(Format.time(finish))")))
+                             body: String(localized: "\(name) – at \(Format.time(finish))")))
         }
         if finish > now {
             out.append(.init(id: notificationID(step: count, kind: "due"), date: finish,
                              title: String(localized: "Ready! 🍞"),
-                             body: String(localized: "\(recipe.name) is ready.")))
+                             body: String(localized: "\(name) is ready.")))
         }
         return out
+    }
+}
+
+// MARK: - Several bakes at the same time
+
+extension [BakeSession] {
+    /// What needs attention first: ordered by the next due moment.
+    func sortedByDue() -> [BakeSession] { sorted { $0.nextDue < $1.nextDue } }
+
+    /// The bake shown in the (single) Live Activity: the running one that is due first,
+    /// otherwise a paused one. Finished bakes are skipped.
+    func nextUp(at now: Date) -> BakeSession? {
+        let open = filter { !$0.isFinished(at: now) }
+        return open.filter { !$0.isPaused }.sortedByDue().first ?? open.first
+    }
+
+    /// Running number for a new bake of `recipe`: nil when no other bake of it is running,
+    /// otherwise the smallest free number (2, 3, …).
+    func nextNumber(for recipe: Recipe) -> Int? {
+        let used = Set(filter { $0.recipe.id == recipe.id }.map { $0.number ?? 1 })
+        guard !used.isEmpty else { return nil }
+        return (2...).first { !used.contains($0) }
     }
 }

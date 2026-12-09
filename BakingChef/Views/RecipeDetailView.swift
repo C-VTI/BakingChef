@@ -3,6 +3,7 @@ import SwiftUI
 struct RecipeDetailView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(Navigator.self) private var navigator
     private let initial: Recipe
     @State private var multiplier = 1.0
     /// Chosen number of pieces for recipes with a portion (nil = as in the recipe).
@@ -61,7 +62,7 @@ struct RecipeDetailView: View {
         .safeAreaInset(edge: .bottom) {
             if recipe.isScheduled {
                 Button {
-                    model.start(recipe, multiplier: scale)
+                    navigator.showSession(model.start(recipe, multiplier: scale))
                 } label: {
                     Label("Start now", systemImage: "play.fill")
                         .font(.headline)

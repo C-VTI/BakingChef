@@ -165,4 +165,69 @@ import Testing
         #expect(plan.map(\.date) == [min(15), min(20)])
         #expect(plan.allSatisfy { $0.stepIndex == nil })
     }
+
+    @Test func notificationsNameTheBake() {
+        var s = BakeSession(recipe: recipe, start: t0, number: 2)
+        s.apply(.complete(step: 0), at: min(0))
+        let plan = s.notificationPlan(now: min(0))
+        #expect(!plan.isEmpty)
+        #expect(plan.allSatisfy { $0.subtitle == "Test (2)" })
+    }
+
+    // MARK: Several bakes
+
+    @Test func numberingOfTheSameRecipe() {
+        let other = Recipe(name: "Other", steps: [RecipeStep(title: "x", waitMinutes: 5)])
+        var running: [BakeSession] = []
+        #expect(running.nextNumber(for: recipe) == nil)
+
+        running.append(BakeSession(recipe: recipe, start: t0))
+        running.append(BakeSession(recipe: other, start: t0))
+        #expect(running.nextNumber(for: recipe) == 2)
+        #expect(running.nextNumber(for: other) == 2)
+
+        running.append(BakeSession(recipe: recipe, start: t0, number: 2))
+        #expect(running.nextNumber(for: recipe) == 3)
+        #expect(running.map(\.name) == ["Test", "Other", "Test (2)"])
+
+        // The first one has ended: its number is free again.
+        running.removeFirst()
+        #expect(running.nextNumber(for: recipe) == 3)
+        running.removeAll { $0.number == 2 }
+        #expect(running.nextNumber(for: recipe) == nil)
+    }
+
+    @Test func liveActivityShowsTheBakeDueFirst() {
+        let early = BakeSession(recipe: recipe, start: min(10))
+        let late = BakeSession(recipe: recipe, start: min(20))
+        var paused = BakeSession(recipe: recipe, start: min(0))
+        paused.apply(.pause, at: min(0))
+
+        #expect([late, early].sortedByDue().map(\.id) == [early.id, late.id])
+        // Paused bakes only when nothing else is running.
+        #expect([paused, late, early].nextUp(at: min(0))?.id == early.id)
+        #expect([paused].nextUp(at: min(0))?.id == paused.id)
+
+        // Finished bakes are skipped.
+        var done = BakeSession(recipe: recipe, start: min(0))
+        done.apply(.complete(step: 2), at: min(0))   // ready at 20
+        #expect([done].nextUp(at: min(30)) == nil)
+        #expect([done, late].nextUp(at: min(30))?.id == late.id)
+    }
+
+    @Test func syncRoundTrip() {
+        let sessions = [session(), BakeSession(recipe: recipe, start: t0, number: 2)]
+        #expect(SyncCodec.decodeSessions(SyncCodec.encode(sessions)) == sessions)
+        #expect(SyncCodec.decodeSessions(Data()).isEmpty)
+    }
+
+    @Test func oldSessionsWithoutNumberStillDecode() throws {
+        let data = try JSONEncoder().encode(session())
+        var json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        json["number"] = nil
+        let decoded = try JSONDecoder().decode(BakeSession.self,
+                                               from: JSONSerialization.data(withJSONObject: json))
+        #expect(decoded.number == nil)
+        #expect(decoded.name == "Test")
+    }
 }

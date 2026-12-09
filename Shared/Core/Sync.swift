@@ -2,7 +2,8 @@ import Foundation
 
 /// Keys used for iPhone ⇄ Watch messages (WatchConnectivity).
 enum SyncKeys {
-    static let session = "session"
+    /// All running bakes (application context iPhone → Watch).
+    static let sessions = "sessions"
     static let action = "action"
     static let sessionID = "sessionID"
     /// Step index in the userInfo of a "step is due" notification.
@@ -11,12 +12,12 @@ enum SyncKeys {
 }
 
 enum SyncCodec {
-    static func encode(_ session: BakeSession?) -> Data {
-        session.flatMap { try? JSONEncoder().encode($0) } ?? Data()
+    static func encode(_ sessions: [BakeSession]) -> Data {
+        (try? JSONEncoder().encode(sessions)) ?? Data()
     }
 
-    static func decodeSession(_ data: Data) -> BakeSession? {
-        data.isEmpty ? nil : try? JSONDecoder().decode(BakeSession.self, from: data)
+    static func decodeSessions(_ data: Data) -> [BakeSession] {
+        (try? JSONDecoder().decode([BakeSession].self, from: data)) ?? []
     }
 
     static func message(_ action: SessionAction, sessionID: UUID) -> [String: Any]? {

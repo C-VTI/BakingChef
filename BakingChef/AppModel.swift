@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import UserNotifications
 
-/// Central state of the iPhone app. Every change to the session is persisted and
+/// Central state of the iPhone app. Every change to the running bakes is persisted and
 /// pushed to notifications, the Live Activity and the Watch.
 @MainActor
 @Observable
@@ -12,19 +12,27 @@ final class AppModel {
     private(set) var recipes: [Recipe] = []
     private(set) var customIDs: Set<String> = []
     private(set) var bundledIDs: Set<String> = []
-    private(set) var session: BakeSession?
+    /// All running bakes (several recipes can run at the same time), in start order.
+    private(set) var sessions: [BakeSession] = []
     var importError: String?
 
     @ObservationIgnored private let store = RecipeStore()
     @ObservationIgnored private let liveActivity = LiveActivityController()
     @ObservationIgnored private let connectivity = PhoneConnectivity()
-    private static let sessionKey = "activeSession"
+    private static let sessionsKey = "activeSessions"
+    /// Before parallel bakes there was only one (still read once to keep a running bake after the update).
+    private static let legacySessionKey = "activeSession"
 
     private init() {
         reloadRecipes()
-        if let data = UserDefaults.standard.data(forKey: Self.sessionKey) {
-            session = try? JSONDecoder().decode(BakeSession.self, from: data)
+        let defaults = UserDefaults.standard
+        if let data = defaults.data(forKey: Self.sessionsKey) {
+            sessions = (try? JSONDecoder().decode([BakeSession].self, from: data)) ?? []
+        } else if let data = defaults.data(forKey: Self.legacySessionKey),
+                  let session = try? JSONDecoder().decode(BakeSession.self, from: data) {
+            sessions = [session]
         }
+        defaults.removeObject(forKey: Self.legacySessionKey)
         connectivity.activate()
     }
 
@@ -94,52 +102,59 @@ final class AppModel {
 
     private struct ImportError: Error { var message: String }
 
-    // MARK: Session
+    // MARK: Bakes
 
-    func start(_ recipe: Recipe, multiplier: Double) {
-        setSession(BakeSession(recipe: recipe, multiplier: multiplier))
+    func session(id: UUID) -> BakeSession? { sessions.first { $0.id == id } }
+
+    /// Starts a new bake (other running bakes continue) and returns its ID.
+    @discardableResult
+    func start(_ recipe: Recipe, multiplier: Double) -> UUID {
+        let session = BakeSession(recipe: recipe, multiplier: multiplier,
+                                  number: sessions.nextNumber(for: recipe))
+        setSessions(sessions + [session])
         // Ask only when notifications are needed (App Review); without permission the app works as well.
         Task {
             await requestNotificationPermission()
-            NotificationManager.shared.reschedule(for: session)
+            NotificationManager.shared.reschedule(for: sessions)
         }
+        return session.id
     }
 
-    func endSession() { setSession(nil) }
+    func end(_ id: UUID) { setSessions(sessions.filter { $0.id != id }) }
 
-    func apply(_ action: SessionAction) {
-        mutate { $0.apply(action) }
+    func apply(_ action: SessionAction, to id: UUID) {
+        mutate(id) { $0.apply(action) }
     }
 
-    func mutate(_ change: (inout BakeSession) -> Void) {
-        guard var s = session else { return }
-        change(&s)
-        setSession(s)
+    func mutate(_ id: UUID, _ change: (inout BakeSession) -> Void) {
+        guard let i = sessions.firstIndex(where: { $0.id == id }) else { return }
+        var all = sessions
+        change(&all[i])
+        setSessions(all)
     }
 
-    /// Action coming from the Watch or a notification; ignored if it belongs to an old session.
+    /// Action coming from the Watch or a notification; ignored if the bake has ended meanwhile.
     func handleRemote(_ action: SessionAction, sessionID: UUID) {
-        guard session?.id == sessionID else { return }
-        apply(action)
+        apply(action, to: sessionID)
     }
 
-    private func setSession(_ newValue: BakeSession?) {
-        session = newValue
-        if let newValue, let data = try? JSONEncoder().encode(newValue) {
-            UserDefaults.standard.set(data, forKey: Self.sessionKey)
-        } else {
-            UserDefaults.standard.removeObject(forKey: Self.sessionKey)
+    private func setSessions(_ newValue: [BakeSession]) {
+        sessions = newValue
+        if newValue.isEmpty {
+            UserDefaults.standard.removeObject(forKey: Self.sessionsKey)
+        } else if let data = try? JSONEncoder().encode(newValue) {
+            UserDefaults.standard.set(data, forKey: Self.sessionsKey)
         }
         syncSideEffects()
     }
 
     private func syncSideEffects() {
-        NotificationManager.shared.reschedule(for: session)
-        liveActivity.sync(session)
-        connectivity.send(session)
+        NotificationManager.shared.reschedule(for: sessions)
+        liveActivity.sync(sessions)
+        connectivity.send(sessions)
     }
 
-    func pushToWatch() { connectivity.send(session) }
+    func pushToWatch() { connectivity.send(sessions) }
 
     /// Waits until the Live Activity has received the latest state (call before the app gets suspended).
     func flushLiveActivity() async { await liveActivity.flush() }

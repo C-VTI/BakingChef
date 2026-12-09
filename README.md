@@ -8,13 +8,14 @@ Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple
 - **Menge** mit Multiplikator (0.5er-Schritte)
 - **Teiglinge** (z. B. Pizza à 200 g): Bei Rezepten mit `portion` wählt man die Anzahl Stück statt des Multiplikators; alle Mengen skalieren mit. Zur Kontrolle wird das Teiggewicht (Zutaten in g/ml/kg/l, 1 ml = 1 g) und die daraus berechnete Stückzahl angezeigt. Im Editor unter „In Stücke aufteilen“
 - **Start jetzt** → Zeitplan wird vorwärts berechnet (Bearbeitungsdauer + Wartezeit pro Schritt)
+- **Mehrere Backvorgänge parallel** (z. B. Brot und Pizzateig): Die Startseite bleibt die Rezeptliste, darüber zeigt „Läuft“ alle laufenden Backvorgänge mit nächstem Schritt und Countdown (der fällige zuoberst); Antippen öffnet den Backvorgang. Dasselbe Rezept zweimal heisst „… (2)“. Pause, Zeit anpassen und Beenden gelten pro Backvorgang
 - **Wartezeit startet mit „Erledigt“**: der nächste Schritt ist fällig um „erledigt + Wartezeit“. Spätere Schritte und „Fertig ca.“ sind eine Prognose, die sich automatisch nachführt, wenn ein Schritt länger dauert
 - **Abhaken** eines Schritts hakt alle davor mit ab (Überspringen); Tippen auf einen erledigten Schritt springt dorthin zurück und öffnet ihn samt allen folgenden wieder
-- **Benachrichtigungen** (lokal, kein Server) für den nächsten Schritt: 5 min vorher, bei Fälligkeit (mit Knopf „Erledigt ✓“); „Fertig“, sobald alles abgehakt ist. Optional pro Schritt eine eigene Erinnerung (z. B. Ofen vorheizen) – gemäss Prognose, wird bei jeder Änderung neu geplant. Die Erlaubnis wird erst beim ersten „Start jetzt“ abgefragt; ohne Erlaubnis funktioniert die App weiter, nur ohne Erinnerungen
+- **Benachrichtigungen** (lokal, kein Server) für den nächsten Schritt jedes Backvorgangs (Rezeptname als Untertitel): 5 min vorher, bei Fälligkeit (mit Knopf „Erledigt ✓“); „Fertig“, sobald alles abgehakt ist. Optional pro Schritt eine eigene Erinnerung (z. B. Ofen vorheizen) – gemäss Prognose, wird bei jeder Änderung neu geplant. Die Erlaubnis wird erst beim ersten „Start jetzt“ abgefragt; ohne Erlaubnis funktioniert die App weiter, nur ohne Erinnerungen
 - **Pause** (Kühlschrank): Countdown friert ein, beim Fortsetzen verschiebt sich der nächste Schritt (und damit alle folgenden) um die Pausendauer
 - **Zeit anpassen** mit dem iOS-Timer-Scrollrad: Restzeit direkt setzen oder Plan später/früher verschieben (auch: Tipp auf den Countdown)
-- **Live Activity**: Countdown auf dem Sperrbildschirm / in der Dynamic Island
-- **Apple Watch**: Countdown, Erledigt, +5 min, Pause. Benachrichtigungen kommen auf die Uhr, wenn das iPhone gesperrt ist
+- **Live Activity**: Countdown auf dem Sperrbildschirm / in der Dynamic Island – eine für alle Backvorgänge; sie zeigt den, der als Nächstes fällig ist, und „+1 weitere“
+- **Apple Watch**: Countdown, Erledigt, +5 min, Pause; bei mehreren Backvorgängen zuerst eine Liste. Benachrichtigungen kommen auf die Uhr, wenn das iPhone gesperrt ist
 - **Startbildschirm**: Brot und App-Name; das Brot „geht auf“ (pulsiert leicht, nicht bei „Bewegung reduzieren“)
 - **Barrierefreiheit**: VoiceOver liest Countdown, Schritt-Status und Bedienelemente verständlich vor; Countdowns wachsen mit der Textgrösse; Statusfarben (fällig, überfällig, Pause, erledigt) haben im hellen Modus genügend Kontrast (≥ 4.5:1)
 - **Sprachen**: Englisch (Standard) und Deutsch – App, Watch, Live Activity, Benachrichtigungen und Rezepte folgen der Gerätesprache (bzw. der App-Sprache unter *Einstellungen → BakingChef → Sprache*)

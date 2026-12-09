@@ -8,9 +8,13 @@ struct RecipeListView: View {
 
     var body: some View {
         List {
+            if !model.sessions.isEmpty {
+                RunningSection(sessions: model.sessions)
+            }
+
             Section {
                 ForEach(model.recipes) { recipe in
-                    NavigationLink(value: recipe) {
+                    NavigationLink(value: Route.recipe(recipe)) {
                         RecipeRow(recipe: recipe, isEdited: model.isCustom(recipe) && model.isBundled(recipe))
                     }
                     .swipeActions {
@@ -27,6 +31,8 @@ struct RecipeListView: View {
                         }
                     }
                 }
+            } header: {
+                if !model.sessions.isEmpty { Text("Recipes") }
             } footer: {
                 Text("Create recipes with “+” or import JSON files. Swipe to delete your own recipes or to reset edited built-in ones.")
             }
@@ -90,5 +96,68 @@ private struct RecipeRow: View {
             .foregroundStyle(.secondary)
         }
         .padding(.vertical, 2)
+    }
+}
+
+// MARK: - Running bakes
+
+/// The running bakes above the recipes, the one that is due first on top.
+private struct RunningSection: View {
+    let sessions: [BakeSession]
+
+    var body: some View {
+        Section("Running") {
+            ForEach(sessions.sortedByDue()) { session in
+                NavigationLink(value: Route.session(session.id)) {
+                    // The timer inside the row: every bake must stay its own list row.
+                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                        RunningRow(session: session, now: context.date)
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct RunningRow: View {
+    let session: BakeSession
+    let now: Date
+
+    var body: some View {
+        let remaining = session.remaining(at: now)
+        let isDue = remaining < 0 && !session.isPaused && session.nextIndex != nil
+        let overdue = session.isOverdue(at: now)
+
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(session.name).font(.headline)
+                Group {
+                    if session.isFinished(at: now) {
+                        Text("Ready! 🍞")
+                    } else if isDue {
+                        Text("Now: \(session.nextTitle)")
+                    } else {
+                        Text(session.nextTitle)
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(isDue ? Color.warning : Color.secondary)
+            }
+            Spacer()
+            if session.isPaused {
+                Image(systemName: "snowflake")
+                    .foregroundStyle(Color.paused)
+                    .accessibilityLabel(Text("Paused"))
+            } else if !session.isFinished(at: now) {
+                Text(Format.signedCountdown(remaining))
+                    .font(.title3.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(overdue ? Color.overdue : (isDue ? Color.warning : Color.primary))
+                    .accessibilityLabel(remaining < 0
+                                        ? Text("Due for \(Format.duration(seconds: remaining))")
+                                        : Text("Next step in \(Format.duration(seconds: remaining))"))
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }

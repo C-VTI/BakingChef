@@ -40,6 +40,7 @@ BakingChef turns a bread recipe into a schedule you can check off – with remin
 
 HOW IT WORKS
 • Pick a recipe and tap “Start now” – BakingChef calculates when every step is due.
+• Bake several things at once, e.g. bread and pizza dough – the bake that is due next is always on top.
 • Waiting times start when you check off a step. If folding takes longer, the rest of the plan moves along automatically.
 • You get a notification 5 minutes before and when a step is due – check it off right from the notification.
 • Put the dough in the fridge? Pause the bake; resuming moves all following steps.
@@ -82,6 +83,7 @@ BakingChef macht aus einem Brotrezept einen Zeitplan zum Abhaken – mit Erinner
 
 SO FUNKTIONIERT'S
 • Rezept wählen und „Start jetzt“ tippen – BakingChef berechnet, wann jeder Schritt fällig ist.
+• Mehreres gleichzeitig backen, z. B. Brot und Pizzateig – was als Nächstes fällig ist, steht immer zuoberst.
 • Die Wartezeit startet mit „Erledigt“. Dauert das Falten länger, passt sich der Rest des Plans automatisch an.
 • Benachrichtigung 5 Minuten vorher und bei Fälligkeit – direkt in der Mitteilung abhaken.
 • Teig in den Kühlschrank? Backvorgang pausieren; beim Fortsetzen verschieben sich alle folgenden Schritte.

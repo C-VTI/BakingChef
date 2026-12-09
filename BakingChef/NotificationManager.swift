@@ -17,32 +17,40 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         ])
     }
 
-    func reschedule(for session: BakeSession?) {
+    func reschedule(for sessions: [BakeSession]) {
         center.removeAllPendingNotificationRequests()
-        guard let session else {
-            center.removeAllDeliveredNotifications()
-            return
-        }
-        // Clear notifications of steps that are already checked off.
-        let doneIDs = session.steps.indices
-            .filter { session.steps[$0].isDone }
-            .flatMap { session.notificationIDs(forStep: $0) }
-        center.removeDeliveredNotifications(withIdentifiers: doneIDs)
-
-        for planned in session.notificationPlan(now: .now) {
-            let interval = planned.date.timeIntervalSinceNow
-            guard interval > 1 else { continue }
-            let content = UNMutableNotificationContent()
-            content.title = planned.title
-            content.body = planned.body
-            content.sound = .default
-            content.threadIdentifier = session.id.uuidString
-            if let step = planned.stepIndex {
-                content.categoryIdentifier = Self.stepCategory
-                content.userInfo = [SyncKeys.sessionID: session.id.uuidString, SyncKeys.step: step]
+        // Clear delivered notifications of ended bakes and of steps that are already checked off.
+        // (Notification IDs start with the ID of their bake.)
+        let running = Set(sessions.map(\.id.uuidString))
+        let doneIDs = Set(sessions.flatMap { session in
+            session.steps.indices
+                .filter { session.steps[$0].isDone }
+                .flatMap { session.notificationIDs(forStep: $0) }
+        })
+        center.getDeliveredNotifications { [center] delivered in
+            let stale = delivered.map(\.request.identifier).filter { id in
+                doneIDs.contains(id) || !running.contains(String(id.prefix(36)))
             }
-            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
-            center.add(UNNotificationRequest(identifier: planned.id, content: content, trigger: trigger))
+            center.removeDeliveredNotifications(withIdentifiers: stale)
+        }
+
+        for session in sessions {
+            for planned in session.notificationPlan(now: .now) {
+                let interval = planned.date.timeIntervalSinceNow
+                guard interval > 1 else { continue }
+                let content = UNMutableNotificationContent()
+                content.title = planned.title
+                content.subtitle = planned.subtitle
+                content.body = planned.body
+                content.sound = .default
+                content.threadIdentifier = session.id.uuidString
+                if let step = planned.stepIndex {
+                    content.categoryIdentifier = Self.stepCategory
+                    content.userInfo = [SyncKeys.sessionID: session.id.uuidString, SyncKeys.step: step]
+                }
+                let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
+                center.add(UNNotificationRequest(identifier: planned.id, content: content, trigger: trigger))
+            }
         }
     }
 

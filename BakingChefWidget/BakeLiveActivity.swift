@@ -12,14 +12,21 @@ struct BakingChefWidgetBundle: WidgetBundle {
 struct BakeLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: BakeActivityAttributes.self) { context in
-            LockScreenView(attributes: context.attributes, state: context.state, isStale: context.isStale)
+            LockScreenView(state: context.state, isStale: context.isStale)
                 .activitySystemActionForegroundColor(.orange)
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Label(context.state.detail, systemImage: context.state.pausedAt == nil ? "timer" : "snowflake")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Label(context.state.recipeName,
+                              systemImage: context.state.pausedAt == nil ? "timer" : "snowflake")
+                            .lineLimit(1)
+                        if context.state.othersCount > 0 {
+                            Text("+\(context.state.othersCount) more")
+                        }
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     CountdownText(state: context.state, isStale: context.isStale)
@@ -58,14 +65,14 @@ struct BakeLiveActivity: Widget {
 }
 
 private struct LockScreenView: View {
-    let attributes: BakeActivityAttributes
     let state: BakeActivityAttributes.ContentState
     let isStale: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Label(attributes.recipeName, systemImage: "birthday.cake")
+                Label(state.recipeName, systemImage: "birthday.cake")
+                    .lineLimit(1)
                 Spacer()
                 Text(state.detail)
             }
@@ -91,12 +98,19 @@ private struct LockScreenView: View {
                     .frame(maxWidth: 150, alignment: .trailing)
             }
 
-            if state.pausedAt == nil {
+            if state.pausedAt == nil || state.othersCount > 0 {
                 HStack(spacing: 4) {
-                    Image(systemName: "flag.checkered")
-                        .accessibilityHidden(true)
-                    Text("Ready approx.")
-                    Text(state.finishAt, style: .time)
+                    if state.pausedAt == nil {
+                        Image(systemName: "flag.checkered")
+                            .accessibilityHidden(true)
+                        Text("Ready approx.")
+                        Text(state.finishAt, style: .time)
+                    }
+                    Spacer()
+                    // Other running bakes; the app shows them all.
+                    if state.othersCount > 0 {
+                        Text("+\(state.othersCount) more")
+                    }
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)

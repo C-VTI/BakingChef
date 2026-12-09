@@ -38,24 +38,47 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     }
 }
 
+/// Screens on the navigation stack.
+enum Route: Hashable {
+    case recipe(Recipe)
+    case session(UUID)
+}
+
+/// Navigation stack of the app (shared via the environment).
+@MainActor
+@Observable
+final class Navigator {
+    var path: [Route] = []
+
+    /// Shows a running bake on top of the recipe list.
+    func showSession(_ id: UUID) { path = [.session(id)] }
+}
+
 struct RootView: View {
     @Environment(AppModel.self) private var model
-    @State private var path: [Recipe] = []
+    @State private var navigator = Navigator()
 
     var body: some View {
-        NavigationStack(path: $path) {
-            Group {
-                if let session = model.session {
-                    SessionView(session: session)
-                } else {
-                    RecipeListView()
+        NavigationStack(path: $navigator.path) {
+            RecipeListView()
+                .navigationDestination(for: Route.self) { route in
+                    switch route {
+                    case .recipe(let recipe):
+                        RecipeDetailView(recipe: recipe)
+                    case .session(let id):
+                        if let session = model.session(id: id) {
+                            SessionView(session: session)
+                        }
+                    }
                 }
-            }
-            // Registered at the root so it stays valid while the root content switches.
-            .navigationDestination(for: Recipe.self) { RecipeDetailView(recipe: $0) }
         }
-        // Starting (or ending) a session swaps the root view; pop the recipe detail
-        // so the user lands directly on the running session.
-        .onChange(of: model.session?.id) { _, _ in path.removeAll() }
+        .environment(navigator)
+        // A bake that has ended (here, on the Watch or …) disappears from the stack.
+        .onChange(of: model.sessions.map(\.id)) { _, ids in
+            navigator.path.removeAll { route in
+                if case .session(let id) = route { return !ids.contains(id) }
+                return false
+            }
+        }
     }
 }

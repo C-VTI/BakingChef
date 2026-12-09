@@ -13,23 +13,24 @@ struct BakingChefWatchApp: App {
     }
 }
 
-/// Watch state: mirrors the session of the iPhone and sends actions back.
+/// Watch state: mirrors the running bakes of the iPhone and sends actions back.
 @MainActor
 @Observable
 final class WatchModel {
     static let shared = WatchModel()
-    private(set) var session: BakeSession?
+    private(set) var sessions: [BakeSession] = []
     @ObservationIgnored private let connector = WatchConnector()
 
     private init() { connector.activate() }
 
-    func receive(_ session: BakeSession?) { self.session = session }
+    func receive(_ sessions: [BakeSession]) { self.sessions = sessions }
 
-    func send(_ action: SessionAction) {
-        guard var s = session else { return }
-        s.apply(action)          // update immediately, the iPhone confirms afterwards
-        session = s
-        connector.send(action, sessionID: s.id)
+    func session(id: UUID) -> BakeSession? { sessions.first { $0.id == id } }
+
+    func send(_ action: SessionAction, to id: UUID) {
+        guard let i = sessions.firstIndex(where: { $0.id == id }) else { return }
+        sessions[i].apply(action)          // update immediately, the iPhone confirms afterwards
+        connector.send(action, sessionID: id)
     }
 }
 
@@ -51,9 +52,9 @@ final class WatchConnector: NSObject, WCSessionDelegate {
     }
 
     private func deliver(_ context: [String: Any]) {
-        guard let data = context[SyncKeys.session] as? Data else { return }
-        let session = SyncCodec.decodeSession(data)
-        Task { @MainActor in WatchModel.shared.receive(session) }
+        guard let data = context[SyncKeys.sessions] as? Data else { return }
+        let sessions = SyncCodec.decodeSessions(data)
+        Task { @MainActor in WatchModel.shared.receive(sessions) }
     }
 
     func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {

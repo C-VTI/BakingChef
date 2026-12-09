@@ -79,7 +79,7 @@ struct AdjustTimeSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Apply") {
                         let d = delta
-                        model.apply(.shift(seconds: d))
+                        model.apply(.shift(seconds: d), to: session.id)
                         dismiss()
                     }
                     .bold()

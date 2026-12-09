@@ -1,7 +1,7 @@
 import Foundation
 import WatchConnectivity
 
-/// iPhone side of the Watch sync: sends the current session, receives actions.
+/// iPhone side of the Watch sync: sends all running bakes, receives actions.
 final class PhoneConnectivity: NSObject, WCSessionDelegate {
     func activate() {
         guard WCSession.isSupported() else { return }
@@ -9,12 +9,12 @@ final class PhoneConnectivity: NSObject, WCSessionDelegate {
         WCSession.default.activate()
     }
 
-    func send(_ session: BakeSession?) {
+    func send(_ sessions: [BakeSession]) {
         guard WCSession.isSupported() else { return }
         let wc = WCSession.default
         guard wc.activationState == .activated, wc.isPaired, wc.isWatchAppInstalled else { return }
         try? wc.updateApplicationContext([
-            SyncKeys.session: SyncCodec.encode(session),
+            SyncKeys.sessions: SyncCodec.encode(sessions),
             SyncKeys.timestamp: Date().timeIntervalSince1970,
         ])
     }

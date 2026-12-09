@@ -5,12 +5,48 @@ struct WatchRootView: View {
 
     var body: some View {
         NavigationStack {
-            if let session = model.session {
-                WatchSessionView(session: session)
-            } else {
+            switch model.sessions.count {
+            case 0:
                 ContentUnavailableView("No bake running",
                                        systemImage: "timer",
                                        description: Text("Start a recipe on your iPhone."))
+            case 1:
+                WatchSessionView(session: model.sessions[0])
+            default:
+                WatchSessionList(sessions: model.sessions)
+            }
+        }
+    }
+}
+
+/// Several bakes: pick one (the one that is due first on top).
+private struct WatchSessionList: View {
+    @Environment(WatchModel.self) private var model
+    let sessions: [BakeSession]
+
+    var body: some View {
+        List(sessions.sortedByDue()) { session in
+            NavigationLink(value: session.id) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(session.name).font(.headline)
+                    Text(session.nextTitle)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                    if session.isPaused {
+                        Label("Paused", systemImage: "snowflake")
+                            .font(.caption2)
+                            .foregroundStyle(.blue)
+                    } else {
+                        SessionCountdown(session: session)
+                            .font(.title3.weight(.semibold))
+                    }
+                }
+            }
+        }
+        .navigationTitle("Bakes")
+        .navigationDestination(for: UUID.self) { id in
+            if let session = model.session(id: id) {
+                WatchSessionView(session: session)
             }
         }
     }
@@ -47,19 +83,19 @@ private struct WatchSessionView: View {
 
             Section {
                 if session.isPaused {
-                    Button { model.send(.resume) } label: { Label("Resume", systemImage: "play.fill") }
+                    Button { model.send(.resume, to: session.id) } label: { Label("Resume", systemImage: "play.fill") }
                         .tint(.orange)
                 } else {
                     if let next = session.nextIndex {
-                        Button { model.send(.complete(step: next)) } label: {
+                        Button { model.send(.complete(step: next), to: session.id) } label: {
                             Label("Done", systemImage: "checkmark")
                         }
                         .tint(.green)
                     }
-                    Button { model.send(.shift(seconds: 5 * 60)) } label: {
+                    Button { model.send(.shift(seconds: 5 * 60), to: session.id) } label: {
                         Label("+5 min", systemImage: "plus.circle")
                     }
-                    Button { model.send(.pause) } label: { Label("Pause", systemImage: "snowflake") }
+                    Button { model.send(.pause, to: session.id) } label: { Label("Pause", systemImage: "snowflake") }
                 }
             }
 
@@ -86,7 +122,7 @@ private struct WatchSessionView: View {
                 }
             }
         }
-        .navigationTitle(session.recipe.name)
+        .navigationTitle(session.name)
     }
 
     private var status: String {
