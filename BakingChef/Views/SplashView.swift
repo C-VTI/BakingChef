@@ -20,7 +20,7 @@ struct SplashView: View {
                 .frame(width: Self.logoSize, height: Self.logoSize)
                 .scaleEffect(rising ? 1.06 : 1, anchor: .bottom)
                 .overlay(alignment: .bottom) {
-                    Text(verbatim: "BakingChef")
+                    Text(verbatim: "Baking Bread")
                         .font(.system(size: 38, weight: .bold, design: .serif))
                         .foregroundStyle(Color(red: 0x5A / 255, green: 0x3A / 255, blue: 0x28 / 255))
                         .fixedSize()
@@ -31,7 +31,7 @@ struct SplashView: View {
         }
         .ignoresSafeArea()
         .accessibilityElement()
-        .accessibilityLabel(Text(verbatim: "BakingChef"))
+        .accessibilityLabel(Text(verbatim: "Baking Bread"))
         .onAppear {
             withAnimation(.easeOut(duration: 0.5).delay(0.15)) { showTitle = true }
             guard !reduceMotion else { return }

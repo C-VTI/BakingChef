@@ -7,7 +7,7 @@ alle Texte liegen darunter.
 
 | Feld | Wert |
 |---|---|
-| Name (30) | BakingChef |
+| Name (30) | Baking Bread Timer (auf dem Gerät: „Baking Bread“) |
 | Bundle-ID | `ch.vti.bakingchef` |
 | SKU | `bakingchef` |
 | Primäre Sprache | Englisch (U.S.) – zusätzlich Deutsch |
@@ -29,17 +29,17 @@ alle Texte liegen darunter.
 Baking schedule with reminders
 
 **Promotional text (170)**
-Never miss a fold again: BakingChef turns your recipe into a checklist with timers and reminders – on iPhone, Apple Watch and the Lock Screen.
+Never miss a fold again: Baking Bread turns your recipe into a checklist with timers and reminders – on iPhone, Apple Watch and the Lock Screen.
 
 **Keywords (100)**
-sourdough,bread,pizza,dough,timer,recipe,proofing,starter,schedule,levain,fermentation,kitchen
+sourdough,bread,pizza,dough,loaf,recipe,proofing,starter,schedule,levain,fermentation,kitchen
 
 **Description (4000)**
 ```
-BakingChef turns a bread recipe into a schedule you can check off – with reminders at the right moment, so you can get on with your day while the dough rises.
+Baking Bread turns a bread recipe into a schedule you can check off – with reminders at the right moment, so you can get on with your day while the dough rises.
 
 HOW IT WORKS
-• Pick a recipe and tap “Start now” – BakingChef calculates when every step is due.
+• Pick a recipe and tap “Start now” – Baking Bread calculates when every step is due.
 • Bake several things at once, e.g. bread and pizza dough – the bake that is due next is always on top. Give each bake a label like “Spelt” or “Rye”.
 • Waiting times start when you check off a step. If folding takes longer, the rest of the plan moves along automatically.
 • You get a notification 5 minutes before and when a step is due – check it off right from the notification.
@@ -72,17 +72,17 @@ First release.
 Backplan mit Erinnerungen
 
 **Werbetext (170)**
-Nie mehr Dehnen und Falten verpassen: BakingChef macht aus dem Rezept eine Checkliste mit Timer und Erinnerungen – auf iPhone, Apple Watch und Sperrbildschirm.
+Nie mehr Dehnen und Falten verpassen: Baking Bread macht aus dem Rezept eine Checkliste mit Timer und Erinnerungen – auf iPhone, Apple Watch und Sperrbildschirm.
 
 **Schlüsselwörter (100)**
-sauerteig,brot,pizzateig,teig,timer,rezept,backen,gare,anstellgut,zeitplan,teiglinge,küche
+sauerteig,brot,pizzateig,teig,brotbacken,rezept,backen,gare,anstellgut,zeitplan,teiglinge,küche
 
 **Beschreibung (4000)**
 ```
-BakingChef macht aus einem Brotrezept einen Zeitplan zum Abhaken – mit Erinnerungen im richtigen Moment. So kannst du deinen Tag geniessen, während der Teig geht.
+Baking Bread macht aus einem Brotrezept einen Zeitplan zum Abhaken – mit Erinnerungen im richtigen Moment. So kannst du deinen Tag geniessen, während der Teig geht.
 
 SO FUNKTIONIERT'S
-• Rezept wählen und „Start jetzt“ tippen – BakingChef berechnet, wann jeder Schritt fällig ist.
+• Rezept wählen und „Start jetzt“ tippen – Baking Bread berechnet, wann jeder Schritt fällig ist.
 • Mehreres gleichzeitig backen, z. B. Brot und Pizzateig – was als Nächstes fällig ist, steht immer zuoberst. Jeder Backvorgang kann eine Bezeichnung wie „Dinkel“ oder „Roggen“ bekommen.
 • Die Wartezeit startet mit „Erledigt“. Dauert das Falten länger, passt sich der Rest des Plans automatisch an.
 • Benachrichtigung 5 Minuten vorher und bei Fälligkeit – direkt in der Mitteilung abhaken.
@@ -112,7 +112,7 @@ Erste Version.
 ## Hinweise für App Review (Englisch)
 
 ```
-BakingChef works fully offline; no login is needed.
+Baking Bread works fully offline; no login is needed.
 
 To test:
 1. Open “Pizza dough” (or “Sourdough Bread”) and tap “Start now”. Allow notifications when asked.

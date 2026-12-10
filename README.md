@@ -1,4 +1,6 @@
-# BakingChef 🍞
+# Baking Bread 🍞
+
+*Im App Store „Baking Bread Timer“; im Code, Repo und in der Bundle-ID heisst das Projekt weiterhin BakingChef.*
 
 Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple Watch.
 
@@ -16,7 +18,7 @@ Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple
 - **Apple Watch**: Countdown, Erledigt, +5 min, Pause; bei mehreren Backvorgängen zuerst eine Liste. Benachrichtigungen kommen auf die Uhr, wenn das iPhone gesperrt ist
 - **Startbildschirm** mit „aufgehendem“ Brot (nicht bei „Bewegung reduzieren“)
 - **Barrierefreiheit**: VoiceOver-Labels, Countdowns wachsen mit der Textgrösse, Statusfarben mit Kontrast ≥ 4.5:1
-- **Sprachen**: Englisch (Standard) und Deutsch – folgt der Geräte- bzw. App-Sprache (*Einstellungen → BakingChef → Sprache*)
+- **Sprachen**: Englisch (Standard) und Deutsch – folgt der Geräte- bzw. App-Sprache (*Einstellungen → Baking Bread → Sprache*)
 
 ## Einrichten
 

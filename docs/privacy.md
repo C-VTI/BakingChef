@@ -1,12 +1,12 @@
 ---
-title: BakingChef – Privacy Policy / Datenschutzerklärung
+title: Baking Bread – Privacy Policy / Datenschutzerklärung
 ---
 
 # Privacy Policy
 
 *Last updated: December 8, 2026*
 
-BakingChef does **not collect any personal data**. There is no account, no server, no analytics,
+Baking Bread does **not collect any personal data**. There is no account, no server, no analytics,
 no advertising and no tracking.
 
 **Data on your device.** Your recipes and the bake that is currently running are stored only on
@@ -33,7 +33,7 @@ with anyone.
 
 *Stand: 8. Dezember 2026*
 
-BakingChef erhebt **keine personenbezogenen Daten**. Es gibt kein Konto, keinen Server, keine
+Baking Bread erhebt **keine personenbezogenen Daten**. Es gibt kein Konto, keinen Server, keine
 Analyse, keine Werbung und kein Tracking.
 
 **Daten auf deinem Gerät.** Deine Rezepte und der laufende Backvorgang werden nur auf deinem

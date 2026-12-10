@@ -1,8 +1,8 @@
 ---
-title: BakingChef – Support
+title: Baking Bread – Support
 ---
 
-# BakingChef 🍞
+# Baking Bread 🍞
 
 Baking schedule as a checklist with reminders – for iPhone and Apple Watch.
 *Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple Watch.*
@@ -14,8 +14,8 @@ Questions, problems or ideas? [Open an issue on GitHub](https://github.com/C-VTI
 
 ## FAQ
 
-**I don't get any reminders.** Allow notifications under *Settings → Notifications → BakingChef*.
-*Keine Erinnerungen? Unter Einstellungen → Mitteilungen → BakingChef erlauben.*
+**I don't get any reminders.** Allow notifications under *Settings → Notifications → Baking Bread*.
+*Keine Erinnerungen? Unter Einstellungen → Mitteilungen → Baking Bread erlauben.*
 
 **The Apple Watch shows nothing.** Start a recipe on the iPhone first; the watch shows the running bake.
 *Die Watch zeigt nichts? Zuerst auf dem iPhone ein Rezept starten – die Uhr zeigt den laufenden Backvorgang.*
@@ -26,4 +26,4 @@ Questions, problems or ideas? [Open an issue on GitHub](https://github.com/C-VTI
 
 ## Privacy / Datenschutz
 
-BakingChef collects no data. [Privacy Policy / Datenschutzerklärung](privacy.html)
+Baking Bread collects no data. [Privacy Policy / Datenschutzerklärung](privacy.html)

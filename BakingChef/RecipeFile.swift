@@ -7,9 +7,9 @@ import UniformTypeIdentifiers
 struct RecipeFile: Transferable {
     let recipes: [Recipe]
 
-    /// File name without extension: the recipe ID, or "BakingChef-Recipes" for several.
+    /// File name without extension: the recipe ID, or "Baking-Bread-Recipes" for several.
     var fileName: String {
-        recipes.count == 1 ? recipes[0].id : "BakingChef-Recipes"
+        recipes.count == 1 ? recipes[0].id : "Baking-Bread-Recipes"
     }
 
     func data() throws -> Data {
