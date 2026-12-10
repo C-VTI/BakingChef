@@ -61,7 +61,9 @@ angelegt (Texte und Angaben: `AppStore/metadata.md`, Support- und Datenschutz-UR
 3. In App Store Connect unter **TestFlight** selbst testen, dann die Version mit dem Build **zur Prüfung einreichen**
    (Hinweise für App Review: `AppStore/metadata.md`).
 
-**Screenshots** liegen in `AppStore/Screenshots/en|de` (iPhone 6.9" 1320×2868, Apple Watch 46 mm 416×496).
+**Screenshots** liegen in `AppStore/Screenshots/en|de` (iPhone 6.9" 1320×2868, Apple Watch 46 mm 416×496);
+App Store Connect verlangt „iPhone with Dynamic Island (medium)“ = 6.3" 1206×2622 → `…/iphone-6.3/`
+(verkleinert mit `sips -z 2622 1206`).
 Neu erzeugen im Simulator (iPhone 18 Pro Max + gekoppelte Watch) mit einem Debug-Build und dem Launch-Argument
 `-demo` – das zeigt drei Beispiel-Backvorgänge (nur in Debug-Builds enthalten).
 
