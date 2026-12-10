@@ -33,6 +33,9 @@ final class AppModel {
             sessions = [session]
         }
         defaults.removeObject(forKey: Self.legacySessionKey)
+        #if DEBUG
+        if CommandLine.arguments.contains("-demo") { sessions = Self.demoSessions(recipes: recipes) }
+        #endif
         connectivity.activate()
     }
 
@@ -166,3 +169,26 @@ final class AppModel {
         _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
     }
 }
+
+#if DEBUG
+extension AppModel {
+    /// Sample bakes for App Store screenshots: start a debug build with the launch argument `-demo`.
+    static func demoSessions(recipes: [Recipe], now: Date = .now) -> [BakeSession] {
+        guard let bread = recipes.first(where: { $0.id == "sauerteig-brot" }),
+              let pizza = recipes.first(where: { $0.id == "pizzateig" }) else { return [] }
+        let german = LocalizedText.currentLanguage == "de"
+        func ago(_ minutes: Double) -> Date { now.addingTimeInterval(-minutes * 60) }
+
+        // Next step in 18 min.
+        var spelt = BakeSession(recipe: bread, start: ago(230), label: german ? "Dinkel" : "Spelt")
+        spelt.apply(.complete(step: 0), at: ago(222))
+        // Due right now (6 dough balls).
+        let pizzaDough = BakeSession(recipe: pizza, multiplier: 1.2, start: ago(2))
+        // In the fridge.
+        var rye = BakeSession(recipe: bread, start: ago(600), number: 2, label: german ? "Roggen" : "Rye")
+        rye.apply(.complete(step: 5), at: ago(30))
+        rye.apply(.pause, at: ago(25))
+        return [spelt, pizzaDough, rye]
+    }
+}
+#endif

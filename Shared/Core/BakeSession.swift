@@ -253,14 +253,15 @@ struct BakeSession: Codable, Hashable, Identifiable {
 // MARK: - Several bakes at the same time
 
 extension [BakeSession] {
-    /// What needs attention first: ordered by the next due moment.
-    func sortedByDue() -> [BakeSession] { sorted { $0.nextDue < $1.nextDue } }
+    /// What needs attention first: ordered by the next due moment, paused bakes (fridge) last.
+    func sortedByDue() -> [BakeSession] {
+        sorted { ($0.isPaused ? 1 : 0, $0.nextDue) < ($1.isPaused ? 1 : 0, $1.nextDue) }
+    }
 
     /// The bake shown in the (single) Live Activity: the running one that is due first,
     /// otherwise a paused one. Finished bakes are skipped.
     func nextUp(at now: Date) -> BakeSession? {
-        let open = filter { !$0.isFinished(at: now) }
-        return open.filter { !$0.isPaused }.sortedByDue().first ?? open.first
+        filter { !$0.isFinished(at: now) }.sortedByDue().first
     }
 
     /// Running number for a new bake of `recipe`: nil when no other bake of it is running,

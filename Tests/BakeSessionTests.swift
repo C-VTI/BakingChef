@@ -217,6 +217,8 @@ import Testing
         paused.apply(.pause, at: min(0))
 
         #expect([late, early].sortedByDue().map(\.id) == [early.id, late.id])
+        // Paused bakes (fridge) last, even if their step was due earlier.
+        #expect([paused, late, early].sortedByDue().map(\.id) == [early.id, late.id, paused.id])
         // Paused bakes only when nothing else is running.
         #expect([paused, late, early].nextUp(at: min(0))?.id == early.id)
         #expect([paused].nextUp(at: min(0))?.id == paused.id)
