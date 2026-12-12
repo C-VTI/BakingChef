@@ -113,15 +113,35 @@ Erste Version.
 
 ## Hinweise für App Review (Englisch)
 
+In App Store Connect unter *App Review Information → Notes* (beantwortet auch Apples Rückfrage
+„Guideline 2.1 – Information Needed“ vom Dezember 2026). Dazu eine **Bildschirmaufnahme** vom iPhone anhängen,
+die mit dem Öffnen der App beginnt: Rezept öffnen → Start jetzt → Erledigt → Zeit anpassen (1 min) →
+Benachrichtigung mit „Erledigt ✓“ → Pause/Weiter → zweiter Backvorgang mit Bezeichnung → Editor → Sperrbildschirm
+mit Live Activity. Für Englisch: *Einstellungen → Apps → Baking Bread → Sprache*.
+
 ```
-Baking Bread works fully offline; no login is needed.
+1. Screen recording: attached (recorded on iPhone, latest iOS, starting with the app launch).
 
-To test:
-1. Open “Pizza dough” (or “Sourdough Bread”) and tap “Start now”. Allow notifications when asked.
-2. The first steps are due immediately. Tap “Done” to check off a step; the next one is due after its waiting time (e.g. 5 min).
-3. Tap the countdown or “Adjust time” to set the remaining time to 1 minute and see the notification and the Live Activity on the Lock Screen.
-4. “Pause” freezes the countdown (dough in the fridge).
-5. The Apple Watch app shows the running bake from the iPhone.
+2. Purpose and audience: Baking Bread is a baking timer for home bakers. Sourdough bread and pizza
+dough take many steps over 12–48 hours (mixing, stretch & fold, proofing, cold fermentation, baking).
+The app turns a recipe into a checklist with a live schedule: the waiting time starts when a step is
+checked off, the rest of the plan adjusts automatically, and the user gets a reminder when the next step
+is due – on iPhone, Apple Watch and the Lock Screen (Live Activity). Several doughs can run in parallel.
 
-The waiting times of real recipes are long (up to 12 h); use “Adjust time” to skip ahead.
+3. Setup: No account or login. Three recipes are built in (Sourdough Bread, Pizza dough, Feed the
+starter). Open a recipe, tap "Start now" and allow notifications. Tap "Done" to check off a step.
+Real waiting times are long (up to 12 h), so use "Adjust time" (or tap the countdown) to set the
+remaining time to 1 minute and see the reminder and the Live Activity. Own recipes can be created
+with "+" or imported/exported as JSON files via the share sheet; no sample file is required.
+
+4. External services: None. The app works fully offline and has no server, no third-party SDKs, no
+analytics and no ads. It only uses Apple frameworks on the device: local notifications, ActivityKit
+(Live Activity) and WatchConnectivity (sync with the paired Apple Watch).
+
+5. Regional differences: None. The app works the same in all regions; the UI and the built-in recipes
+are available in English and German.
+
+6. Regulated industry / third-party material: Not applicable. The built-in recipes are our own content.
+
+7. In-App Purchase: None. The app is free with no purchases or subscriptions.
 ```
