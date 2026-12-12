@@ -1151,6 +1151,16 @@
         }
       }
     },
+    "Relative to all flour in the recipe (incl. semola). Flour, water and salt are recognized by the ingredient name." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezogen auf das ganze Mehl im Rezept (inkl. Semola). Mehl, Wasser und Salz werden am Namen der Zutat erkannt."
+          }
+        }
+      }
+    },
     "Reminder before this step" : {
       "localizations" : {
         "de" : {
@@ -1257,6 +1267,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Läuft"
+          }
+        }
+      }
+    },
+    "Salt %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salz %@"
           }
         }
       }
@@ -1517,6 +1537,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wartezeit"
+          }
+        }
+      }
+    },
+    "Water %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wasser %@"
           }
         }
       }

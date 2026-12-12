@@ -8,6 +8,7 @@ Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple
 - **Rezept-Editor** („+“ bzw. „Bearbeiten“): Name, Beschreibung, Schritte, Zeiten, Zutaten, Erinnerungen. Texte pro Sprache, fehlende Übersetzungen orange markiert; eingebaute Rezepte lassen sich aufs Original zurücksetzen
 - **Export** als JSON-Datei über das Teilen-Menü (ein Rezept oder alle) – wieder importierbar
 - **Menge** mit Multiplikator (0.5er-Schritte) oder – bei Rezepten mit `portion` – als Anzahl **Teiglinge** (z. B. Pizza à 200 g), mit Teiggewicht zur Kontrolle
+- **Bäckerprozente**: Wasser und Salz in % des Mehls (inkl. Semola) fürs ganze Rezept, z. B. „Wasser 65 % · Salz 2.4 %“ – in der Rezeptansicht und live im Editor. Mehl, Wasser und Salz werden am Zutatennamen erkannt (Englisch/Deutsch)
 - **Zeitplan**: „Start jetzt“ rechnet alle Schritte vorwärts. Die Wartezeit startet mit „Erledigt“; spätere Schritte und „Fertig ca.“ sind eine Prognose, die sich nachführt
 - **Abhaken** hakt alle Schritte davor mit ab; Tippen auf einen erledigten Schritt öffnet ihn und alle folgenden wieder
 - **Mehrere Backvorgänge parallel**: „Läuft“ über der Rezeptliste, der fällige zuoberst. Optionale Bezeichnung (z. B. „Dinkel“) beim Start oder per ✏️, sonst „… (2)“. Pause, Zeit anpassen, Beenden gelten pro Backvorgang

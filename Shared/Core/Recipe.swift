@@ -81,15 +81,49 @@ struct Ingredient: Codable, Hashable {
     func text(multiplier m: Double) -> String { "\(amountText(multiplier: m)) \(name)" }
 
     /// Weight in grams (water etc. in ml counts 1 ml = 1 g); nil for units like "tbsp".
-    var grams: Double? {
+    var grams: Double? { gramsRange?.lowerBound }
+
+    /// Weight in grams from `amount` to `amountMax`; nil for units like "tbsp".
+    var gramsRange: ClosedRange<Double>? {
         let factor: Double
         switch unitText.text(for: "en").trimmingCharacters(in: .whitespaces).lowercased() {
         case "g", "gr", "ml": factor = 1
         case "kg", "l": factor = 1000
         default: return nil
         }
-        return amount * factor
+        return amount * factor...max(amount, amountMax ?? amount) * factor
     }
+
+    /// Flour, water or salt for baker's percentages, recognized by the name in any language.
+    var kind: Kind? {
+        let names = nameText.values.values.map {
+            $0.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).lowercased()
+        }
+        for kind in Kind.allCases where names.contains(where: { name in kind.keywords.contains { name.contains($0) } }) {
+            return kind
+        }
+        return nil
+    }
+
+    enum Kind: CaseIterable {
+        case flour, water, salt
+
+        /// Parts of ingredient names (lowercase, without diacritics), e.g. "Dinkelmehl" contains "mehl".
+        var keywords: [String] {
+            switch self {
+            case .flour: ["flour", "mehl", "semola", "semolina", "griess", "grieß", "dunst"]
+            case .water: ["water", "wasser"]
+            case .salt: ["salt", "salz"]
+            }
+        }
+    }
+}
+
+/// Water and salt relative to the flour (incl. semola) of the whole recipe, e.g. 65 % / 2.4 %.
+/// Ranges when amounts are ranges ("400–450 g").
+struct BakersPercentages: Equatable {
+    var water: ClosedRange<Double>?
+    var salt: ClosedRange<Double>?
 }
 
 /// The dough is divided into pieces of a fixed weight, e.g. pizza dough balls of 200 g.
@@ -260,6 +294,23 @@ struct Recipe: Codable, Hashable, Identifiable {
     /// Total weight of all ingredients with a weight unit (g, ml, kg, l) in grams, at quantity 1×.
     var totalWeight: Double {
         steps.flatMap(\.ingredients).compactMap(\.grams).reduce(0, +)
+    }
+
+    /// Water and salt in % of the flour of the whole recipe (all steps); nil without flour or
+    /// without water and salt. Only ingredients with a weight unit count; the multiplier doesn't matter.
+    var bakersPercentages: BakersPercentages? {
+        let ingredients = steps.flatMap(\.ingredients)
+        func total(_ kind: Ingredient.Kind) -> ClosedRange<Double>? {
+            let ranges = ingredients.filter { $0.kind == kind }.compactMap(\.gramsRange)
+            guard !ranges.isEmpty else { return nil }
+            return ranges.map(\.lowerBound).reduce(0, +)...ranges.map(\.upperBound).reduce(0, +)
+        }
+        guard let flour = total(.flour), flour.lowerBound > 0 else { return nil }
+        func percent(_ kind: Ingredient.Kind) -> ClosedRange<Double>? {
+            total(kind).map { $0.lowerBound / flour.upperBound * 100...$0.upperBound / flour.lowerBound * 100 }
+        }
+        let result = BakersPercentages(water: percent(.water), salt: percent(.salt))
+        return result.water == nil && result.salt == nil ? nil : result
     }
 
     /// Number of pieces the recipe makes at quantity 1× (rounded, at least 1); nil without portion.

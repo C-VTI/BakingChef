@@ -54,6 +54,7 @@ YOUR RECIPES
 • Built in: sourdough bread, pizza dough and feeding the starter.
 • Create and edit your own recipes in the app: steps, ingredients, work and waiting times, extra reminders (e.g. “Preheat the oven”).
 • Scale the quantity – for pizza dough simply choose the number of dough balls.
+• Baker's percentages at a glance: water and salt in % of the flour.
 • Import and export recipes as JSON files, e.g. to share them via AirDrop.
 • Recipes in English and German.
 
@@ -97,6 +98,7 @@ DEINE REZEPTE
 • Eingebaut: Sauerteig Brot, Pizzateig und Anstellgut auffrischen.
 • Eigene Rezepte in der App erstellen und bearbeiten: Schritte, Zutaten, Arbeits- und Wartezeiten, zusätzliche Erinnerungen (z. B. „Ofen vorheizen“).
 • Menge anpassen – beim Pizzateig einfach die Anzahl Teiglinge wählen.
+• Bäckerprozente auf einen Blick: Wasser und Salz in % des Mehls.
 • Rezepte als JSON-Datei importieren und exportieren, z. B. um sie per AirDrop zu teilen.
 • Rezepte auf Englisch und Deutsch.
 

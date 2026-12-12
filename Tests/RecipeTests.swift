@@ -128,6 +128,44 @@ import Testing
         #expect(r.basePieces == 8)
     }
 
+    @Test func ingredientKindByName() {
+        func kind(_ name: LocalizedText) -> Ingredient.Kind? { Ingredient(name: name, amount: 1).kind }
+        #expect(kind(LocalizedText(["en": "Flour", "de": "Mehl"])) == .flour)
+        #expect(kind("Dinkelmehl") == .flour)
+        #expect(kind("Semola") == .flour)
+        #expect(kind("Hartweizengrieß") == .flour)
+        #expect(kind("Wasser") == .water)
+        #expect(kind("Meersalz") == .salt)
+        #expect(kind(LocalizedText(["en": "Starter", "de": "Anstellgut"])) == nil)
+        #expect(kind("Yeast") == nil)
+    }
+
+    @Test func bakersPercentages() throws {
+        let r = Recipe(name: "Pizza", steps: [
+            RecipeStep(title: "Levain", ingredients: [
+                Ingredient(name: "Flour", amount: 40),
+                Ingredient(name: "Water", amount: 40),
+            ]),
+            RecipeStep(title: "Mix", ingredients: [
+                Ingredient(name: "Mehl", amount: 500),
+                Ingredient(name: "Semola", amount: 60),
+                Ingredient(name: "Wasser", amount: 0.35, amountMax: 0.4, unit: "l"),
+                Ingredient(name: "Salz", amount: 12),
+                Ingredient(name: "Oil", amount: 2, unit: "tbsp"),
+            ]),
+        ])
+        // Flour 600 g (all steps, incl. semola), water 390–440 g, salt 12 g.
+        let p = try #require(r.bakersPercentages)
+        #expect(p.water == 65...(440.0 / 6))
+        #expect(p.salt == 2...2)
+
+        // Without flour (or without water and salt) there are no percentages.
+        #expect(Recipe(name: "x", steps: [RecipeStep(title: "x", ingredients: [Ingredient(name: "Water", amount: 1)])])
+            .bakersPercentages == nil)
+        #expect(Recipe(name: "x", steps: [RecipeStep(title: "x", ingredients: [Ingredient(name: "Flour", amount: 1)])])
+            .bakersPercentages == nil)
+    }
+
     @Test func amountText() {
         let water = Ingredient(name: "Water", amount: 400, amountMax: 450)
         #expect(water.amountText(multiplier: 1) == "400–450 g")

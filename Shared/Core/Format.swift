@@ -14,6 +14,15 @@ enum Format {
         value.formatted(.number.precision(.fractionLength(1)))
     }
 
+    /// 65 → "65 %", 2.4 → "2.4 %", 75…85 → "75–85 %" (percent sign as in the device locale)
+    static func percent(_ range: ClosedRange<Double>) -> String {
+        func p(_ value: Double) -> String {
+            (value / 100).formatted(.percent.precision(.fractionLength(0...1)))
+        }
+        let low = (range.lowerBound * 10).rounded(), high = (range.upperBound * 10).rounded()
+        return low == high ? p(range.lowerBound) : "\(amount(range.lowerBound))–\(p(range.upperBound))"
+    }
+
     /// 240 → "4 h", 90 → "1 h 30 min", 20 → "20 min"
     static func duration(minutes: Int) -> String {
         let h = abs(minutes) / 60, m = abs(minutes) % 60

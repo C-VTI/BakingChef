@@ -27,6 +27,10 @@ struct RecipeDetailView: View {
 
                 quantitySection
 
+                if let percentages = recipe.bakersPercentages {
+                    Section { BakersPercentagesRow(percentages: percentages) }
+                }
+
                 if recipe.isScheduled {
                     Section {
                         TextField("Label (optional)", text: $label)
@@ -156,6 +160,20 @@ private struct RecipeStepRow: View {
             }
         }
         .padding(.vertical, 2)
+    }
+}
+
+/// "Water 65 % · Salt 2.4 %" – relative to the flour of the whole recipe (independent of the quantity).
+struct BakersPercentagesRow: View {
+    let percentages: BakersPercentages
+
+    var body: some View {
+        let parts = [
+            percentages.water.map { String(localized: "Water \(Format.percent($0))") },
+            percentages.salt.map { String(localized: "Salt \(Format.percent($0))") },
+        ].compactMap { $0 }
+        Label(parts.joined(separator: " · "), systemImage: "percent")
+            .monospacedDigit()
     }
 }
 

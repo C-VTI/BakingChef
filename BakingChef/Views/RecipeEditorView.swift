@@ -218,6 +218,14 @@ struct RecipeEditorView: View {
 
                 stepsSection
 
+                if let percentages = draft.recipe.bakersPercentages {
+                    Section {
+                        BakersPercentagesRow(percentages: percentages)
+                    } footer: {
+                        Text("Relative to all flour in the recipe (incl. semola). Flour, water and salt are recognized by the ingredient name.")
+                    }
+                }
+
                 portionSection
 
                 if let problem = draft.problem {
