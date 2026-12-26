@@ -20,9 +20,7 @@ struct SplashView: View {
                 .frame(width: Self.logoSize, height: Self.logoSize)
                 .scaleEffect(rising ? 1.06 : 1, anchor: .bottom)
                 .overlay(alignment: .bottom) {
-                    Text(verbatim: "Baking Bread")
-                        .font(.system(size: 38, weight: .bold, design: .serif))
-                        .foregroundStyle(Color(red: 0x5A / 255, green: 0x3A / 255, blue: 0x28 / 255))
+                    SplashTitle()
                         .fixedSize()
                         .offset(y: 56)
                         .opacity(showTitle ? 1 : 0)
@@ -36,6 +34,31 @@ struct SplashView: View {
             withAnimation(.easeOut(duration: 0.5).delay(0.15)) { showTitle = true }
             guard !reduceMotion else { return }
             withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) { rising = true }
+        }
+    }
+}
+
+/// "Baking Bread" with the first two letters of each word on a dark tile – "Ba" and "Br" are
+/// element symbols (barium, bromine), a nod to the series the name plays on.
+private struct SplashTitle: View {
+    private static let ink = Color(red: 0x5A / 255, green: 0x3A / 255, blue: 0x28 / 255)
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            word("Ba", "king")
+            word("Br", "ead")
+        }
+        .font(.system(size: 38, weight: .bold, design: .serif))
+    }
+
+    private func word(_ symbol: String, _ rest: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 2) {
+            Text(verbatim: symbol)
+                .foregroundStyle(Color("LaunchBackground"))
+                .padding(.horizontal, 5)
+                .background(Self.ink, in: .rect(cornerRadius: 4))
+            Text(verbatim: rest)
+                .foregroundStyle(Self.ink)
         }
     }
 }

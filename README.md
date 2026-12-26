@@ -18,7 +18,7 @@ Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone, iPad und
 - **Live Activity** (Sperrbildschirm / Dynamic Island): eine für alle, zeigt den als Nächstes fälligen Backvorgang und „+1 weitere“
 - **Apple Watch**: Countdown, Erledigt, +5 min, Pause; bei mehreren Backvorgängen zuerst eine Liste. Benachrichtigungen kommen auf die Uhr, wenn das iPhone gesperrt ist
 - **iPad**: gleiche App, alle Ausrichtungen und Fenstergrössen (Stage Manager, Split View); der Editor öffnet sich gross. Ohne Watch und ohne Abgleich mit dem iPhone (Daten pro Gerät)
-- **Startbildschirm** mit „aufgehendem“ Brot (nicht bei „Bewegung reduzieren“)
+- **Startbildschirm** mit „aufgehendem“ Brot (nicht bei „Bewegung reduzieren“); im Schriftzug stehen **Ba** und **Br** als Element-Kacheln
 - **Barrierefreiheit**: VoiceOver-Labels, Countdowns wachsen mit der Textgrösse, Statusfarben mit Kontrast ≥ 4.5:1
 - **Sprachen**: Englisch (Standard) und Deutsch – folgt der Geräte- bzw. App-Sprache (*Einstellungen → Baking Bread → Sprache*)
 
