@@ -301,7 +301,9 @@ struct RecipeEditorView: View {
             ForEach($draft.steps) { $step in
                 NavigationLink {
                     StepEditorView(step: $step, number: number(of: step),
-                                   languages: languages, language: $language)
+                                   languages: languages, language: $language) { [id = step.id] in
+                        draft.steps.removeAll { $0.id == id }
+                    }
                 } label: {
                     StepSummaryRow(step: step, number: number(of: step))
                 }
@@ -327,7 +329,7 @@ struct RecipeEditorView: View {
                 }
             }
         } footer: {
-            Text("Swipe left to delete a step.")
+            Text("Swipe left to delete a step, or open it and tap “Delete step”.")
         }
     }
 
@@ -451,6 +453,11 @@ private struct StepEditorView: View {
     let number: Int
     let languages: [String]
     @Binding var language: String
+    /// Removes this step from the recipe (called after the view has closed).
+    let onDelete: () -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var confirmDelete = false
+    @State private var deleted = false
 
     var body: some View {
         Form {
@@ -476,7 +483,9 @@ private struct StepEditorView: View {
 
             Section("Ingredients") {
                 ForEach($step.ingredients) { $item in
-                    IngredientEditorRow(ingredient: $item.ingredient)
+                    IngredientEditorRow(ingredient: $item.ingredient) { [id = item.id] in
+                        withAnimation { step.ingredients.removeAll { $0.id == id } }
+                    }
                 }
                 .onDelete { step.ingredients.remove(atOffsets: $0) }
                 .onMove { step.ingredients.move(fromOffsets: $0, toOffset: $1) }
@@ -497,10 +506,26 @@ private struct StepEditorView: View {
             } footer: {
                 Text("An extra notification, e.g. to preheat the oven.")
             }
+
+            Section {
+                Button(role: .destructive) {
+                    confirmDelete = true
+                } label: {
+                    Label("Delete step", systemImage: "trash")
+                }
+                .confirmationDialog("Delete step?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                    Button("Delete", role: .destructive) {
+                        deleted = true
+                        dismiss()
+                    }
+                }
+            }
         }
         .environment(\.editLanguage, language)
         .navigationTitle(Text("Step \(number)"))
         .navigationBarTitleDisplayMode(.inline)
+        // Remove the step only once this view is gone: its fields are bound to the step.
+        .onDisappear { if deleted { onDelete() } }
     }
 
     private var reminderEnabled: Binding<Bool> {
@@ -521,10 +546,19 @@ private struct StepEditorView: View {
 
 private struct IngredientEditorRow: View {
     @Binding var ingredient: Ingredient
+    let onDelete: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            LocalizedTextField(label: "Ingredient", text: $ingredient.nameText)
+            HStack {
+                LocalizedTextField(label: "Ingredient", text: $ingredient.nameText)
+                Button(action: onDelete) {
+                    Image(systemName: "minus.circle.fill")
+                        .foregroundStyle(.red)
+                }
+                .buttonStyle(.borderless)   // only the icon reacts, not the whole row
+                .accessibilityLabel(Text("Delete ingredient"))
+            }
             HStack(spacing: 8) {
                 NumberField(placeholder: "Amount", value: amount)
                     .frame(maxWidth: 90)

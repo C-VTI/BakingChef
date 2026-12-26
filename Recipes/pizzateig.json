@@ -37,8 +37,8 @@
         },
         {
           "name": {
-            "en": "Water",
-            "de": "Wasser"
+            "en": "cold Water",
+            "de": "kaltes Wasser"
           },
           "amount": 390,
           "unit": "ml"

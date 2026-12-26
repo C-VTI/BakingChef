@@ -51,8 +51,8 @@
       "ingredients": [
         {
           "name": {
-            "en": "Water",
-            "de": "Wasser"
+            "en": "cold Water",
+            "de": "kaltes Wasser"
           },
           "amount": 350,
           "unit": "g"
@@ -74,6 +74,22 @@
           "unit": "g"
         }
       ],
+      "work": "00:05",
+      "wait": "00:00"
+    },
+    {
+      "title": {
+        "en": "Knead I",
+        "de": "Kneten I (Stufe 1)"
+      },
+      "work": "00:05",
+      "wait": "00:00"
+    },
+    {
+      "title": {
+        "en": "Knead I",
+        "de": "Kneten II (Stufe 2)"
+      },
       "work": "00:10",
       "wait": "01:30"
     },

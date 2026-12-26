@@ -5,7 +5,7 @@
 Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple Watch.
 
 - **Rezepte** als JSON – eingebaut: *Sauerteig Brot*, *Pizzateig*, *Anstellgut auffrischen* (Englisch + Deutsch); eigene per „Importieren“ oder im Editor
-- **Rezept-Editor** („+“ bzw. „Bearbeiten“): Name, Beschreibung, Schritte, Zeiten, Zutaten, Erinnerungen. Texte pro Sprache, fehlende Übersetzungen orange markiert; eingebaute Rezepte lassen sich aufs Original zurücksetzen
+- **Rezept-Editor** („+“ bzw. „Bearbeiten“): Name, Beschreibung, Schritte, Zeiten, Zutaten, Erinnerungen; Löschen per Wischen, ⊖ bei der Zutat bzw. „Schritt löschen“. Texte pro Sprache, fehlende Übersetzungen orange markiert; eingebaute Rezepte lassen sich aufs Original zurücksetzen
 - **Export** als JSON-Datei über das Teilen-Menü (ein Rezept oder alle) – wieder importierbar
 - **Menge** mit Multiplikator (0.5er-Schritte) oder – bei Rezepten mit `portion` – als Anzahl **Teiglinge** (z. B. Pizza à 200 g), mit Teiggewicht zur Kontrolle
 - **Bäckerprozente**: Wasser und Salz in % des Mehls (inkl. Semola) fürs ganze Rezept, z. B. „Wasser 65 % · Salz 2.4 %“ – in der Rezeptansicht und live im Editor. Mehl, Wasser und Salz werden am Zutatennamen erkannt (Englisch/Deutsch)
