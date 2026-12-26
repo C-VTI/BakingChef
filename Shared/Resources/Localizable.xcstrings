@@ -421,12 +421,12 @@
         }
       }
     },
-    "Create recipes with “+” or import JSON files. Swipe to delete your own recipes or to reset edited built-in ones." : {
+    "Create recipes with “+” or import JSON files. Swipe to delete recipes or to reset edited built-in ones." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rezepte mit „+“ erstellen oder als JSON-Datei importieren. Eigene Rezepte mit Wischen löschen, bearbeitete eingebaute Rezepte zurücksetzen."
+            "value" : "Rezepte mit „+“ erstellen oder JSON-Dateien importieren. Zum Löschen eines Rezepts – oder um ein bearbeitetes eingebautes zurückzusetzen – nach links wischen."
           }
         }
       }
@@ -1347,6 +1347,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auf Original zurücksetzen"
+          }
+        }
+      }
+    },
+    "Restore built-in recipes (%lld)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingebaute Rezepte wiederherstellen (%lld)"
           }
         }
       }

@@ -64,7 +64,12 @@ PRIVATE BY DESIGN
 No account, no server, no ads, no tracking. Everything stays on your iPhone.
 ```
 
-**What's New (version 1.1)**
+**What's New (version 1.2)**
+```
+• Delete built-in recipes you don't need – and restore them anytime
+```
+
+*Version 1.1:*
 ```
 • Now also for iPad
 • Share recipes by link or QR code – friends can view them even without the app
@@ -119,7 +124,12 @@ DATENSCHUTZ INKLUSIVE
 Kein Konto, kein Server, keine Werbung, kein Tracking. Alles bleibt auf deinem iPhone.
 ```
 
-**Neuerungen (Version 1.1)**
+**Neuerungen (Version 1.2)**
+```
+• Eingebaute Rezepte löschen, die du nicht brauchst – und jederzeit wiederherstellen
+```
+
+*Version 1.1:*
 ```
 • Jetzt auch für das iPad
 • Rezepte per Link oder QR-Code teilen – ansehen geht sogar ohne App

@@ -12,6 +12,8 @@ final class AppModel {
     private(set) var recipes: [Recipe] = []
     private(set) var customIDs: Set<String> = []
     private(set) var bundledIDs: Set<String> = []
+    /// Built-in recipes the user deleted (they ship with the app, so they are only hidden).
+    private(set) var hiddenIDs: Set<String> = Set(UserDefaults.standard.stringArray(forKey: AppModel.hiddenKey) ?? [])
     /// All running bakes (several recipes can run at the same time), in start order.
     private(set) var sessions: [BakeSession] = []
     var importError: String?
@@ -20,6 +22,7 @@ final class AppModel {
     @ObservationIgnored private let liveActivity = LiveActivityController()
     @ObservationIgnored private let connectivity = PhoneConnectivity()
     private static let sessionsKey = "activeSessions"
+    private static let hiddenKey = "hiddenBuiltInRecipes"
     /// Before parallel bakes there was only one (still read once to keep a running bake after the update).
     private static let legacySessionKey = "activeSession"
 
@@ -43,9 +46,28 @@ final class AppModel {
 
     func reloadRecipes() {
         let contents = store.loadAll()
-        recipes = contents.recipes
         customIDs = contents.customIDs
         bundledIDs = contents.bundledIDs
+        // An own recipe with the same ID (imported later) is shown again.
+        recipes = contents.recipes.filter { !hiddenIDs.contains($0.id) || customIDs.contains($0.id) }
+    }
+
+    /// Number of built-in recipes that are hidden (for "Restore built-in recipes").
+    var hiddenCount: Int { hiddenIDs.intersection(bundledIDs).subtracting(customIDs).count }
+
+    /// Deletes a built-in recipe: own edits are removed and the original is hidden.
+    func hide(_ recipe: Recipe) {
+        store.delete(id: recipe.id)
+        hiddenIDs.insert(recipe.id)
+        UserDefaults.standard.set(Array(hiddenIDs), forKey: Self.hiddenKey)
+        reloadRecipes()
+    }
+
+    /// Shows all deleted built-in recipes again.
+    func restoreBuiltIns() {
+        hiddenIDs = []
+        UserDefaults.standard.removeObject(forKey: Self.hiddenKey)
+        reloadRecipes()
     }
 
     /// Imported, created or edited in the app (can be deleted / reset).

@@ -18,15 +18,26 @@ struct RecipeListView: View {
                         RecipeRow(recipe: recipe, isEdited: model.isCustom(recipe) && model.isBundled(recipe))
                     }
                     .swipeActions {
-                        if model.isCustom(recipe) {
+                        if model.isBundled(recipe) {
+                            // Built-in: hidden (can be restored below); an edited one can also be reset.
+                            Button(role: .destructive) {
+                                model.hide(recipe)
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                            if model.isCustom(recipe) {
+                                Button {
+                                    model.deleteCustom(recipe)
+                                } label: {
+                                    Label("Reset", systemImage: "arrow.uturn.backward")
+                                }
+                                .tint(.orange)
+                            }
+                        } else {
                             Button(role: .destructive) {
                                 model.deleteCustom(recipe)
                             } label: {
-                                if model.isBundled(recipe) {
-                                    Label("Reset", systemImage: "arrow.uturn.backward")
-                                } else {
-                                    Label("Delete", systemImage: "trash")
-                                }
+                                Label("Delete", systemImage: "trash")
                             }
                         }
                     }
@@ -34,7 +45,17 @@ struct RecipeListView: View {
             } header: {
                 if !model.sessions.isEmpty { Text("Recipes") }
             } footer: {
-                Text("Create recipes with “+” or import JSON files. Swipe to delete your own recipes or to reset edited built-in ones.")
+                Text("Create recipes with “+” or import JSON files. Swipe to delete recipes or to reset edited built-in ones.")
+            }
+
+            if model.hiddenCount > 0 {
+                Section {
+                    Button {
+                        withAnimation { model.restoreBuiltIns() }
+                    } label: {
+                        Label("Restore built-in recipes (\(model.hiddenCount))", systemImage: "arrow.uturn.backward")
+                    }
+                }
             }
         }
         .navigationTitle("Recipes")
