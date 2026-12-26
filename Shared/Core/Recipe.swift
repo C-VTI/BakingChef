@@ -36,27 +36,24 @@ enum DurationCoding {
 struct Ingredient: Codable, Hashable {
     var nameText: LocalizedText
     var amount: Double
-    /// Optional upper bound for ranges like "400–450 g".
-    var amountMax: Double?
     var unitText: LocalizedText
 
     var name: String { nameText.text }
     var unit: String { unitText.text }
 
-    init(name: LocalizedText, amount: Double, amountMax: Double? = nil, unit: LocalizedText = "g") {
+    init(name: LocalizedText, amount: Double, unit: LocalizedText = "g") {
         nameText = name
         self.amount = amount
-        self.amountMax = amountMax
         unitText = unit
     }
 
-    enum CodingKeys: String, CodingKey { case name, amount, amountMax, unit }
+    /// (Older files may contain `amountMax` for ranges; it is ignored, the lower amount counts.)
+    enum CodingKeys: String, CodingKey { case name, amount, unit }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         nameText = try c.decode(LocalizedText.self, forKey: .name)
         amount = try c.decode(Double.self, forKey: .amount)
-        amountMax = try c.decodeIfPresent(Double.self, forKey: .amountMax)
         unitText = try c.decodeIfPresent(LocalizedText.self, forKey: .unit) ?? "g"
     }
 
@@ -64,34 +61,24 @@ struct Ingredient: Codable, Hashable {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(nameText, forKey: .name)
         try c.encode(amount, forKey: .amount)
-        try c.encodeIfPresent(amountMax, forKey: .amountMax)
         try c.encode(unitText, forKey: .unit)
     }
 
-    /// "60 g" or "600–675 g"
+    /// "60 g"
     func amountText(multiplier m: Double) -> String {
-        let unitPart = unit.isEmpty ? "" : " \(unit)"
-        if let max = amountMax {
-            return "\(Format.amount(amount * m))–\(Format.amount(max * m))\(unitPart)"
-        }
-        return "\(Format.amount(amount * m))\(unitPart)"
+        unit.isEmpty ? Format.amount(amount * m) : "\(Format.amount(amount * m)) \(unit)"
     }
 
     /// "60 g Starter"
     func text(multiplier m: Double) -> String { "\(amountText(multiplier: m)) \(name)" }
 
     /// Weight in grams (water etc. in ml counts 1 ml = 1 g); nil for units like "tbsp".
-    var grams: Double? { gramsRange?.lowerBound }
-
-    /// Weight in grams from `amount` to `amountMax`; nil for units like "tbsp".
-    var gramsRange: ClosedRange<Double>? {
-        let factor: Double
+    var grams: Double? {
         switch unitText.text(for: "en").trimmingCharacters(in: .whitespaces).lowercased() {
-        case "g", "gr", "ml": factor = 1
-        case "kg", "l": factor = 1000
-        default: return nil
+        case "g", "gr", "ml": amount
+        case "kg", "l": amount * 1000
+        default: nil
         }
-        return amount * factor...max(amount, amountMax ?? amount) * factor
     }
 
     /// Flour, water or salt for baker's percentages, recognized by the name in any language.
@@ -120,10 +107,9 @@ struct Ingredient: Codable, Hashable {
 }
 
 /// Water and salt relative to the flour (incl. semola) of the whole recipe, e.g. 65 % / 2.4 %.
-/// Ranges when amounts are ranges ("400–450 g").
 struct BakersPercentages: Equatable {
-    var water: ClosedRange<Double>?
-    var salt: ClosedRange<Double>?
+    var water: Double?
+    var salt: Double?
 }
 
 /// The dough is divided into pieces of a fixed weight, e.g. pizza dough balls of 200 g.
@@ -300,15 +286,12 @@ struct Recipe: Codable, Hashable, Identifiable {
     /// without water and salt. Only ingredients with a weight unit count; the multiplier doesn't matter.
     var bakersPercentages: BakersPercentages? {
         let ingredients = steps.flatMap(\.ingredients)
-        func total(_ kind: Ingredient.Kind) -> ClosedRange<Double>? {
-            let ranges = ingredients.filter { $0.kind == kind }.compactMap(\.gramsRange)
-            guard !ranges.isEmpty else { return nil }
-            return ranges.map(\.lowerBound).reduce(0, +)...ranges.map(\.upperBound).reduce(0, +)
+        func total(_ kind: Ingredient.Kind) -> Double? {
+            let grams = ingredients.filter { $0.kind == kind }.compactMap(\.grams)
+            return grams.isEmpty ? nil : grams.reduce(0, +)
         }
-        guard let flour = total(.flour), flour.lowerBound > 0 else { return nil }
-        func percent(_ kind: Ingredient.Kind) -> ClosedRange<Double>? {
-            total(kind).map { $0.lowerBound / flour.upperBound * 100...$0.upperBound / flour.lowerBound * 100 }
-        }
+        guard let flour = total(.flour), flour > 0 else { return nil }
+        func percent(_ kind: Ingredient.Kind) -> Double? { total(kind).map { $0 / flour * 100 } }
         let result = BakersPercentages(water: percent(.water), salt: percent(.salt))
         return result.water == nil && result.salt == nil ? nil : result
     }

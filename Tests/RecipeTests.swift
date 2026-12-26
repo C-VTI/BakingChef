@@ -42,6 +42,7 @@ import Testing
         #expect(r.steps[0].workMinutes == 10)
         #expect(r.steps[0].waitMinutes == 90, "plain minutes are accepted")
         #expect(r.steps[0].ingredients[0].unit == "g", "default unit")
+        #expect(r.steps[0].ingredients[0].amount == 400, "an old range (amountMax) is ignored")
         #expect(r.steps[1].reminder?.minutesBefore == 45)
         #expect(r.steps[1].waitMinutes == 0)
     }
@@ -149,15 +150,15 @@ import Testing
             RecipeStep(title: "Mix", ingredients: [
                 Ingredient(name: "Mehl", amount: 500),
                 Ingredient(name: "Semola", amount: 60),
-                Ingredient(name: "Wasser", amount: 0.35, amountMax: 0.4, unit: "l"),
+                Ingredient(name: "Wasser", amount: 0.35, unit: "l"),
                 Ingredient(name: "Salz", amount: 12),
                 Ingredient(name: "Oil", amount: 2, unit: "tbsp"),
             ]),
         ])
-        // Flour 600 g (all steps, incl. semola), water 390–440 g, salt 12 g.
+        // Flour 600 g (all steps, incl. semola), water 390 g, salt 12 g.
         let p = try #require(r.bakersPercentages)
-        #expect(p.water == 65...(440.0 / 6))
-        #expect(p.salt == 2...2)
+        #expect(p.water == 65)
+        #expect(p.salt == 2)
 
         // Without flour (or without water and salt) there are no percentages.
         #expect(Recipe(name: "x", steps: [RecipeStep(title: "x", ingredients: [Ingredient(name: "Water", amount: 1)])])
@@ -167,9 +168,9 @@ import Testing
     }
 
     @Test func amountText() {
-        let water = Ingredient(name: "Water", amount: 400, amountMax: 450)
-        #expect(water.amountText(multiplier: 1) == "400–450 g")
-        #expect(water.text(multiplier: 2) == "800–900 g Water")
+        let water = Ingredient(name: "Water", amount: 400)
+        #expect(water.amountText(multiplier: 1) == "400 g")
+        #expect(water.text(multiplier: 2) == "800 g Water")
         #expect(Ingredient(name: "Eggs", amount: 2, unit: "").amountText(multiplier: 1) == "2")
     }
 

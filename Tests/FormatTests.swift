@@ -9,11 +9,10 @@ import Testing
 
     @Test func percent() {
         // The percent sign depends on the locale ("65%" / "65 %").
-        #expect(Format.percent(65...65).hasPrefix("65"))
-        #expect(Format.percent(65...65).hasSuffix("%"))
-        #expect(Format.percent(2.4...2.4).hasPrefix(2.4.formatted(.number)))
-        #expect(Format.percent(75...85).hasPrefix("75–85"))
-        #expect(!Format.percent(71.66...71.7).contains("–"))   // same after rounding
+        #expect(Format.percent(65).hasPrefix("65"))
+        #expect(Format.percent(65).hasSuffix("%"))
+        #expect(Format.percent(2.4).hasPrefix(2.4.formatted(.number)))
+        #expect(Format.percent(71.66).hasPrefix(71.7.formatted(.number)))
     }
 
     @Test func durationFromSeconds() {

@@ -98,7 +98,7 @@ async function decode(fragment) {
 function render(recipe, fragment) {
   const steps = (recipe.steps || []).map((s, i) => {
     const ingredients = (s.ingredients || []).map(g => {
-      const amount = number(g.amount) + (g.amountMax != null ? "–" + number(g.amountMax) : "");
+      const amount = number(g.amount);
       const unit = g.unit == null ? "g" : text(g.unit);
       return `<li><b>${escapeHTML(amount + (unit ? " " + unit : ""))}</b> ${escapeHTML(text(g.name))}</li>`;
     }).join("");

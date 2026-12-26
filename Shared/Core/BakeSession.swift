@@ -13,6 +13,8 @@ enum SessionAction: Codable, Hashable {
     case complete(step: Int)
     case uncomplete(step: Int)
     case pause
+    /// In the fridge until a time: the next step is due then (replaces the remaining waiting time).
+    case pauseUntil(Date)
     case resume
     case shift(seconds: Double)
 }
@@ -26,6 +28,8 @@ enum SessionAction: Codable, Hashable {
 ///   If the current step takes longer than its work time, the forecast moves along automatically.
 /// - Checking off a step also checks off all steps before it; unchecking reopens all steps after it.
 /// - Pause (fridge) freezes the countdown; resuming moves the next step by the pause length.
+/// - Pause with an end ("12 h in the fridge"): the next step is due at the end; it replaces the
+///   remaining waiting time. Technically a shift of the next step plus `fridgeUntil` for the display.
 struct BakeSession: Codable, Hashable, Identifiable {
     var id: UUID
     var recipe: Recipe
@@ -36,6 +40,8 @@ struct BakeSession: Codable, Hashable, Identifiable {
     var originalFinishAt: Date
     var finishExtraSeconds: TimeInterval = 0
     var pausedAt: Date?
+    /// End of a pause with a duration: the next step is due at this time (display "in the fridge until …").
+    var fridgeUntil: Date?
     /// Running number when the same recipe is baked more than once at the same time (nil = the first one).
     var number: Int?
     /// Optional label to tell bakes apart, e.g. "Spelt" / "Rye" (empty = none).
@@ -100,10 +106,15 @@ struct BakeSession: Codable, Hashable, Identifiable {
 
     /// The next moment that matters: when the next open step is due, or the finish time.
     /// Fixed (does not depend on "now"), because everything before it is checked off.
-    var nextDue: Date {
-        let s = schedule(at: clock(.now))
+    var nextDue: Date { due(at: .now) }
+
+    func due(at now: Date) -> Date {
+        let s = schedule(at: clock(now))
         return nextIndex.map { s.starts[$0] } ?? s.finish
     }
+
+    /// In the fridge with an end time that hasn't passed yet.
+    func isInFridge(at now: Date) -> Bool { fridgeUntil.map { now < $0 } ?? false }
     var nextTitle: String { nextIndex.map { recipe.steps[$0].title } ?? String(localized: "Ready") }
     /// "Step 2/5", or "In the oven" once all steps are checked off.
     var progressText: String {
@@ -116,9 +127,9 @@ struct BakeSession: Codable, Hashable, Identifiable {
 
     func finish(at now: Date) -> Date { schedule(at: now).finish }
     /// Seconds until `nextDue`; negative = the step is due (time since).
-    func remaining(at now: Date) -> TimeInterval { nextDue.timeIntervalSince(clock(now)) }
+    func remaining(at now: Date) -> TimeInterval { due(at: now).timeIntervalSince(clock(now)) }
     /// The next step is due (its time has come, not paused).
-    func isDue(at now: Date) -> Bool { !isPaused && nextIndex != nil && remaining(at: now) < 0 }
+    func isDue(at now: Date) -> Bool { !isPaused && nextIndex != nil && due(at: now) < now }
     /// The next step is due and takes longer than its expected work time.
     func isOverdue(at now: Date) -> Bool { isDue(at: now) && -remaining(at: now) > max(60, nextWorkSeconds) }
     func isFinished(at now: Date) -> Bool { allStepsDone && !isPaused && now >= finish(at: now) }
@@ -132,6 +143,7 @@ struct BakeSession: Codable, Hashable, Identifiable {
         case .complete(let i):
             guard steps.indices.contains(i), !steps[i].isDone else { return }
             resume(at: now)
+            fridgeUntil = nil
             // Checking off a later step also checks off all skipped ones before it.
             for j in 0...i where !steps[j].isDone { steps[j].completedAt = now }
         case .uncomplete(let i):
@@ -142,12 +154,25 @@ struct BakeSession: Codable, Hashable, Identifiable {
                 if j > i { steps[j].extraSeconds = 0 }
             }
             finishExtraSeconds = 0
+            fridgeUntil = nil
         case .pause:
             pause(at: now)
-        case .resume:
+        case .pauseUntil(let end):
             resume(at: now)
+            shift(by: end.timeIntervalSince(due(at: now)))
+            fridgeUntil = end
+        case .resume:
+            if isInFridge(at: now) {
+                // Taken out early: the next step is due now.
+                shift(by: now.timeIntervalSince(due(at: now)))
+                fridgeUntil = nil
+            } else {
+                resume(at: now)
+            }
         case .shift(let seconds):
             shift(by: seconds)
+            // "Adjust time" in the fridge moves the end of the fridge time along.
+            if fridgeUntil != nil { fridgeUntil = due(at: now) }
         }
     }
 

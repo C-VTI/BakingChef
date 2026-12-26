@@ -172,6 +172,52 @@ import Testing
         #expect(plan.allSatisfy { $0.stepIndex == nil })
     }
 
+    // MARK: Pause with an end (fridge)
+
+    @Test func fridgeTimeReplacesTheWaitingTime() {
+        var s = session()
+        s.apply(.complete(step: 0), at: min(0))           // step 2 due at 60
+        s.apply(.pauseUntil(min(720)), at: min(10))       // 12 h in the fridge
+        #expect(s.due(at: min(10)) == min(720))
+        #expect(s.isInFridge(at: min(10)))
+        #expect(!s.isPaused, "the countdown keeps running towards the end")
+        #expect(s.remaining(at: min(20)) == 700 * 60)
+        // Afterwards the next step is due; the rest of the plan follows from there.
+        #expect(!s.isInFridge(at: min(720)))
+        #expect(s.isDue(at: min(721)))
+        #expect(s.schedule(at: min(720)).finish == min(720 + 5 + 30 + 20))
+        // Notifications point at the end of the fridge time.
+        #expect(s.notificationPlan(now: min(10)).first { $0.id.hasSuffix("-1-due") }?.date == min(720))
+    }
+
+    @Test func takingOutEarlyMakesTheStepDueNow() {
+        var s = session()
+        s.apply(.complete(step: 0), at: min(0))
+        s.apply(.pauseUntil(min(720)), at: min(10))
+        s.apply(.resume, at: min(300))
+        #expect(s.fridgeUntil == nil)
+        #expect(s.due(at: min(300)) == min(300))
+    }
+
+    @Test func adjustingTimeInTheFridgeMovesItsEnd() {
+        var s = session()
+        s.apply(.complete(step: 0), at: min(0))
+        s.apply(.pauseUntil(min(720)), at: min(10))
+        s.apply(.shift(seconds: 60 * 60), at: min(20))
+        #expect(s.fridgeUntil == min(780))
+        // Checking off the step ends the fridge time.
+        s.apply(.complete(step: 1), at: min(30))
+        #expect(s.fridgeUntil == nil)
+    }
+
+    @Test func fridgeEndsAnOpenPause() {
+        var s = session()
+        s.apply(.pause, at: min(5))
+        s.apply(.pauseUntil(min(500)), at: min(10))
+        #expect(!s.isPaused)
+        #expect(s.due(at: min(10)) == min(500))
+    }
+
     @Test func notificationsNameTheBake() {
         var s = BakeSession(recipe: recipe, start: t0, number: 2)
         s.apply(.complete(step: 0), at: min(0))

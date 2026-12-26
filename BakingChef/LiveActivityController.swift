@@ -6,7 +6,10 @@ extension BakeActivityAttributes.ContentState {
     init(session: BakeSession, othersCount: Int, now: Date = .now) {
         self.init(recipeName: session.name,
                   title: session.nextTitle,
-                  detail: session.isPaused ? String(localized: "In the fridge") : session.progressText,
+                  detail: session.isPaused ? String(localized: "In the fridge")
+                      : session.fridgeUntil.flatMap { end in session.isInFridge(at: now)
+                          ? String(localized: "In the fridge until \(Format.dayTime(end, relativeTo: now))") : nil }
+                      ?? session.progressText,
                   dueAt: session.nextDue,
                   updatedAt: now,
                   pausedAt: session.pausedAt,

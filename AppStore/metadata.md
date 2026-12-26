@@ -44,7 +44,7 @@ HOW IT WORKS
 • Bake several things at once, e.g. bread and pizza dough – the bake that is due next is always on top. Give each bake a label like “Spelt” or “Rye”.
 • Waiting times start when you check off a step. If folding takes longer, the rest of the plan moves along automatically.
 • You get a notification 5 minutes before and when a step is due – check it off right from the notification.
-• Put the dough in the fridge? Pause the bake; resuming moves all following steps.
+• Dough in the fridge? Pause for a set time (e.g. 12 h) or until tomorrow morning – the next step is due right then.
 • Running late or early? Shift the whole plan with the timer wheel.
 
 ON YOUR WRIST AND LOCK SCREEN
@@ -66,6 +66,7 @@ No account, no server, no ads, no tracking. Everything stays on your iPhone.
 
 **What's New (version 1.2)**
 ```
+• Fridge with an end: pause for a set time or until a day and time – with a preview of when it continues and when your bread is ready
 • Delete built-in recipes you don't need – and restore them anytime
 ```
 
@@ -104,7 +105,7 @@ SO FUNKTIONIERT'S
 • Mehreres gleichzeitig backen, z. B. Brot und Pizzateig – was als Nächstes fällig ist, steht immer zuoberst. Jeder Backvorgang kann eine Bezeichnung wie „Dinkel“ oder „Roggen“ bekommen.
 • Die Wartezeit startet mit „Erledigt“. Dauert das Falten länger, passt sich der Rest des Plans automatisch an.
 • Benachrichtigung 5 Minuten vorher und bei Fälligkeit – direkt in der Mitteilung abhaken.
-• Teig in den Kühlschrank? Backvorgang pausieren; beim Fortsetzen verschieben sich alle folgenden Schritte.
+• Teig in den Kühlschrank? Für eine Dauer (z. B. 12 h) oder bis morgen früh pausieren – dann ist der nächste Schritt fällig.
 • Später oder früher dran? Den ganzen Plan mit dem Timer-Rad verschieben.
 
 AM HANDGELENK UND AUF DEM SPERRBILDSCHIRM
@@ -126,6 +127,7 @@ Kein Konto, kein Server, keine Werbung, kein Tracking. Alles bleibt auf deinem i
 
 **Neuerungen (Version 1.2)**
 ```
+• Kühlschrank mit Ende: für eine Dauer pausieren oder bis zu einem Tag und einer Uhrzeit – mit Vorschau, wann es weitergeht und wann das Brot fertig ist
 • Eingebaute Rezepte löschen, die du nicht brauchst – und jederzeit wiederherstellen
 ```
 

@@ -13,7 +13,7 @@ Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone, iPad und
 - **Abhaken** hakt alle Schritte davor mit ab; Tippen auf einen erledigten Schritt öffnet ihn und alle folgenden wieder
 - **Mehrere Backvorgänge parallel**: „Läuft“ über der Rezeptliste, der fällige zuoberst. Optionale Bezeichnung (z. B. „Dinkel“) beim Start oder per ✏️, sonst „… (2)“. Pause, Zeit anpassen, Beenden gelten pro Backvorgang
 - **Benachrichtigungen** (lokal): 5 min vorher und bei Fälligkeit (mit „Erledigt ✓“), „Fertig“, optional eine eigene Erinnerung pro Schritt (z. B. Ofen vorheizen). Die Erlaubnis wird erst beim ersten „Start jetzt“ abgefragt
-- **Pause** (Kühlschrank) friert den Countdown ein; beim Fortsetzen verschiebt sich der Plan um die Pausendauer
+- **Pause / Kühlschrank**: mit Dauer (Timer-Rad Stunden/Minuten, bis 23 h 59 min) oder **bis** Datum/Uhrzeit (Rad wie beim Wecker, auch über Tage), mit Vorschau „Weiter um … · Fertig ca. …“ – der nächste Schritt ist dann fällig (die Kühlschrank-Zeit ersetzt die restliche Wartezeit); „Jetzt herausnehmen“ beendet sie früher. Oder ohne Ende: Countdown friert ein, beim Fortsetzen verschiebt sich der Plan um die Pausendauer
 - **Zeit anpassen** mit dem Timer-Rad: Restzeit setzen oder Plan verschieben (auch Tipp auf den Countdown)
 - **Live Activity** (Sperrbildschirm / Dynamic Island): eine für alle, zeigt den als Nächstes fälligen Backvorgang und „+1 weitere“
 - **Apple Watch**: Countdown, Erledigt, +5 min, Pause; bei mehreren Backvorgängen zuerst eine Liste. Benachrichtigungen kommen auf die Uhr, wenn das iPhone gesperrt ist
@@ -100,7 +100,7 @@ wird nahtlos von `SplashView` mit der Animation fortgesetzt – Bild, Grösse un
     {
       "title": "Zutaten mischen",
       "ingredients": [
-        { "name": "Wasser", "amount": 400, "amountMax": 450, "unit": "g" },
+        { "name": "Wasser", "amount": 400, "unit": "g" },
         { "name": "Salz", "amount": 10, "unit": "g" }
       ],
       "work": "00:10",
@@ -124,7 +124,7 @@ wird nahtlos von `SplashView` mit der Animation fortgesetzt – Bild, Grösse un
 | `steps[].title` | ja | Name des Schritts |
 | `steps[].wait` | nein | Wartezeit ab „Erledigt“ bis zum nächsten Schritt bzw. bis fertig (`"HH:MM"`). Ohne `wait` überall → Rezept ohne Zeitplan |
 | `steps[].work` | nein | Erwartete Bearbeitungsdauer des Schritts (`"HH:MM"`, Standard 0) – nur für die Prognose |
-| `steps[].ingredients` | nein | `name`, `amount`, optional `amountMax` (Bereich) und `unit` (Standard `g`) |
+| `steps[].ingredients` | nein | `name`, `amount` und `unit` (Standard `g`) |
 | `steps[].note` | nein | Notiz (erscheint in der Benachrichtigung, wenn keine Zutaten) |
 | `steps[].reminder` | nein | Zusätzliche Erinnerung `before` (`"HH:MM"`) vor dem Schritt |
 | `portion` | nein | Aufteilen in Stücke: `weight` (g pro Stück), `name` (z. B. `{ "en": "Dough balls", "de": "Teiglinge" }`). Die Menge wird dann in Stück gewählt |

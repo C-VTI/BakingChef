@@ -21,6 +21,16 @@
         }
       }
     },
+    "%@ · in %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · in %@"
+          }
+        }
+      }
+    },
     "%@ – at %@" : {
       "localizations" : {
         "de" : {
@@ -421,6 +431,16 @@
         }
       }
     },
+    "Continue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter um"
+          }
+        }
+      }
+    },
     "Create recipes with “+” or import JSON files. Swipe to delete recipes or to reset edited built-in ones." : {
       "localizations" : {
         "de" : {
@@ -641,6 +661,16 @@
         }
       }
     },
+    "Duration" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dauer"
+          }
+        }
+      }
+    },
     "Earlier" : {
       "localizations" : {
         "de" : {
@@ -791,6 +821,16 @@
         }
       }
     },
+    "Fridge" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kühlschrank"
+          }
+        }
+      }
+    },
     "If you already have a recipe with this name, it is saved as a copy." : {
       "localizations" : {
         "de" : {
@@ -847,6 +887,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Im Kühlschrank"
+          }
+        }
+      }
+    },
+    "In the fridge until %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Kühlschrank bis %@"
           }
         }
       }
@@ -1097,6 +1147,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pause"
+          }
+        }
+      }
+    },
+    "Pause now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausieren"
+          }
+        }
+      }
+    },
+    "Pause without end" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Ende pausieren"
           }
         }
       }
@@ -1571,6 +1641,16 @@
         }
       }
     },
+    "Take out now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt herausnehmen"
+          }
+        }
+      }
+    },
     "Tapping a step checks it off together with all steps before it. Tapping a completed step jumps back to it." : {
       "localizations" : {
         "de" : {
@@ -1587,6 +1667,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Texte werden pro Sprache bearbeitet. Mengen, Zeiten und die Reihenfolge der Schritte gelten für alle Sprachen."
+          }
+        }
+      }
+    },
+    "The countdown stops until you tap “Resume”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Countdown steht still, bis du „Weiter“ tippst."
           }
         }
       }
@@ -1661,6 +1751,16 @@
         }
       }
     },
+    "Then “%@” is due – the time in the fridge replaces the remaining waiting time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dann ist „%@“ fällig – die Zeit im Kühlschrank ersetzt die restliche Wartezeit."
+          }
+        }
+      }
+    },
     "This link doesn't contain a valid recipe." : {
       "localizations" : {
         "de" : {
@@ -1687,6 +1787,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einheit"
+          }
+        }
+      }
+    },
+    "Until" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis"
+          }
+        }
+      }
+    },
+    "Until %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis %@"
           }
         }
       }
@@ -1787,16 +1907,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "bearbeitet"
-          }
-        }
-      }
-    },
-    "max" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "max"
           }
         }
       }

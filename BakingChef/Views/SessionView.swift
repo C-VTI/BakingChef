@@ -76,6 +76,7 @@ private struct StatusCard: View {
     let now: Date
     let finish: Date
     @Binding var showAdjust: Bool
+    @State private var showPause = false
     /// Countdown size that grows with the text size setting.
     @ScaledMetric(relativeTo: .largeTitle) private var countdownSize: CGFloat = 56
 
@@ -88,6 +89,10 @@ private struct StatusCard: View {
             }
         }
         .padding(.vertical, 8)
+        .sheet(isPresented: $showPause) {
+            PauseSheet(session: session)
+                .presentationDetents([.large])
+        }
     }
 
     @ViewBuilder private var finishedContent: some View {
@@ -113,6 +118,9 @@ private struct StatusCard: View {
             if session.isPaused {
                 Label("Paused for \(Format.countdown(now.timeIntervalSince(session.pausedAt!)))",
                       systemImage: "snowflake")
+                    .foregroundStyle(Color.paused)
+            } else if let end = session.fridgeUntil, session.isInFridge(at: now) {
+                Label("In the fridge until \(Format.dayTime(end, relativeTo: now))", systemImage: "snowflake")
                     .foregroundStyle(Color.paused)
             } else if let next {
                 if isDue {
@@ -188,6 +196,17 @@ private struct StatusCard: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
+        } else if session.isInFridge(at: now) {
+            Button {
+                model.apply(.resume, to: session.id)
+            } label: {
+                Label("Take out now", systemImage: "play.fill").font(.headline).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            adjustButton
+                .buttonStyle(.bordered)
+                .controlSize(.large)
         } else {
             if let next {
                 Button {
@@ -208,7 +227,7 @@ private struct StatusCard: View {
 private extension StatusCard {
     var pauseButton: some View {
         Button {
-            model.apply(.pause, to: session.id)
+            showPause = true
         } label: {
             Label("Pause", systemImage: "snowflake").secondaryActionStyle()
         }

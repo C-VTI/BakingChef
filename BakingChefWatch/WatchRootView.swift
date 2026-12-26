@@ -82,7 +82,7 @@ private struct WatchSessionView: View {
             }
 
             Section {
-                if session.isPaused {
+                if session.isPaused || session.isInFridge(at: .now) {
                     Button { model.send(.resume, to: session.id) } label: { Label("Resume", systemImage: "play.fill") }
                         .tint(.orange)
                 } else {
@@ -126,6 +126,10 @@ private struct WatchSessionView: View {
     }
 
     private var status: String {
-        session.isPaused ? String(localized: "Paused") : session.progressText
+        if session.isPaused { return String(localized: "Paused") }
+        if let end = session.fridgeUntil, session.isInFridge(at: .now) {
+            return String(localized: "In the fridge until \(Format.dayTime(end))")
+        }
+        return session.progressText
     }
 }

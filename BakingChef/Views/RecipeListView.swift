@@ -154,6 +154,14 @@ private struct RunningRow: View {
                 Group {
                     if session.isFinished(at: now) {
                         Text("Ready! 🍞")
+                    } else if let end = session.fridgeUntil, session.isInFridge(at: now) {
+                        // Short, so it fits next to the countdown.
+                        Label {
+                            Text("Until \(Format.dayTime(end, relativeTo: now))")
+                        } icon: {
+                            Image(systemName: "snowflake").foregroundStyle(Color.paused)
+                        }
+                        .accessibilityLabel(Text("In the fridge until \(Format.dayTime(end, relativeTo: now))"))
                     } else if isDue {
                         Text("Now: \(session.nextTitle)")
                     } else {

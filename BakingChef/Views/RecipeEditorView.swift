@@ -572,12 +572,9 @@ private struct IngredientEditorRow: View {
             }
             HStack(spacing: 8) {
                 NumberField(placeholder: "Amount", value: amount)
-                    .frame(maxWidth: 90)
-                Text(verbatim: "–").foregroundStyle(.secondary)
-                NumberField(placeholder: "max", value: $ingredient.amountMax)
-                    .frame(maxWidth: 90)
+                    .frame(maxWidth: 120)
                 LocalizedTextField(label: "Unit", text: $ingredient.unitText)
-                    .frame(maxWidth: 80)
+                    .frame(maxWidth: 100)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
             }
