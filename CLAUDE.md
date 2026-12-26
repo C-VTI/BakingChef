@@ -8,7 +8,7 @@ Hinweise für KI-Agenten (Claude Code, Claude Agent in Xcode) in diesem Repo.
 
 ## Kurzüberblick
 
-- Targets: `BakingChef` (iOS 17+), `BakingChefWidget` (Live Activity), `BakingChefWatch` (watchOS 10+), `BakingChefTests`
+- Targets: `BakingChef` (iOS 17+, iPhone + iPad), `BakingChefWidget` (Live Activity), `BakingChefWatch` (watchOS 10+), `BakingChefTests`
 - Kein Server, keine Drittpakete, Benachrichtigungen lokal. Ziel: App Store (Ablauf: README „Veröffentlichen“)
 
 ## Build

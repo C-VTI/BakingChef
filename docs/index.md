@@ -4,8 +4,8 @@ title: Baking Bread – Support
 
 # Baking Bread 🍞
 
-Baking schedule as a checklist with reminders – for iPhone and Apple Watch.
-*Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple Watch.*
+Baking schedule as a checklist with reminders – for iPhone, iPad and Apple Watch.
+*Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone, iPad und Apple Watch.*
 
 ## Support
 

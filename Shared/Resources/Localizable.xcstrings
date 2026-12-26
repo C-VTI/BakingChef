@@ -1401,12 +1401,12 @@
         }
       }
     },
-    "Scan with the iPhone camera. With Baking Bread installed the recipe can be saved directly, otherwise it opens in the browser." : {
+    "Scan with the camera of an iPhone or iPad. With Baking Bread installed the recipe can be saved directly, otherwise it opens in the browser." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit der iPhone-Kamera scannen. Ist Baking Bread installiert, lässt sich das Rezept direkt sichern – sonst öffnet es sich im Browser."
+            "value" : "Mit der Kamera eines iPhones oder iPads scannen. Ist Baking Bread installiert, lässt sich das Rezept direkt sichern – sonst öffnet es sich im Browser."
           }
         }
       }

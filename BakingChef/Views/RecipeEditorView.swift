@@ -108,6 +108,17 @@ struct RecipeDraft {
     }
 }
 
+extension View {
+    /// The editor as a large page on iPad (the default form sheet shows only a few steps); iPhone unchanged.
+    @ViewBuilder func largeSheetOnIPad() -> some View {
+        if #available(iOS 18, *) {
+            presentationSizing(.page)
+        } else {
+            self
+        }
+    }
+}
+
 // MARK: - Language
 
 extension EnvironmentValues {

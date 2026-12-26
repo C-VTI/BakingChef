@@ -99,6 +99,7 @@ struct RecipeDetailView: View {
             if model.recipe(id: initial.id) == nil { dismiss() }
         }) {
             RecipeEditorView(recipe: recipe)
+                .largeSheetOnIPad()
         }
         .safeAreaInset(edge: .bottom) {
             if recipe.isScheduled {

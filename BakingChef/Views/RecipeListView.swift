@@ -57,6 +57,7 @@ struct RecipeListView: View {
         }
         .sheet(isPresented: $showNewRecipe) {
             RecipeEditorView(recipe: nil)
+                .largeSheetOnIPad()
         }
         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json],
                       allowsMultipleSelection: true) { model.importRecipes(from: $0) }

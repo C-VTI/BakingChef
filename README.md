@@ -2,7 +2,7 @@
 
 *Im App Store „Baking Bread Timer“; im Code, Repo und in der Bundle-ID heisst das Projekt weiterhin BakingChef.*
 
-Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple Watch.
+Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone, iPad und Apple Watch.
 
 - **Rezepte** als JSON – eingebaut: *Sauerteig Brot*, *Pizzateig*, *Anstellgut auffrischen* (Englisch + Deutsch); eigene per „Importieren“ oder im Editor
 - **Rezept-Editor** („+“ bzw. „Bearbeiten“): Name, Beschreibung, Schritte, Zeiten, Zutaten, Erinnerungen; Löschen per Wischen, ⊖ bei der Zutat bzw. „Schritt löschen“. Texte pro Sprache, fehlende Übersetzungen orange markiert; eingebaute Rezepte lassen sich aufs Original zurücksetzen. **Variante**: Teilen → „Kopie erstellen“ legt eine Kopie „… (2)“ an
@@ -17,6 +17,7 @@ Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple
 - **Zeit anpassen** mit dem Timer-Rad: Restzeit setzen oder Plan verschieben (auch Tipp auf den Countdown)
 - **Live Activity** (Sperrbildschirm / Dynamic Island): eine für alle, zeigt den als Nächstes fälligen Backvorgang und „+1 weitere“
 - **Apple Watch**: Countdown, Erledigt, +5 min, Pause; bei mehreren Backvorgängen zuerst eine Liste. Benachrichtigungen kommen auf die Uhr, wenn das iPhone gesperrt ist
+- **iPad**: gleiche App, alle Ausrichtungen und Fenstergrössen (Stage Manager, Split View); der Editor öffnet sich gross. Ohne Watch und ohne Abgleich mit dem iPhone (Daten pro Gerät)
 - **Startbildschirm** mit „aufgehendem“ Brot (nicht bei „Bewegung reduzieren“)
 - **Barrierefreiheit**: VoiceOver-Labels, Countdowns wachsen mit der Textgrösse, Statusfarben mit Kontrast ≥ 4.5:1
 - **Sprachen**: Englisch (Standard) und Deutsch – folgt der Geräte- bzw. App-Sprache (*Einstellungen → Baking Bread → Sprache*)
@@ -62,7 +63,8 @@ angelegt (Texte und Angaben: `AppStore/metadata.md`, Support- und Datenschutz-UR
 3. In App Store Connect unter **TestFlight** selbst testen, dann die Version mit dem Build **zur Prüfung einreichen**
    (Hinweise für App Review: `AppStore/metadata.md`).
 
-**Screenshots** liegen in `AppStore/Screenshots/en|de` (iPhone 6.9" 1320×2868, Apple Watch 46 mm 416×496);
+**Screenshots** liegen in `AppStore/Screenshots/en|de` (iPhone 6.9" 1320×2868, Apple Watch 46 mm 416×496,
+iPad 13" 2064×2752 → `…/ipad-13/`, iPad Pro 13-inch Simulator);
 App Store Connect verlangt „iPhone with Dynamic Island (medium)“ = 6.3" 1206×2622 → `…/iphone-6.3/`
 (verkleinert mit `sips -z 2622 1206`).
 Neu erzeugen im Simulator (iPhone 18 Pro Max + gekoppelte Watch) mit einem Debug-Build und dem Launch-Argument

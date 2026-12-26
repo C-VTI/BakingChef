@@ -30,7 +30,7 @@ alle Texte liegen darunter.
 Baking schedule with reminders
 
 **Promotional text (170)**
-Never miss a fold again: Baking Bread turns your recipe into a checklist with timers and reminders – on iPhone, Apple Watch and the Lock Screen.
+Never miss a fold again: Baking Bread turns your recipe into a checklist with timers and reminders – on iPhone, iPad, Apple Watch and the Lock Screen.
 
 **Keywords (100)**
 sourdough,bread,pizza,dough,loaf,recipe,proofing,starter,schedule,levain,fermentation,kitchen
@@ -66,6 +66,7 @@ No account, no server, no ads, no tracking. Everything stays on your iPhone.
 
 **What's New (version 1.1)**
 ```
+• Now also for iPad
 • Share recipes by link or QR code – friends can view them even without the app
 • Duplicate a recipe to create your own variant
 • Baker's percentages: water and salt in % of the flour
@@ -84,7 +85,7 @@ No account, no server, no ads, no tracking. Everything stays on your iPhone.
 Backplan mit Erinnerungen
 
 **Werbetext (170)**
-Nie mehr Dehnen und Falten verpassen: Baking Bread macht aus dem Rezept eine Checkliste mit Timer und Erinnerungen – auf iPhone, Apple Watch und Sperrbildschirm.
+Nie mehr Dehnen und Falten verpassen: Baking Bread macht aus dem Rezept eine Checkliste mit Timer und Erinnerungen – auf iPhone, iPad, Apple Watch und Sperrbildschirm.
 
 **Schlüsselwörter (100)**
 sauerteig,brot,pizzateig,teig,brotbacken,rezept,backen,gare,anstellgut,zeitplan,teiglinge,küche
@@ -120,6 +121,7 @@ Kein Konto, kein Server, keine Werbung, kein Tracking. Alles bleibt auf deinem i
 
 **Neuerungen (Version 1.1)**
 ```
+• Jetzt auch für das iPad
 • Rezepte per Link oder QR-Code teilen – ansehen geht sogar ohne App
 • Kopie eines Rezepts erstellen, um eine eigene Variante zu backen
 • Bäckerprozente: Wasser und Salz in % des Mehls

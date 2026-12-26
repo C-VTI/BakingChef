@@ -20,7 +20,7 @@ struct RecipeQRCodeView: View {
                         .padding(16)
                         .background(.white, in: .rect(cornerRadius: 16))
                         .accessibilityLabel(Text("QR code for “\(recipe.name)”"))
-                    Text("Scan with the iPhone camera. With Baking Bread installed the recipe can be saved directly, otherwise it opens in the browser.")
+                    Text("Scan with the camera of an iPhone or iPad. With Baking Bread installed the recipe can be saved directly, otherwise it opens in the browser.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
