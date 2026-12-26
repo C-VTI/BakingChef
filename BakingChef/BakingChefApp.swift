@@ -49,9 +49,33 @@ enum Route: Hashable {
 @Observable
 final class Navigator {
     var path: [Route] = []
+    /// Recipes received by link, QR code or file, shown for "Save" / "Cancel".
+    var received: ReceivedRecipes?
 
     /// Shows a running bake on top of the recipe list.
     func showSession(_ id: UUID) { path = [.session(id)] }
+
+    /// A `bakingbread://` or web link with a recipe, or a recipe file opened with the app.
+    func open(_ url: URL, model: AppModel) {
+        if url.isFileURL {
+            let access = url.startAccessingSecurityScopedResource()
+            defer { if access { url.stopAccessingSecurityScopedResource() } }
+            do {
+                received = ReceivedRecipes(recipes: try RecipeParser.decode(Data(contentsOf: url)))
+            } catch {
+                model.importError = RecipeParser.describe(error)
+            }
+        } else if let recipe = RecipeLink.recipe(from: url) {
+            received = ReceivedRecipes(recipes: [recipe])
+        } else {
+            model.importError = String(localized: "This link doesn't contain a valid recipe.")
+        }
+    }
+}
+
+struct ReceivedRecipes: Identifiable {
+    let id = UUID()
+    let recipes: [Recipe]
 }
 
 struct RootView: View {
@@ -73,6 +97,11 @@ struct RootView: View {
                 }
         }
         .environment(navigator)
+        .onOpenURL { navigator.open($0, model: model) }
+        .sheet(item: $navigator.received) { received in
+            ReceivedRecipesView(recipes: received.recipes)
+                .environment(navigator)
+        }
         // A bake that has ended (here, on the Watch or …) disappears from the stack.
         .onChange(of: model.sessions.map(\.id)) { _, ids in
             navigator.path.removeAll { route in

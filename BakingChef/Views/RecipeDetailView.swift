@@ -4,6 +4,7 @@ struct RecipeDetailView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(Navigator.self) private var navigator
+    @State private var duplicateError: String?
     private let initial: Recipe
     @State private var multiplier = 1.0
     /// Chosen number of pieces for recipes with a portion (nil = as in the recipe).
@@ -11,6 +12,7 @@ struct RecipeDetailView: View {
     /// Optional label for the bake, e.g. "Spelt".
     @State private var label = ""
     @State private var showEditor = false
+    @State private var showQRCode = false
 
     init(recipe: Recipe) { initial = recipe }
 
@@ -61,11 +63,36 @@ struct RecipeDetailView: View {
         .navigationTitle(recipe.name)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
-                ShareLink(item: RecipeFile(recipes: [recipe]), preview: SharePreview(recipe.name)) {
-                    Label("Export", systemImage: "square.and.arrow.up")
+                Menu {
+                    if let link = try? RecipeLink.url(for: recipe) {
+                        ShareLink(item: link, message: Text("“\(recipe.name)” – a recipe for Baking Bread")) {
+                            Label("Share link", systemImage: "link")
+                        }
+                    }
+                    Button { showQRCode = true } label: {
+                        Label("Show QR code", systemImage: "qrcode")
+                    }
+                    ShareLink(item: RecipeFile(recipes: [recipe]), preview: SharePreview(recipe.name)) {
+                        Label("Export as file", systemImage: "doc")
+                    }
+                    Divider()
+                    Button(action: duplicate) {
+                        Label("Duplicate", systemImage: "plus.square.on.square")
+                    }
+                } label: {
+                    Label("Share", systemImage: "square.and.arrow.up")
                 }
                 Button("Edit") { showEditor = true }
             }
+        }
+        .alert("Saving failed", isPresented: Binding(get: { duplicateError != nil },
+                                                      set: { if !$0 { duplicateError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(duplicateError ?? "")
+        }
+        .sheet(isPresented: $showQRCode) {
+            RecipeQRCodeView(recipe: recipe)
         }
         .sheet(isPresented: $showEditor, onDismiss: {
             // The recipe was deleted in the editor.
@@ -87,6 +114,15 @@ struct RecipeDetailView: View {
                 .padding()
                 .background(.bar)
             }
+        }
+    }
+
+    /// Saves a copy ("Pizza dough (2)") to make a variant of it, and shows it.
+    private func duplicate() {
+        do {
+            if let copy = try model.addShared([recipe]).first { navigator.path = [.recipe(copy)] }
+        } catch {
+            duplicateError = error.localizedDescription
         }
     }
 
@@ -172,8 +208,12 @@ struct BakersPercentagesRow: View {
             percentages.water.map { String(localized: "Water \(Format.percent($0))") },
             percentages.salt.map { String(localized: "Salt \(Format.percent($0))") },
         ].compactMap { $0 }
-        Label(parts.joined(separator: " · "), systemImage: "percent")
-            .monospacedDigit()
+        Label {
+            Text(parts.joined(separator: " · "))
+        } icon: {
+            Image(systemName: "percent").accessibilityHidden(true)
+        }
+        .monospacedDigit()
     }
 }
 

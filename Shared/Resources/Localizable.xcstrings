@@ -231,6 +231,16 @@
         }
       }
     },
+    "%lld. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. %@"
+          }
+        }
+      }
+    },
     "(%@)" : {
       "localizations" : {
         "de" : {
@@ -621,6 +631,16 @@
         }
       }
     },
+    "Duplicate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopie erstellen"
+          }
+        }
+      }
+    },
     "Earlier" : {
       "localizations" : {
         "de" : {
@@ -731,22 +751,22 @@
         }
       }
     },
-    "Export" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportieren"
-          }
-        }
-      }
-    },
     "Export all" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alle exportieren"
+          }
+        }
+      }
+    },
+    "Export as file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als Datei exportieren"
           }
         }
       }
@@ -767,6 +787,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abschliessen"
+          }
+        }
+      }
+    },
+    "If you already have a recipe with this name, it is saved as a copy." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gibt es schon ein Rezept mit diesem Namen, wird es als Kopie gesichert."
           }
         }
       }
@@ -1101,6 +1131,16 @@
         }
       }
     },
+    "QR code for “%@”" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Code für „%@“"
+          }
+        }
+      }
+    },
     "Quantity" : {
       "localizations" : {
         "de" : {
@@ -1157,6 +1197,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fertig! 🍞"
+          }
+        }
+      }
+    },
+    "Received recipe" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezept empfangen"
+          }
+        }
+      }
+    },
+    "Received recipes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezepte empfangen"
+          }
+        }
+      }
+    },
+    "Recipe too large for a QR code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezept zu gross für einen QR-Code"
           }
         }
       }
@@ -1331,6 +1401,16 @@
         }
       }
     },
+    "Scan with the iPhone camera. With Baking Bread installed the recipe can be saved directly, otherwise it opens in the browser." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit der iPhone-Kamera scannen. Ist Baking Bread installiert, lässt sich das Rezept direkt sichern – sonst öffnet es sich im Browser."
+          }
+        }
+      }
+    },
     "Schedule if started now" : {
       "localizations" : {
         "de" : {
@@ -1351,6 +1431,36 @@
         }
       }
     },
+    "Share" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen"
+          }
+        }
+      }
+    },
+    "Share link" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link teilen"
+          }
+        }
+      }
+    },
+    "Share the link or the file instead." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stattdessen den Link oder die Datei teilen."
+          }
+        }
+      }
+    },
     "Shift" : {
       "localizations" : {
         "de" : {
@@ -1367,6 +1477,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plan verschieben"
+          }
+        }
+      }
+    },
+    "Show QR code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Code zeigen"
           }
         }
       }
@@ -1527,6 +1647,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Danach"
+          }
+        }
+      }
+    },
+    "This link doesn't contain a valid recipe." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Link enthält kein gültiges Rezept."
           }
         }
       }
@@ -1693,6 +1823,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "danach %@"
+          }
+        }
+      }
+    },
+    "“%@” – a recipe for Baking Bread" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ – ein Rezept für Baking Bread"
           }
         }
       }

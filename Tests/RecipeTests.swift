@@ -191,6 +191,40 @@ import Testing
         #expect(Self.bundledFiles.count >= 3)
     }
 
+    /// Every built-in recipe fits into a share link / QR code and comes back unchanged.
+    @Test(arguments: RecipeTests.bundledFiles)
+    func bundledRecipeAsLink(file: URL) throws {
+        for r in try RecipeParser.decode(Data(contentsOf: file)) {
+            let link = try RecipeLink.url(for: r)
+            #expect(link.absoluteString.count <= RecipeLink.maxQRLength)
+            #expect(RecipeLink.recipe(from: link) == r)
+        }
+    }
+
+    // MARK: Sharing
+
+    @Test func linkForms() throws {
+        let r = Recipe(name: LocalizedText(["en": "Bread", "de": "Brot"]), steps: [RecipeStep(title: "Mix", waitMinutes: 30)])
+        let web = try RecipeLink.url(for: r)
+        #expect(web.absoluteString.hasPrefix("https://c-vti.github.io/BakingChef/r/#1."))
+        // The web page passes the same fragment to the app.
+        let app = try #require(URL(string: "bakingbread://recipe#" + (web.fragment ?? "")))
+        #expect(RecipeLink.recipe(from: app) == r)
+        // Other links or broken data contain no recipe.
+        #expect(RecipeLink.recipe(from: URL(string: "https://example.com/r/#1.abc")!) == nil)
+        #expect(RecipeLink.recipe(from: URL(string: "bakingbread://recipe#1.%21%21")!) == nil)
+        #expect(RecipeLink.recipe(from: URL(string: "bakingbread://recipe#2.abc")!) == nil)
+    }
+
+    @Test func copyGetsNewIDAndNumberedName() {
+        let r = Recipe(id: "pizza", name: LocalizedText(["en": "Pizza dough", "de": "Pizzateig"]), steps: [RecipeStep(title: "x")])
+        let copy = r.copy(number: 2)
+        #expect(copy.id == "pizza-2")
+        #expect(copy.nameText.text(for: "en") == "Pizza dough (2)")
+        #expect(copy.nameText.text(for: "de") == "Pizzateig (2)")
+        #expect(copy.steps == r.steps)
+    }
+
     /// Built-in recipes must parse and have English and German for every text.
     @Test(arguments: RecipeTests.bundledFiles)
     func bundledRecipeIsValidAndTranslated(file: URL) throws {

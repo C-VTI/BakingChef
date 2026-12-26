@@ -5,8 +5,8 @@
 Back-Zeitplan als abhakbare Taskliste mit Erinnerungen – für iPhone und Apple Watch.
 
 - **Rezepte** als JSON – eingebaut: *Sauerteig Brot*, *Pizzateig*, *Anstellgut auffrischen* (Englisch + Deutsch); eigene per „Importieren“ oder im Editor
-- **Rezept-Editor** („+“ bzw. „Bearbeiten“): Name, Beschreibung, Schritte, Zeiten, Zutaten, Erinnerungen; Löschen per Wischen, ⊖ bei der Zutat bzw. „Schritt löschen“. Texte pro Sprache, fehlende Übersetzungen orange markiert; eingebaute Rezepte lassen sich aufs Original zurücksetzen
-- **Export** als JSON-Datei über das Teilen-Menü (ein Rezept oder alle) – wieder importierbar
+- **Rezept-Editor** („+“ bzw. „Bearbeiten“): Name, Beschreibung, Schritte, Zeiten, Zutaten, Erinnerungen; Löschen per Wischen, ⊖ bei der Zutat bzw. „Schritt löschen“. Texte pro Sprache, fehlende Übersetzungen orange markiert; eingebaute Rezepte lassen sich aufs Original zurücksetzen. **Variante**: Teilen → „Kopie erstellen“ legt eine Kopie „… (2)“ an
+- **Teilen** (Rezeptansicht → Teilen): als **Link** oder **QR-Code** – das Rezept steckt komprimiert im Link (`…/r/#1.…`, siehe `RecipeLink`). Die Webseite `docs/r/` zeigt das Rezept im Browser und öffnet es per `bakingbread://` in der App; dort Vorschau → „Sichern“ (gleiche ID → als Kopie „… (2)“). Oder als **JSON-Datei** (ein Rezept oder in der Rezeptliste alle) – per AirDrop/Nachricht empfangene Dateien öffnen sich direkt in der App
 - **Menge** mit Multiplikator (0.5er-Schritte) oder – bei Rezepten mit `portion` – als Anzahl **Teiglinge** (z. B. Pizza à 200 g), mit Teiggewicht zur Kontrolle
 - **Bäckerprozente**: Wasser und Salz in % des Mehls (inkl. Semola) fürs ganze Rezept, z. B. „Wasser 65 % · Salz 2.4 %“ – in der Rezeptansicht und live im Editor. Mehl, Wasser und Salz werden am Zutatennamen erkannt (Englisch/Deutsch)
 - **Zeitplan**: „Start jetzt“ rechnet alle Schritte vorwärts. Die Wartezeit startet mit „Erledigt“; spätere Schritte und „Fertig ca.“ sind eine Prognose, die sich nachführt
@@ -152,4 +152,4 @@ Eigene, importierte und bearbeitete Rezepte liegen in der App unter `Documents/R
 | `Tests` | Unit-Tests für `Shared/Core` (Zeitplan, Rezept-Parsing, Sprachen, Formatierung) und die eingebauten Rezepte |
 | `Tools` | Hilfsscripts (App-Icon erzeugen) |
 | `AppStore` | Texte und Angaben für App Store Connect (Englisch/Deutsch), Hinweise für App Review |
-| `docs` | Support- und Datenschutz-Seite (GitHub Pages: https://c-vti.github.io/BakingChef/) |
+| `docs` | Support- und Datenschutz-Seite, Rezeptseite für geteilte Links `r/` (GitHub Pages: https://c-vti.github.io/BakingChef/) |

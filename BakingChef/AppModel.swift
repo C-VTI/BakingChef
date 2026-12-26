@@ -97,6 +97,26 @@ final class AppModel {
         reloadRecipes()
     }
 
+    /// Saves recipes someone shared (link, QR code, file). A recipe whose ID already exists is saved
+    /// as a copy ("Pizza dough (2)"), so nothing is overwritten. Returns the saved recipes.
+    @discardableResult
+    func addShared(_ shared: [Recipe]) throws -> [Recipe] {
+        var taken = Set(recipes.map(\.id)).union(bundledIDs)
+        var saved: [Recipe] = []
+        for recipe in shared {
+            var copy = recipe
+            if taken.contains(recipe.id) {
+                let n = (2...).first { !taken.contains("\(recipe.id)-\($0)") }!
+                copy = recipe.copy(number: n)
+            }
+            try store.save(copy)
+            taken.insert(copy.id)
+            saved.append(copy)
+        }
+        reloadRecipes()
+        return saved
+    }
+
     /// Deletes an own recipe; for an edited bundled recipe this restores the original.
     func deleteCustom(_ recipe: Recipe) {
         store.delete(id: recipe.id)

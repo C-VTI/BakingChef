@@ -79,7 +79,7 @@
     },
     {
       "title": {
-        "en": "Knead I",
+        "en": "Knead I (speed 1)",
         "de": "Kneten I (Stufe 1)"
       },
       "work": "00:05",
@@ -87,7 +87,7 @@
     },
     {
       "title": {
-        "en": "Knead I",
+        "en": "Knead II (speed 2)",
         "de": "Kneten II (Stufe 2)"
       },
       "work": "00:10",

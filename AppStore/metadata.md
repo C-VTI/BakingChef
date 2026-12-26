@@ -9,6 +9,7 @@ alle Texte liegen darunter.
 |---|---|
 | Name (30) | Baking Bread Timer (auf dem Gerät: „Baking Bread“) |
 | Bundle-ID | `ch.vti.bakingchef` |
+| Apple ID (App Store) | `6844897605` → https://apps.apple.com/app/id6844897605 |
 | SKU | `bakingchef` |
 | Primäre Sprache | Englisch (U.S.) – zusätzlich Deutsch |
 | Kategorie | Essen & Trinken (Food & Drink), sekundär: Lifestyle |
@@ -55,7 +56,8 @@ YOUR RECIPES
 • Create and edit your own recipes in the app: steps, ingredients, work and waiting times, extra reminders (e.g. “Preheat the oven”).
 • Scale the quantity – for pizza dough simply choose the number of dough balls.
 • Baker's percentages at a glance: water and salt in % of the flour.
-• Import and export recipes as JSON files, e.g. to share them via AirDrop.
+• Share recipes with friends by link or QR code – they can even view them without the app.
+• Import and export recipes as JSON files, e.g. via AirDrop.
 • Recipes in English and German.
 
 PRIVATE BY DESIGN
@@ -99,7 +101,8 @@ DEINE REZEPTE
 • Eigene Rezepte in der App erstellen und bearbeiten: Schritte, Zutaten, Arbeits- und Wartezeiten, zusätzliche Erinnerungen (z. B. „Ofen vorheizen“).
 • Menge anpassen – beim Pizzateig einfach die Anzahl Teiglinge wählen.
 • Bäckerprozente auf einen Blick: Wasser und Salz in % des Mehls.
-• Rezepte als JSON-Datei importieren und exportieren, z. B. um sie per AirDrop zu teilen.
+• Rezepte per Link oder QR-Code mit Freunden teilen – ansehen geht sogar ohne App.
+• Rezepte als JSON-Datei importieren und exportieren, z. B. per AirDrop.
 • Rezepte auf Englisch und Deutsch.
 
 DATENSCHUTZ INKLUSIVE

@@ -47,6 +47,15 @@ targets:
           UIImageName: LaunchLogo
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSSupportsLiveActivities: true
+        # Shared recipes: links bakingbread://recipe#… (see RecipeLink) and recipe files (JSON).
+        CFBundleURLTypes:
+          - CFBundleURLName: $(BASE_BUNDLE_ID).recipe
+            CFBundleURLSchemes: [bakingbread]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Recipe
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.json]
+        LSSupportsOpeningDocumentsInPlace: false
         # No own encryption (only HTTPS etc. from the system) → no export compliance question on upload.
         ITSAppUsesNonExemptEncryption: false
         UIApplicationSceneManifest:

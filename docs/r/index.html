@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+  Shared recipe of the app Baking Bread (BakingChef).
+  The recipe is in the URL fragment (#1.<base64url of raw-DEFLATE JSON>, see Shared/Core/RecipeLink.swift).
+  The fragment is never sent to a server: decoding happens here in the browser, no external resources.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Smart App Banner (App Store ID: App Store Connect → App Information → Apple ID) -->
+<meta name="apple-itunes-app" content="app-id=6844897605">
+<title>Baking Bread</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f4e4c4; --card: #fffaf0; --ink: #3b2a1e; --soft: #7a6352; --accent: #8a4b14; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1612; --card: #2a211b; --ink: #f4e4c4; --soft: #c9b49a; --accent: #f0a35a; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 18px 48px; }
+  .brand { font: 700 15px Georgia, serif; color: var(--soft); letter-spacing: .02em; }
+  h1 { font: 700 30px/1.2 Georgia, serif; margin: 6px 0 8px; }
+  .summary, .meta, .hint { color: var(--soft); }
+  .buttons { display: flex; flex-direction: column; gap: 10px; margin: 20px 0 26px; }
+  .button { display: block; text-align: center; padding: 14px; border-radius: 14px; font-weight: 600;
+            text-decoration: none; background: var(--accent); color: #fff; }
+  .button.secondary { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  ol { list-style: none; padding: 0; margin: 0; }
+  li.step { background: var(--card); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+  .title { font-weight: 600; }
+  .title span { color: var(--soft); font-weight: 400; margin-right: 6px; }
+  ul.ingredients { margin: 6px 0 0; padding: 0; list-style: none; }
+  ul.ingredients b { font-variant-numeric: tabular-nums; }
+  .meta { font-size: 14px; margin-top: 6px; }
+  .note { font-size: 15px; margin-top: 6px; font-style: italic; }
+  .error { background: var(--card); border-radius: 14px; padding: 18px; }
+</style>
+</head>
+<body>
+<main id="app"><p class="hint">…</p></main>
+<script>
+"use strict";
+// App Store Connect → App Information → Apple ID
+const APP_STORE_ID = "6844897605";
+const appStoreURL = APP_STORE_ID
+  ? `https://apps.apple.com/app/id${APP_STORE_ID}`
+  : "https://apps.apple.com/search?term=Baking%20Bread%20Timer";
+
+const lang = (navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en";
+document.documentElement.lang = lang;
+const ui = {
+  en: { open: "Open in Baking Bread", get: "Get Baking Bread on the App Store",
+        hint: "With the app you get the schedule, reminders and the countdown on your lock screen and Apple Watch.",
+        approx: "approx.", then: "then", reminder: "Reminder", pieces: (n, w) => `Divided into ${n} à ${w} g`,
+        error: "This link doesn't contain a valid recipe.", oldBrowser: "Please open this link on an iPhone with a current iOS." },
+  de: { open: "In Baking Bread öffnen", get: "Baking Bread im App Store laden",
+        hint: "Mit der App bekommst du den Zeitplan, Erinnerungen und den Countdown auf dem Sperrbildschirm und der Apple Watch.",
+        approx: "ca.", then: "danach", reminder: "Erinnerung", pieces: (n, w) => `Aufgeteilt in ${n} à ${w} g`,
+        error: "Dieser Link enthält kein gültiges Rezept.", oldBrowser: "Bitte öffne diesen Link auf einem iPhone mit aktuellem iOS." },
+}[lang];
+
+/** Text in the page language: plain string or { "en": …, "de": … } (like LocalizedText in the app). */
+function text(t) {
+  if (t == null) return "";
+  if (typeof t === "string") return t;
+  return t[lang] ?? t[""] ?? t.en ?? Object.values(t)[0] ?? "";
+}
+
+/** "HH:MM" or a number of minutes → minutes */
+function minutes(v) {
+  if (typeof v === "string") { const [h, m] = v.split(":").map(Number); return h * 60 + m; }
+  return v || 0;
+}
+
+/** "HH:MM" or minutes → "1 h 30 min" */
+function duration(v) {
+  const m = minutes(v), h = Math.floor(m / 60), r = m % 60;
+  return h === 0 ? `${r} min` : r === 0 ? `${h} h` : `${h} h ${r} min`;
+}
+
+function number(x) { return x.toLocaleString(lang === "de" ? "de-CH" : "en-US", { maximumFractionDigits: 1 }); }
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+async function decode(fragment) {
+  if (!fragment.startsWith("1.")) throw new Error("version");
+  let b64 = fragment.slice(2).replace(/-/g, "+").replace(/_/g, "/");
+  b64 += "=".repeat((4 - b64.length % 4) % 4);
+  const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return JSON.parse(await new Response(stream).text());
+}
+
+function render(recipe, fragment) {
+  const steps = (recipe.steps || []).map((s, i) => {
+    const ingredients = (s.ingredients || []).map(g => {
+      const amount = number(g.amount) + (g.amountMax != null ? "–" + number(g.amountMax) : "");
+      const unit = g.unit == null ? "g" : text(g.unit);
+      return `<li><b>${escapeHTML(amount + (unit ? " " + unit : ""))}</b> ${escapeHTML(text(g.name))}</li>`;
+    }).join("");
+    const meta = [
+      minutes(s.work) > 0 ? `${ui.approx} ${duration(s.work)}` : "",
+      minutes(s.wait) > 0 ? `${ui.then} ${duration(s.wait)}` : "",
+      s.reminder ? `🔔 ${escapeHTML(text(s.reminder.text))}` : "",
+    ].filter(Boolean).join(" · ");
+    return `<li class="step">
+      <div class="title"><span>${i + 1}.</span>${escapeHTML(text(s.title))}</div>
+      ${ingredients ? `<ul class="ingredients">${ingredients}</ul>` : ""}
+      ${s.note ? `<div class="note">${escapeHTML(text(s.note))}</div>` : ""}
+      ${meta ? `<div class="meta">${meta}</div>` : ""}
+    </li>`;
+  }).join("");
+
+  const portion = recipe.portion
+    ? `<p class="meta">${escapeHTML(ui.pieces(text(recipe.portion.name), number(recipe.portion.weight)))}</p>` : "";
+  document.title = `${text(recipe.name)} – Baking Bread`;
+  document.getElementById("app").innerHTML = `
+    <div class="brand">🍞 Baking Bread</div>
+    <h1>${escapeHTML(text(recipe.name))}</h1>
+    ${recipe.description ? `<p class="summary">${escapeHTML(text(recipe.description))}</p>` : ""}
+    ${portion}
+    <div class="buttons">
+      <a class="button" href="bakingbread://recipe#${fragment}">${ui.open}</a>
+      <a class="button secondary" href="${appStoreURL}">${ui.get}</a>
+    </div>
+    <p class="hint">${ui.hint}</p>
+    <ol>${steps}</ol>`;
+}
+
+(async () => {
+  const fragment = location.hash.slice(1);
+  try {
+    if (typeof DecompressionStream === "undefined") throw new Error("old");
+    render(await decode(fragment), fragment);
+  } catch (e) {
+    document.getElementById("app").innerHTML = `
+      <div class="brand">🍞 Baking Bread</div>
+      <p class="error">${e.message === "old" ? ui.oldBrowser : ui.error}</p>
+      <div class="buttons"><a class="button secondary" href="${appStoreURL}">${ui.get}</a></div>`;
+  }
+})();
+</script>
+</body>
+</html>
