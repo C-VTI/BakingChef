@@ -64,8 +64,17 @@ PRIVATE BY DESIGN
 No account, no server, no ads, no tracking. Everything stays on your iPhone.
 ```
 
-**What's New (version 1.0)**
-First release.
+**What's New (version 1.1)**
+```
+• Share recipes by link or QR code – friends can view them even without the app
+• Duplicate a recipe to create your own variant
+• Baker's percentages: water and salt in % of the flour
+• Recipe editor: delete steps and ingredients with a button
+• Lock Screen: no more outdated step after long bakes
+• Improved built-in recipes
+```
+
+*Version 1.0:* First release.
 
 ---
 
@@ -109,8 +118,17 @@ DATENSCHUTZ INKLUSIVE
 Kein Konto, kein Server, keine Werbung, kein Tracking. Alles bleibt auf deinem iPhone.
 ```
 
-**Neuerungen (Version 1.0)**
-Erste Version.
+**Neuerungen (Version 1.1)**
+```
+• Rezepte per Link oder QR-Code teilen – ansehen geht sogar ohne App
+• Kopie eines Rezepts erstellen, um eine eigene Variante zu backen
+• Bäckerprozente: Wasser und Salz in % des Mehls
+• Rezept-Editor: Schritte und Zutaten per Knopf löschen
+• Sperrbildschirm: kein veralteter Schritt mehr nach langen Backvorgängen
+• Eingebaute Rezepte verbessert
+```
+
+*Version 1.0:* Erste Version.
 
 ---
 
